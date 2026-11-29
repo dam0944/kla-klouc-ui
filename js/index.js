@@ -325,6 +325,7 @@ const SoundEngine = {
   ctx: null,
   muted: false,
   unlockBound: false,
+  rattleNoiseBuffer: null,
   init() {
     if (this.ctx) return this.ctx;
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -344,6 +345,11 @@ const SoundEngine = {
   bindUnlock() {
     if (this.unlockBound) return;
     this.unlockBound = true;
+    document.addEventListener(
+      "click",
+      (event) => this.handleButtonClick(event),
+      true,
+    );
     const unlockFromGesture = () => {
       const context = this.init();
       if (context?.state === "suspended") context.resume().catch(() => {});
@@ -388,22 +394,116 @@ const SoundEngine = {
     osc.start();
     osc.stop(this.ctx.currentTime + 0.065);
   },
+  handleButtonClick(event) {
+    const control = event.target.closest("button, [role='button'], [onclick]");
+    if (!control) return;
+    if (control.id === "sound-toggle-btn") {
+      if (!this.muted) this.playButtonSound("toggle");
+      return;
+    }
+    if (this.muted) return;
+
+    if (control.matches(".ref-casino-chip")) {
+      this.playChipClick();
+    } else if (control.matches(".tile-cell, .combo-cell")) {
+      this.playButtonSound("bet");
+    } else if (control.matches(".dock-btn-clear")) {
+      this.playButtonSound("clear");
+    } else if (control.matches(".dock-btn-x2")) {
+      this.playButtonSound("boost");
+    } else if (
+      control.matches(".dock-btn-repeat, #eye-toggle-btn")
+    ) {
+      this.playButtonSound("toggle");
+    } else {
+      this.playButtonSound("tap");
+    }
+  },
+  playButtonSound(kind = "tap") {
+    if (this.muted || !this.init()) return;
+    const sounds = {
+      tap: { from: 620, to: 430, duration: 0.055, volume: 0.055, wave: "sine" },
+      bet: { from: 390, to: 185, duration: 0.09, volume: 0.085, wave: "triangle" },
+      clear: { from: 520, to: 230, duration: 0.12, volume: 0.075, wave: "triangle" },
+      boost: { from: 460, to: 860, duration: 0.1, volume: 0.07, wave: "sine" },
+      toggle: { from: 540, to: 720, duration: 0.075, volume: 0.06, wave: "sine" },
+    };
+    const sound = sounds[kind] || sounds.tap;
+    const context = this.ctx;
+    const now = context.currentTime;
+    const oscillator = context.createOscillator();
+    const gain = context.createGain();
+    oscillator.type = sound.wave;
+    oscillator.frequency.setValueAtTime(sound.from, now);
+    oscillator.frequency.exponentialRampToValueAtTime(sound.to, now + sound.duration);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.exponentialRampToValueAtTime(sound.volume, now + 0.008);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + sound.duration);
+    oscillator.connect(gain);
+    gain.connect(context.destination);
+    oscillator.start(now);
+    oscillator.stop(now + sound.duration + 0.01);
+  },
   playShakeRattle() {
     if (this.muted) return;
     if (!this.init()) return;
-    for (let i = 0; i < 10; i++) {
-      const t = this.ctx.currentTime + i * 0.21;
-      const osc = this.ctx.createOscillator();
-      const gain = this.ctx.createGain();
-      osc.type = "square";
-      osc.frequency.setValueAtTime(250 + (i % 3) * 85, t);
-      osc.frequency.exponentialRampToValueAtTime(115, t + 0.08);
-      gain.gain.setValueAtTime(0.11, t);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
-      osc.connect(gain);
-      gain.connect(this.ctx.destination);
-      osc.start(t);
-      osc.stop(t + 0.095);
+    const context = this.ctx;
+    if (!this.rattleNoiseBuffer) {
+      const sampleCount = Math.floor(context.sampleRate * 0.14);
+      this.rattleNoiseBuffer = context.createBuffer(
+        1,
+        sampleCount,
+        context.sampleRate,
+      );
+      const samples = this.rattleNoiseBuffer.getChannelData(0);
+      for (let i = 0; i < sampleCount; i++) {
+        samples[i] = Math.random() * 2 - 1;
+      }
+    }
+
+    const startAt = context.currentTime + 0.015;
+    const endAt = startAt + 1.75;
+    let nextHitAt = startAt;
+    while (nextHitAt < endAt) {
+      const burstHits = 2 + Math.floor(Math.random() * 3);
+      for (let hit = 0; hit < burstHits && nextHitAt < endAt; hit++) {
+        const duration = 0.045 + Math.random() * 0.035;
+        const source = context.createBufferSource();
+        const filter = context.createBiquadFilter();
+        const gain = context.createGain();
+        source.buffer = this.rattleNoiseBuffer;
+        source.playbackRate.value = 0.8 + Math.random() * 0.65;
+        filter.type = "bandpass";
+        filter.frequency.value = 850 + Math.random() * 1100;
+        filter.Q.value = 0.7 + Math.random() * 0.8;
+        gain.gain.setValueAtTime(0.001, nextHitAt);
+        gain.gain.exponentialRampToValueAtTime(
+          0.055 + Math.random() * 0.035,
+          nextHitAt + 0.004,
+        );
+        gain.gain.exponentialRampToValueAtTime(0.001, nextHitAt + duration);
+        source.connect(filter);
+        filter.connect(gain);
+        gain.connect(context.destination);
+        source.start(nextHitAt, Math.random() * 0.025, duration);
+        source.stop(nextHitAt + duration + 0.005);
+
+        if (Math.random() < 0.7) {
+          const thud = context.createOscillator();
+          const thudGain = context.createGain();
+          thud.type = "sine";
+          thud.frequency.setValueAtTime(135 + Math.random() * 75, nextHitAt);
+          thud.frequency.exponentialRampToValueAtTime(58, nextHitAt + 0.055);
+          thudGain.gain.setValueAtTime(0.035, nextHitAt);
+          thudGain.gain.exponentialRampToValueAtTime(0.001, nextHitAt + 0.06);
+          thud.connect(thudGain);
+          thudGain.connect(context.destination);
+          thud.start(nextHitAt);
+          thud.stop(nextHitAt + 0.065);
+        }
+        nextHitAt += 0.035 + Math.random() * 0.055;
+      }
+      nextHitAt += 0.07 + Math.random() * 0.13;
     }
   },
   playWinChime() {
@@ -509,6 +609,25 @@ const GameEngine = {
     el.classList.remove("hidden");
     clearTimeout(this._toastTimer);
     this._toastTimer = setTimeout(() => el.classList.add("hidden"), 2200);
+  },
+
+  getPermutationImagePath(dice) {
+    const order = ["rooster", "gourd", "crab", "tiger", "fish", "prawn"];
+    let id = 0;
+    for (const top of order) {
+      for (const left of order) {
+        if (left === top) continue;
+        for (const right of order) {
+          if (right === top || right === left) continue;
+          id++;
+          if (top === dice[0] && left === dice[1] && right === dice[2]) {
+            const filename = `${String(id).padStart(3, "0")}_top-${top}_left-${left}_right-${right}.png`;
+            return `./assets/dice_permutations/${filename}`;
+          }
+        }
+      }
+    }
+    return "./assets/dice_permutations/000_blank_die.png";
   },
 
   /* Left & Right Multiplayer Seats (Max 6 Players Total) */
@@ -700,8 +819,9 @@ const GameEngine = {
       GAME_CONFIG.seats
         .filter((s) => s.side === "right")
         .map(createSeatHTML)
-        .join("") +
-      eyeButtonHTML;
+        .join("");
+    const headerViewToggle = document.getElementById("header-view-toggle");
+    if (headerViewToggle) headerViewToggle.innerHTML = eyeButtonHTML;
   },
 
   hideOtherChips: false,
@@ -802,10 +922,12 @@ const GameEngine = {
       return;
     }
 
+    const displayedValue = this.formatShortK(mine > 0 ? mine : displayAmt);
     indicator.innerHTML = `
-          <div class="tile-mybet-pill flex items-center gap-1.5 px-2 py-0.5">
-            <div class="chip-stack-wrap w-5 h-5"><div class="stack-disc"></div></div>
-            <span class="rounded bg-amber-50/95 px-1 py-0.5 text-[10px] sm:text-xs font-black text-stone-900 shadow-sm">${this.formatShortK(mine > 0 ? mine : displayAmt)}</span>
+          <div class="tile-mybet-pill flex items-center justify-center px-1 py-0.5">
+            <div class="chip-stack-wrap bet-chip-wrap">
+              <div class="stack-disc"><span>${displayedValue}</span></div>
+            </div>
           </div>
         `;
   },
@@ -854,12 +976,18 @@ const GameEngine = {
         const isSelected = this.selectedChip === c.value;
         const conicPattern = `conic-gradient(
             from -15deg,
-            ${c.ringColor} 0deg 26deg, ${c.baseColor} 26deg 60deg,
-            ${c.ringColor} 60deg 86deg, ${c.baseColor} 86deg 120deg,
-            ${c.ringColor} 120deg 146deg, ${c.baseColor} 146deg 180deg,
-            ${c.ringColor} 180deg 206deg, ${c.baseColor} 206deg 240deg,
-            ${c.ringColor} 240deg 266deg, ${c.baseColor} 266deg 300deg,
-            ${c.ringColor} 300deg 326deg, ${c.baseColor} 326deg 360deg
+            #899197 0deg 15deg, #f7f6f2 15deg 30deg,
+            #899197 30deg 45deg, #f7f6f2 45deg 60deg,
+            #899197 60deg 75deg, #f7f6f2 75deg 90deg,
+            #899197 90deg 105deg, #f7f6f2 105deg 120deg,
+            #899197 120deg 135deg, #f7f6f2 135deg 150deg,
+            #899197 150deg 165deg, #f7f6f2 165deg 180deg,
+            #899197 180deg 195deg, #f7f6f2 195deg 210deg,
+            #899197 210deg 225deg, #f7f6f2 225deg 240deg,
+            #899197 240deg 255deg, #f7f6f2 255deg 270deg,
+            #899197 270deg 285deg, #f7f6f2 285deg 300deg,
+            #899197 300deg 315deg, #f7f6f2 315deg 330deg,
+            #899197 330deg 345deg, #f7f6f2 345deg 360deg
           )`;
 
         return `
@@ -881,7 +1009,6 @@ const GameEngine = {
   },
 
   selectChip(val) {
-    SoundEngine.playChipClick();
     this.selectedChip = val;
     this.renderChips();
   },
@@ -909,7 +1036,7 @@ const GameEngine = {
 
     const token = document.createElement("div");
     token.className = "flying-chip-token fixed z-50";
-    token.style.backgroundColor = chipColor;
+    token.style.setProperty("--flying-chip-color", chipColor);
     token.textContent = label;
     fxLayer.appendChild(token);
 
@@ -920,7 +1047,9 @@ const GameEngine = {
     const endY =
       dstRect.top + dstRect.height / 2 - 12 + (Math.random() - 0.5) * 14;
     const midX = (startX + endX) / 2;
-    const midY = Math.min(startY, endY) - 36;
+    const distance = Math.hypot(endX - startX, endY - startY);
+    const arcHeight = Math.max(12, Math.min(30, distance * 0.13));
+    const midY = Math.min(startY, endY) - arcHeight;
 
     const finishFlight = () => {
       token.remove();
@@ -932,22 +1061,23 @@ const GameEngine = {
         const anim = token.animate(
           [
             {
-              transform: `translate(${startX}px, ${startY}px) scale(0.85)`,
-              opacity: 0.95,
+              transform: `translate3d(${startX}px, ${startY}px, 0) rotate(-7deg) scale(0.78)`,
+              opacity: 0.9,
+              easing: "cubic-bezier(0.22, 0.61, 0.36, 1)",
             },
             {
-              transform: `translate(${midX}px, ${midY}px) scale(1.18)`,
+              transform: `translate3d(${midX}px, ${midY}px, 0) rotate(5deg) scale(1.14)`,
               opacity: 1,
-              offset: 0.55,
+              offset: 0.52,
+              easing: "cubic-bezier(0.4, 0, 0.2, 1)",
             },
             {
-              transform: `translate(${endX}px, ${endY}px) scale(1)`,
-              opacity: 1,
+              transform: `translate3d(${endX}px, ${endY}px, 0) rotate(0deg) scale(0.84)`,
+              opacity: 0.96,
             },
           ],
           {
-            duration: 340,
-            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            duration: 500,
             fill: "forwards",
           },
         );
@@ -961,17 +1091,24 @@ const GameEngine = {
       );
     }
 
-    token.style.transform = `translate(${startX}px, ${startY}px) scale(0.85)`;
+    token.style.transform = `translate3d(${startX}px, ${startY}px, 0) rotate(-7deg) scale(0.78)`;
     fxLayer.appendChild(token);
     const startFallbackFlight = () => {
       token.style.transition =
-        "transform 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 340ms ease";
-      token.style.transform = `translate(${endX}px, ${endY}px) scale(1)`;
+        "transform 260ms cubic-bezier(0.22, 0.61, 0.36, 1), opacity 260ms ease";
+      token.style.transform = `translate3d(${midX}px, ${midY}px, 0) rotate(5deg) scale(1.14)`;
+      token.style.opacity = "1";
+      setTimeout(() => {
+        token.style.transition =
+          "transform 240ms cubic-bezier(0.4, 0, 0.2, 1), opacity 240ms ease";
+        token.style.transform = `translate3d(${endX}px, ${endY}px, 0) rotate(0deg) scale(0.84)`;
+        token.style.opacity = "0.96";
+      }, 260);
     };
     if (typeof requestAnimationFrame === "function")
       requestAnimationFrame(startFallbackFlight);
     else setTimeout(startFallbackFlight, 16);
-    setTimeout(finishFlight, 380);
+    setTimeout(finishFlight, 520);
   },
 
   placeUserBet(slotId) {
@@ -984,7 +1121,6 @@ const GameEngine = {
       return;
     }
 
-    SoundEngine.playChipClick();
     this.userBalance -= this.selectedChip;
     this.myBets[slotId] = (this.myBets[slotId] || 0) + this.selectedChip;
     this.tableBets[slotId] = (this.tableBets[slotId] || 0) + this.selectedChip;
@@ -1019,7 +1155,6 @@ const GameEngine = {
       return;
     }
 
-    SoundEngine.playChipClick();
     Object.keys(this.myBets).forEach((slotId) => {
       const addAmt = this.myBets[slotId];
       this.userBalance -= addAmt;
@@ -1049,7 +1184,6 @@ const GameEngine = {
       return;
     }
 
-    SoundEngine.playChipClick();
     entries.forEach(([slotId, amt]) => {
       this.userBalance -= amt;
       this.myBets[slotId] = (this.myBets[slotId] || 0) + amt;
@@ -1097,7 +1231,6 @@ const GameEngine = {
     const refund = Object.values(this.myBets).reduce((a, b) => a + b, 0);
     if (refund === 0) return;
 
-    SoundEngine.playChipClick();
     Object.keys(this.myBets).forEach((slotId) => {
       this.tableBets[slotId] = Math.max(
         0,
@@ -1234,30 +1367,44 @@ const GameEngine = {
     const topStage = document.getElementById("top-dealer-stage");
     const bambooLid = document.getElementById("top-bamboo-lid");
     const topDiceBox = document.getElementById("top-revealed-dice");
+    const bowlDice = [1, 2, 3].map((number) =>
+      document.getElementById(`bowl-die-${number}`),
+    );
 
     topDiceBox?.classList.add("hidden");
+    bowlDice.forEach((die) => {
+      die?.classList.remove("is-result", "is-rolling");
+    });
+    const symbolKeys = GAME_CONFIG.symbols.map((symbol) => symbol.key);
+    const rolled = Array.from({ length: 3 }, () =>
+      symbolKeys[Math.floor(Math.random() * symbolKeys.length)],
+    );
+    bowlDice.forEach((die, index) => {
+      const topSymbol = rolled[index];
+      const sideSymbols = symbolKeys
+        .filter((symbol) => symbol !== topSymbol)
+        .sort(() => Math.random() - 0.5);
+      die?.setAttribute(
+        "href",
+        this.getPermutationImagePath([topSymbol, sideSymbols[0], sideSymbols[1]]),
+      );
+      die?.classList.add("is-rolling");
+    });
     if (bambooLid) {
-      bambooLid.style.opacity = "1";
+      bambooLid.style.opacity = "0.82";
       bambooLid.style.transform = "translateY(0) scale(1)";
     }
 
     topStage?.classList.add("dealer-grabbing");
     setTimeout(() => {
+      if (this.phase !== "OPENING") return;
       topStage?.classList.add("top-dealer-shaking");
+      try {
+        SoundEngine.playShakeRattle();
+      } catch (error) {
+        console.warn("Opening sound failed; continuing the round.", error);
+      }
     }, 220);
-
-    try {
-      SoundEngine.playShakeRattle();
-    } catch (error) {
-      console.warn("Opening sound failed; continuing the round.", error);
-    }
-
-    const keys = GAME_CONFIG.symbols.map((s) => s.key);
-    const rolled = [
-      keys[Math.floor(Math.random() * keys.length)],
-      keys[Math.floor(Math.random() * keys.length)],
-      keys[Math.floor(Math.random() * keys.length)],
-    ];
 
     setTimeout(() => {
       topStage?.classList.remove("top-dealer-shaking");
@@ -1282,20 +1429,15 @@ const GameEngine = {
     document.getElementById("phase-label-km").textContent = "ទូទាត់ប្រាក់";
 
     const topDiceBox = document.getElementById("top-revealed-dice");
-    topDiceBox.innerHTML = rolled
-      .map((sym) => {
-        const label =
-          GAME_CONFIG.symbols.find((symbol) => symbol.key === sym)?.km || "";
-        return `
-          <div class="recent-result-picture-frame w-6 h-6 sm:w-7 sm:h-7 rounded-md bg-white border border-amber-600 shadow-sm flex items-center justify-center">
-            <img class="recent-result-picture" src="${ANIMAL_IMAGES[sym]}" alt="${label}" />
-          </div>
-        `;
-      })
-      .join("");
-    topDiceBox.classList.remove("hidden");
-
     const bambooLid = document.getElementById("top-bamboo-lid");
+    const bowlDice = [1, 2, 3].map((number) =>
+      document.getElementById(`bowl-die-${number}`),
+    );
+    bowlDice.forEach((die) => {
+      die?.classList.remove("is-rolling");
+      die?.classList.add("is-result");
+    });
+    topDiceBox.classList.add("hidden");
     bambooLid.style.transform = "translateY(-36px) scale(0.8)";
     bambooLid.style.opacity = "0";
 
@@ -1398,11 +1540,10 @@ const GameEngine = {
     const target = document.getElementById(targetId);
     if (!target) return;
     const badge = document.createElement("div");
-    badge.className =
-      "win-float-text absolute -top-5 left-1/2 bg-emerald-600 text-amber-200 border border-amber-300 px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-black whitespace-nowrap z-40 shadow-lg";
+    badge.className = "win-float-text absolute -top-7 left-1/2 whitespace-nowrap z-40";
     badge.textContent = text;
     target.appendChild(badge);
-    setTimeout(() => badge.remove(), 1800);
+    setTimeout(() => badge.remove(), 2400);
   },
 
   startNextRound() {

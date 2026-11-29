@@ -1,0 +1,856 @@
+{
+  "description": "All 120 possible 3-face permutations P(6,3) of a single Kla Klouk 3D die in isometric view",
+  "dimensions": "512x512",
+  "format": "RGBA PNG (transparent background)",
+  "symbols": [
+    "rooster",
+    "gourd",
+    "crab",
+    "tiger",
+    "fish",
+    "prawn"
+  ],
+  "total_assets": 120,
+  "assets": [
+    {
+      "id": 1,
+      "file": "dice_permutations/001_top-rooster_left-gourd_right-crab.png",
+      "top": "rooster",
+      "left": "gourd",
+      "right": "crab"
+    },
+    {
+      "id": 2,
+      "file": "dice_permutations/002_top-rooster_left-gourd_right-tiger.png",
+      "top": "rooster",
+      "left": "gourd",
+      "right": "tiger"
+    },
+    {
+      "id": 3,
+      "file": "dice_permutations/003_top-rooster_left-gourd_right-fish.png",
+      "top": "rooster",
+      "left": "gourd",
+      "right": "fish"
+    },
+    {
+      "id": 4,
+      "file": "dice_permutations/004_top-rooster_left-gourd_right-prawn.png",
+      "top": "rooster",
+      "left": "gourd",
+      "right": "prawn"
+    },
+    {
+      "id": 5,
+      "file": "dice_permutations/005_top-rooster_left-crab_right-gourd.png",
+      "top": "rooster",
+      "left": "crab",
+      "right": "gourd"
+    },
+    {
+      "id": 6,
+      "file": "dice_permutations/006_top-rooster_left-crab_right-tiger.png",
+      "top": "rooster",
+      "left": "crab",
+      "right": "tiger"
+    },
+    {
+      "id": 7,
+      "file": "dice_permutations/007_top-rooster_left-crab_right-fish.png",
+      "top": "rooster",
+      "left": "crab",
+      "right": "fish"
+    },
+    {
+      "id": 8,
+      "file": "dice_permutations/008_top-rooster_left-crab_right-prawn.png",
+      "top": "rooster",
+      "left": "crab",
+      "right": "prawn"
+    },
+    {
+      "id": 9,
+      "file": "dice_permutations/009_top-rooster_left-tiger_right-gourd.png",
+      "top": "rooster",
+      "left": "tiger",
+      "right": "gourd"
+    },
+    {
+      "id": 10,
+      "file": "dice_permutations/010_top-rooster_left-tiger_right-crab.png",
+      "top": "rooster",
+      "left": "tiger",
+      "right": "crab"
+    },
+    {
+      "id": 11,
+      "file": "dice_permutations/011_top-rooster_left-tiger_right-fish.png",
+      "top": "rooster",
+      "left": "tiger",
+      "right": "fish"
+    },
+    {
+      "id": 12,
+      "file": "dice_permutations/012_top-rooster_left-tiger_right-prawn.png",
+      "top": "rooster",
+      "left": "tiger",
+      "right": "prawn"
+    },
+    {
+      "id": 13,
+      "file": "dice_permutations/013_top-rooster_left-fish_right-gourd.png",
+      "top": "rooster",
+      "left": "fish",
+      "right": "gourd"
+    },
+    {
+      "id": 14,
+      "file": "dice_permutations/014_top-rooster_left-fish_right-crab.png",
+      "top": "rooster",
+      "left": "fish",
+      "right": "crab"
+    },
+    {
+      "id": 15,
+      "file": "dice_permutations/015_top-rooster_left-fish_right-tiger.png",
+      "top": "rooster",
+      "left": "fish",
+      "right": "tiger"
+    },
+    {
+      "id": 16,
+      "file": "dice_permutations/016_top-rooster_left-fish_right-prawn.png",
+      "top": "rooster",
+      "left": "fish",
+      "right": "prawn"
+    },
+    {
+      "id": 17,
+      "file": "dice_permutations/017_top-rooster_left-prawn_right-gourd.png",
+      "top": "rooster",
+      "left": "prawn",
+      "right": "gourd"
+    },
+    {
+      "id": 18,
+      "file": "dice_permutations/018_top-rooster_left-prawn_right-crab.png",
+      "top": "rooster",
+      "left": "prawn",
+      "right": "crab"
+    },
+    {
+      "id": 19,
+      "file": "dice_permutations/019_top-rooster_left-prawn_right-tiger.png",
+      "top": "rooster",
+      "left": "prawn",
+      "right": "tiger"
+    },
+    {
+      "id": 20,
+      "file": "dice_permutations/020_top-rooster_left-prawn_right-fish.png",
+      "top": "rooster",
+      "left": "prawn",
+      "right": "fish"
+    },
+    {
+      "id": 21,
+      "file": "dice_permutations/021_top-gourd_left-rooster_right-crab.png",
+      "top": "gourd",
+      "left": "rooster",
+      "right": "crab"
+    },
+    {
+      "id": 22,
+      "file": "dice_permutations/022_top-gourd_left-rooster_right-tiger.png",
+      "top": "gourd",
+      "left": "rooster",
+      "right": "tiger"
+    },
+    {
+      "id": 23,
+      "file": "dice_permutations/023_top-gourd_left-rooster_right-fish.png",
+      "top": "gourd",
+      "left": "rooster",
+      "right": "fish"
+    },
+    {
+      "id": 24,
+      "file": "dice_permutations/024_top-gourd_left-rooster_right-prawn.png",
+      "top": "gourd",
+      "left": "rooster",
+      "right": "prawn"
+    },
+    {
+      "id": 25,
+      "file": "dice_permutations/025_top-gourd_left-crab_right-rooster.png",
+      "top": "gourd",
+      "left": "crab",
+      "right": "rooster"
+    },
+    {
+      "id": 26,
+      "file": "dice_permutations/026_top-gourd_left-crab_right-tiger.png",
+      "top": "gourd",
+      "left": "crab",
+      "right": "tiger"
+    },
+    {
+      "id": 27,
+      "file": "dice_permutations/027_top-gourd_left-crab_right-fish.png",
+      "top": "gourd",
+      "left": "crab",
+      "right": "fish"
+    },
+    {
+      "id": 28,
+      "file": "dice_permutations/028_top-gourd_left-crab_right-prawn.png",
+      "top": "gourd",
+      "left": "crab",
+      "right": "prawn"
+    },
+    {
+      "id": 29,
+      "file": "dice_permutations/029_top-gourd_left-tiger_right-rooster.png",
+      "top": "gourd",
+      "left": "tiger",
+      "right": "rooster"
+    },
+    {
+      "id": 30,
+      "file": "dice_permutations/030_top-gourd_left-tiger_right-crab.png",
+      "top": "gourd",
+      "left": "tiger",
+      "right": "crab"
+    },
+    {
+      "id": 31,
+      "file": "dice_permutations/031_top-gourd_left-tiger_right-fish.png",
+      "top": "gourd",
+      "left": "tiger",
+      "right": "fish"
+    },
+    {
+      "id": 32,
+      "file": "dice_permutations/032_top-gourd_left-tiger_right-prawn.png",
+      "top": "gourd",
+      "left": "tiger",
+      "right": "prawn"
+    },
+    {
+      "id": 33,
+      "file": "dice_permutations/033_top-gourd_left-fish_right-rooster.png",
+      "top": "gourd",
+      "left": "fish",
+      "right": "rooster"
+    },
+    {
+      "id": 34,
+      "file": "dice_permutations/034_top-gourd_left-fish_right-crab.png",
+      "top": "gourd",
+      "left": "fish",
+      "right": "crab"
+    },
+    {
+      "id": 35,
+      "file": "dice_permutations/035_top-gourd_left-fish_right-tiger.png",
+      "top": "gourd",
+      "left": "fish",
+      "right": "tiger"
+    },
+    {
+      "id": 36,
+      "file": "dice_permutations/036_top-gourd_left-fish_right-prawn.png",
+      "top": "gourd",
+      "left": "fish",
+      "right": "prawn"
+    },
+    {
+      "id": 37,
+      "file": "dice_permutations/037_top-gourd_left-prawn_right-rooster.png",
+      "top": "gourd",
+      "left": "prawn",
+      "right": "rooster"
+    },
+    {
+      "id": 38,
+      "file": "dice_permutations/038_top-gourd_left-prawn_right-crab.png",
+      "top": "gourd",
+      "left": "prawn",
+      "right": "crab"
+    },
+    {
+      "id": 39,
+      "file": "dice_permutations/039_top-gourd_left-prawn_right-tiger.png",
+      "top": "gourd",
+      "left": "prawn",
+      "right": "tiger"
+    },
+    {
+      "id": 40,
+      "file": "dice_permutations/040_top-gourd_left-prawn_right-fish.png",
+      "top": "gourd",
+      "left": "prawn",
+      "right": "fish"
+    },
+    {
+      "id": 41,
+      "file": "dice_permutations/041_top-crab_left-rooster_right-gourd.png",
+      "top": "crab",
+      "left": "rooster",
+      "right": "gourd"
+    },
+    {
+      "id": 42,
+      "file": "dice_permutations/042_top-crab_left-rooster_right-tiger.png",
+      "top": "crab",
+      "left": "rooster",
+      "right": "tiger"
+    },
+    {
+      "id": 43,
+      "file": "dice_permutations/043_top-crab_left-rooster_right-fish.png",
+      "top": "crab",
+      "left": "rooster",
+      "right": "fish"
+    },
+    {
+      "id": 44,
+      "file": "dice_permutations/044_top-crab_left-rooster_right-prawn.png",
+      "top": "crab",
+      "left": "rooster",
+      "right": "prawn"
+    },
+    {
+      "id": 45,
+      "file": "dice_permutations/045_top-crab_left-gourd_right-rooster.png",
+      "top": "crab",
+      "left": "gourd",
+      "right": "rooster"
+    },
+    {
+      "id": 46,
+      "file": "dice_permutations/046_top-crab_left-gourd_right-tiger.png",
+      "top": "crab",
+      "left": "gourd",
+      "right": "tiger"
+    },
+    {
+      "id": 47,
+      "file": "dice_permutations/047_top-crab_left-gourd_right-fish.png",
+      "top": "crab",
+      "left": "gourd",
+      "right": "fish"
+    },
+    {
+      "id": 48,
+      "file": "dice_permutations/048_top-crab_left-gourd_right-prawn.png",
+      "top": "crab",
+      "left": "gourd",
+      "right": "prawn"
+    },
+    {
+      "id": 49,
+      "file": "dice_permutations/049_top-crab_left-tiger_right-rooster.png",
+      "top": "crab",
+      "left": "tiger",
+      "right": "rooster"
+    },
+    {
+      "id": 50,
+      "file": "dice_permutations/050_top-crab_left-tiger_right-gourd.png",
+      "top": "crab",
+      "left": "tiger",
+      "right": "gourd"
+    },
+    {
+      "id": 51,
+      "file": "dice_permutations/051_top-crab_left-tiger_right-fish.png",
+      "top": "crab",
+      "left": "tiger",
+      "right": "fish"
+    },
+    {
+      "id": 52,
+      "file": "dice_permutations/052_top-crab_left-tiger_right-prawn.png",
+      "top": "crab",
+      "left": "tiger",
+      "right": "prawn"
+    },
+    {
+      "id": 53,
+      "file": "dice_permutations/053_top-crab_left-fish_right-rooster.png",
+      "top": "crab",
+      "left": "fish",
+      "right": "rooster"
+    },
+    {
+      "id": 54,
+      "file": "dice_permutations/054_top-crab_left-fish_right-gourd.png",
+      "top": "crab",
+      "left": "fish",
+      "right": "gourd"
+    },
+    {
+      "id": 55,
+      "file": "dice_permutations/055_top-crab_left-fish_right-tiger.png",
+      "top": "crab",
+      "left": "fish",
+      "right": "tiger"
+    },
+    {
+      "id": 56,
+      "file": "dice_permutations/056_top-crab_left-fish_right-prawn.png",
+      "top": "crab",
+      "left": "fish",
+      "right": "prawn"
+    },
+    {
+      "id": 57,
+      "file": "dice_permutations/057_top-crab_left-prawn_right-rooster.png",
+      "top": "crab",
+      "left": "prawn",
+      "right": "rooster"
+    },
+    {
+      "id": 58,
+      "file": "dice_permutations/058_top-crab_left-prawn_right-gourd.png",
+      "top": "crab",
+      "left": "prawn",
+      "right": "gourd"
+    },
+    {
+      "id": 59,
+      "file": "dice_permutations/059_top-crab_left-prawn_right-tiger.png",
+      "top": "crab",
+      "left": "prawn",
+      "right": "tiger"
+    },
+    {
+      "id": 60,
+      "file": "dice_permutations/060_top-crab_left-prawn_right-fish.png",
+      "top": "crab",
+      "left": "prawn",
+      "right": "fish"
+    },
+    {
+      "id": 61,
+      "file": "dice_permutations/061_top-tiger_left-rooster_right-gourd.png",
+      "top": "tiger",
+      "left": "rooster",
+      "right": "gourd"
+    },
+    {
+      "id": 62,
+      "file": "dice_permutations/062_top-tiger_left-rooster_right-crab.png",
+      "top": "tiger",
+      "left": "rooster",
+      "right": "crab"
+    },
+    {
+      "id": 63,
+      "file": "dice_permutations/063_top-tiger_left-rooster_right-fish.png",
+      "top": "tiger",
+      "left": "rooster",
+      "right": "fish"
+    },
+    {
+      "id": 64,
+      "file": "dice_permutations/064_top-tiger_left-rooster_right-prawn.png",
+      "top": "tiger",
+      "left": "rooster",
+      "right": "prawn"
+    },
+    {
+      "id": 65,
+      "file": "dice_permutations/065_top-tiger_left-gourd_right-rooster.png",
+      "top": "tiger",
+      "left": "gourd",
+      "right": "rooster"
+    },
+    {
+      "id": 66,
+      "file": "dice_permutations/066_top-tiger_left-gourd_right-crab.png",
+      "top": "tiger",
+      "left": "gourd",
+      "right": "crab"
+    },
+    {
+      "id": 67,
+      "file": "dice_permutations/067_top-tiger_left-gourd_right-fish.png",
+      "top": "tiger",
+      "left": "gourd",
+      "right": "fish"
+    },
+    {
+      "id": 68,
+      "file": "dice_permutations/068_top-tiger_left-gourd_right-prawn.png",
+      "top": "tiger",
+      "left": "gourd",
+      "right": "prawn"
+    },
+    {
+      "id": 69,
+      "file": "dice_permutations/069_top-tiger_left-crab_right-rooster.png",
+      "top": "tiger",
+      "left": "crab",
+      "right": "rooster"
+    },
+    {
+      "id": 70,
+      "file": "dice_permutations/070_top-tiger_left-crab_right-gourd.png",
+      "top": "tiger",
+      "left": "crab",
+      "right": "gourd"
+    },
+    {
+      "id": 71,
+      "file": "dice_permutations/071_top-tiger_left-crab_right-fish.png",
+      "top": "tiger",
+      "left": "crab",
+      "right": "fish"
+    },
+    {
+      "id": 72,
+      "file": "dice_permutations/072_top-tiger_left-crab_right-prawn.png",
+      "top": "tiger",
+      "left": "crab",
+      "right": "prawn"
+    },
+    {
+      "id": 73,
+      "file": "dice_permutations/073_top-tiger_left-fish_right-rooster.png",
+      "top": "tiger",
+      "left": "fish",
+      "right": "rooster"
+    },
+    {
+      "id": 74,
+      "file": "dice_permutations/074_top-tiger_left-fish_right-gourd.png",
+      "top": "tiger",
+      "left": "fish",
+      "right": "gourd"
+    },
+    {
+      "id": 75,
+      "file": "dice_permutations/075_top-tiger_left-fish_right-crab.png",
+      "top": "tiger",
+      "left": "fish",
+      "right": "crab"
+    },
+    {
+      "id": 76,
+      "file": "dice_permutations/076_top-tiger_left-fish_right-prawn.png",
+      "top": "tiger",
+      "left": "fish",
+      "right": "prawn"
+    },
+    {
+      "id": 77,
+      "file": "dice_permutations/077_top-tiger_left-prawn_right-rooster.png",
+      "top": "tiger",
+      "left": "prawn",
+      "right": "rooster"
+    },
+    {
+      "id": 78,
+      "file": "dice_permutations/078_top-tiger_left-prawn_right-gourd.png",
+      "top": "tiger",
+      "left": "prawn",
+      "right": "gourd"
+    },
+    {
+      "id": 79,
+      "file": "dice_permutations/079_top-tiger_left-prawn_right-crab.png",
+      "top": "tiger",
+      "left": "prawn",
+      "right": "crab"
+    },
+    {
+      "id": 80,
+      "file": "dice_permutations/080_top-tiger_left-prawn_right-fish.png",
+      "top": "tiger",
+      "left": "prawn",
+      "right": "fish"
+    },
+    {
+      "id": 81,
+      "file": "dice_permutations/081_top-fish_left-rooster_right-gourd.png",
+      "top": "fish",
+      "left": "rooster",
+      "right": "gourd"
+    },
+    {
+      "id": 82,
+      "file": "dice_permutations/082_top-fish_left-rooster_right-crab.png",
+      "top": "fish",
+      "left": "rooster",
+      "right": "crab"
+    },
+    {
+      "id": 83,
+      "file": "dice_permutations/083_top-fish_left-rooster_right-tiger.png",
+      "top": "fish",
+      "left": "rooster",
+      "right": "tiger"
+    },
+    {
+      "id": 84,
+      "file": "dice_permutations/084_top-fish_left-rooster_right-prawn.png",
+      "top": "fish",
+      "left": "rooster",
+      "right": "prawn"
+    },
+    {
+      "id": 85,
+      "file": "dice_permutations/085_top-fish_left-gourd_right-rooster.png",
+      "top": "fish",
+      "left": "gourd",
+      "right": "rooster"
+    },
+    {
+      "id": 86,
+      "file": "dice_permutations/086_top-fish_left-gourd_right-crab.png",
+      "top": "fish",
+      "left": "gourd",
+      "right": "crab"
+    },
+    {
+      "id": 87,
+      "file": "dice_permutations/087_top-fish_left-gourd_right-tiger.png",
+      "top": "fish",
+      "left": "gourd",
+      "right": "tiger"
+    },
+    {
+      "id": 88,
+      "file": "dice_permutations/088_top-fish_left-gourd_right-prawn.png",
+      "top": "fish",
+      "left": "gourd",
+      "right": "prawn"
+    },
+    {
+      "id": 89,
+      "file": "dice_permutations/089_top-fish_left-crab_right-rooster.png",
+      "top": "fish",
+      "left": "crab",
+      "right": "rooster"
+    },
+    {
+      "id": 90,
+      "file": "dice_permutations/090_top-fish_left-crab_right-gourd.png",
+      "top": "fish",
+      "left": "crab",
+      "right": "gourd"
+    },
+    {
+      "id": 91,
+      "file": "dice_permutations/091_top-fish_left-crab_right-tiger.png",
+      "top": "fish",
+      "left": "crab",
+      "right": "tiger"
+    },
+    {
+      "id": 92,
+      "file": "dice_permutations/092_top-fish_left-crab_right-prawn.png",
+      "top": "fish",
+      "left": "crab",
+      "right": "prawn"
+    },
+    {
+      "id": 93,
+      "file": "dice_permutations/093_top-fish_left-tiger_right-rooster.png",
+      "top": "fish",
+      "left": "tiger",
+      "right": "rooster"
+    },
+    {
+      "id": 94,
+      "file": "dice_permutations/094_top-fish_left-tiger_right-gourd.png",
+      "top": "fish",
+      "left": "tiger",
+      "right": "gourd"
+    },
+    {
+      "id": 95,
+      "file": "dice_permutations/095_top-fish_left-tiger_right-crab.png",
+      "top": "fish",
+      "left": "tiger",
+      "right": "crab"
+    },
+    {
+      "id": 96,
+      "file": "dice_permutations/096_top-fish_left-tiger_right-prawn.png",
+      "top": "fish",
+      "left": "tiger",
+      "right": "prawn"
+    },
+    {
+      "id": 97,
+      "file": "dice_permutations/097_top-fish_left-prawn_right-rooster.png",
+      "top": "fish",
+      "left": "prawn",
+      "right": "rooster"
+    },
+    {
+      "id": 98,
+      "file": "dice_permutations/098_top-fish_left-prawn_right-gourd.png",
+      "top": "fish",
+      "left": "prawn",
+      "right": "gourd"
+    },
+    {
+      "id": 99,
+      "file": "dice_permutations/099_top-fish_left-prawn_right-crab.png",
+      "top": "fish",
+      "left": "prawn",
+      "right": "crab"
+    },
+    {
+      "id": 100,
+      "file": "dice_permutations/100_top-fish_left-prawn_right-tiger.png",
+      "top": "fish",
+      "left": "prawn",
+      "right": "tiger"
+    },
+    {
+      "id": 101,
+      "file": "dice_permutations/101_top-prawn_left-rooster_right-gourd.png",
+      "top": "prawn",
+      "left": "rooster",
+      "right": "gourd"
+    },
+    {
+      "id": 102,
+      "file": "dice_permutations/102_top-prawn_left-rooster_right-crab.png",
+      "top": "prawn",
+      "left": "rooster",
+      "right": "crab"
+    },
+    {
+      "id": 103,
+      "file": "dice_permutations/103_top-prawn_left-rooster_right-tiger.png",
+      "top": "prawn",
+      "left": "rooster",
+      "right": "tiger"
+    },
+    {
+      "id": 104,
+      "file": "dice_permutations/104_top-prawn_left-rooster_right-fish.png",
+      "top": "prawn",
+      "left": "rooster",
+      "right": "fish"
+    },
+    {
+      "id": 105,
+      "file": "dice_permutations/105_top-prawn_left-gourd_right-rooster.png",
+      "top": "prawn",
+      "left": "gourd",
+      "right": "rooster"
+    },
+    {
+      "id": 106,
+      "file": "dice_permutations/106_top-prawn_left-gourd_right-crab.png",
+      "top": "prawn",
+      "left": "gourd",
+      "right": "crab"
+    },
+    {
+      "id": 107,
+      "file": "dice_permutations/107_top-prawn_left-gourd_right-tiger.png",
+      "top": "prawn",
+      "left": "gourd",
+      "right": "tiger"
+    },
+    {
+      "id": 108,
+      "file": "dice_permutations/108_top-prawn_left-gourd_right-fish.png",
+      "top": "prawn",
+      "left": "gourd",
+      "right": "fish"
+    },
+    {
+      "id": 109,
+      "file": "dice_permutations/109_top-prawn_left-crab_right-rooster.png",
+      "top": "prawn",
+      "left": "crab",
+      "right": "rooster"
+    },
+    {
+      "id": 110,
+      "file": "dice_permutations/110_top-prawn_left-crab_right-gourd.png",
+      "top": "prawn",
+      "left": "crab",
+      "right": "gourd"
+    },
+    {
+      "id": 111,
+      "file": "dice_permutations/111_top-prawn_left-crab_right-tiger.png",
+      "top": "prawn",
+      "left": "crab",
+      "right": "tiger"
+    },
+    {
+      "id": 112,
+      "file": "dice_permutations/112_top-prawn_left-crab_right-fish.png",
+      "top": "prawn",
+      "left": "crab",
+      "right": "fish"
+    },
+    {
+      "id": 113,
+      "file": "dice_permutations/113_top-prawn_left-tiger_right-rooster.png",
+      "top": "prawn",
+      "left": "tiger",
+      "right": "rooster"
+    },
+    {
+      "id": 114,
+      "file": "dice_permutations/114_top-prawn_left-tiger_right-gourd.png",
+      "top": "prawn",
+      "left": "tiger",
+      "right": "gourd"
+    },
+    {
+      "id": 115,
+      "file": "dice_permutations/115_top-prawn_left-tiger_right-crab.png",
+      "top": "prawn",
+      "left": "tiger",
+      "right": "crab"
+    },
+    {
+      "id": 116,
+      "file": "dice_permutations/116_top-prawn_left-tiger_right-fish.png",
+      "top": "prawn",
+      "left": "tiger",
+      "right": "fish"
+    },
+    {
+      "id": 117,
+      "file": "dice_permutations/117_top-prawn_left-fish_right-rooster.png",
+      "top": "prawn",
+      "left": "fish",
+      "right": "rooster"
+    },
+    {
+      "id": 118,
+      "file": "dice_permutations/118_top-prawn_left-fish_right-gourd.png",
+      "top": "prawn",
+      "left": "fish",
+      "right": "gourd"
+    },
+    {
+      "id": 119,
+      "file": "dice_permutations/119_top-prawn_left-fish_right-crab.png",
+      "top": "prawn",
+      "left": "fish",
+      "right": "crab"
+    },
+    {
+      "id": 120,
+      "file": "dice_permutations/120_top-prawn_left-fish_right-tiger.png",
+      "top": "prawn",
+      "left": "fish",
+      "right": "tiger"
+    }
+  ]
+}

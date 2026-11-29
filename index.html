@@ -107,18 +107,13 @@
             class="w-64 sm:w-80 md:w-[340px] h-auto overflow-visible"
           >
             <defs>
-              <linearGradient
-                id="dealer-skin"
-                x1="15%"
-                y1="0%"
-                x2="85%"
-                y2="95%"
-              >
-                <stop offset="0%" stop-color="#ffe7d9" />
-                <stop offset="45%" stop-color="#fad0b8" />
-                <stop offset="82%" stop-color="#eab294" />
-                <stop offset="100%" stop-color="#d69574" />
-              </linearGradient>
+              <radialGradient id="dealer-skin" cx="37%" cy="25%" r="82%">
+                <stop offset="0%" stop-color="#fff4eb" />
+                <stop offset="32%" stop-color="#f7d5c2" />
+                <stop offset="64%" stop-color="#e9b397" />
+                <stop offset="88%" stop-color="#cf9074" />
+                <stop offset="100%" stop-color="#b97860" />
+              </radialGradient>
               <linearGradient
                 id="finger-shade"
                 x1="0%"
@@ -126,14 +121,16 @@
                 x2="100%"
                 y2="0%"
               >
-                <stop offset="0%" stop-color="#e3a484" />
-                <stop offset="45%" stop-color="#fcd5be" />
-                <stop offset="100%" stop-color="#d89777" />
+                <stop offset="0%" stop-color="#c98e73" />
+                <stop offset="24%" stop-color="#edbca2" />
+                <stop offset="58%" stop-color="#f7d4c1" />
+                <stop offset="82%" stop-color="#e5ad91" />
+                <stop offset="100%" stop-color="#bd8068" />
               </linearGradient>
               <radialGradient id="bamboo-weave" cx="50%" cy="45%" r="55%">
-                <stop offset="0%" stop-color="#fef08a" />
-                <stop offset="70%" stop-color="#facc15" />
-                <stop offset="100%" stop-color="#d97706" />
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.58" />
+                <stop offset="70%" stop-color="#fbfdff" stop-opacity="0.42" />
+                <stop offset="100%" stop-color="#e8eef4" stop-opacity="0.32" />
               </radialGradient>
             </defs>
 
@@ -164,6 +161,10 @@
                 stroke-width="2"
               />
 
+              <image id="bowl-die-1" class="bowl-result-tile" x="-34" y="-30" width="34" height="34" preserveAspectRatio="xMidYMid meet" href="./assets/dice_permutations/000_blank_die.png" aria-hidden="true" />
+              <image id="bowl-die-2" class="bowl-result-tile" x="0" y="-30" width="34" height="34" preserveAspectRatio="xMidYMid meet" href="./assets/dice_permutations/000_blank_die.png" aria-hidden="true" />
+              <image id="bowl-die-3" class="bowl-result-tile" x="-17" y="-1" width="34" height="34" preserveAspectRatio="xMidYMid meet" href="./assets/dice_permutations/000_blank_die.png" aria-hidden="true" />
+
               <g
                 id="top-bamboo-lid"
                 style="
@@ -177,10 +178,12 @@
                   cy="0"
                   r="31"
                   fill="url(#bamboo-weave)"
-                  stroke="#92400e"
-                  stroke-width="1.8"
+                  fill-opacity="0.72"
+                  stroke="#ffffff"
+                  stroke-width="2"
+                  stroke-opacity="0.96"
                 />
-                <g stroke="#b45309" stroke-width="1.2">
+                <g stroke="#aab6c2" stroke-width="0.85" opacity="0.3">
                   <path
                     d="M-22 -14 H22 M-26 -7 H26 M-28 0 H28 M-26 7 H26 M-22 14 H22"
                   />
@@ -193,204 +196,33 @@
                   cy="0"
                   r="25"
                   fill="none"
-                  stroke="#78350f"
-                  stroke-width="2.2"
+                  stroke="#ffffff"
+                  stroke-width="1.4"
+                  stroke-opacity="0.72"
                   stroke-dasharray="5 3"
+                />
+                <ellipse
+                  cx="-10"
+                  cy="-20"
+                  rx="13"
+                  ry="3.2"
+                  fill="#ffffff"
+                  fill-opacity="0.3"
                 />
               </g>
             </g>
 
             <g id="dealer-left-hand">
-              <path
-                d="M14 0 L48 0 C53 16, 59 29, 64 38 L78 55 C80 58, 76 61, 73 59 L61 48 L71 74 C72.5 78, 67.5 80, 65.5 76 L55 53 L62 81 C63.2 85, 58 86.5, 56.3 82 L47 55 L52 80 C53 84, 48 85, 46.5 81 L39 55 L42 74 C43 77.5, 38.5 78.5, 37.2 75 L28 49 C22 36, 17 18, 14 0 Z"
-                fill="#b47b5c"
-                transform="translate(2, 3)"
-              />
-              <path
-                d="M14 0 L48 0 C53 16, 58 28, 62 37 C64 42, 60 48, 53 50 L36 52 C29 51, 24 44, 21 33 C18 22, 16 11, 14 0 Z"
-                fill="url(#dealer-skin)"
-                stroke="#c68565"
-                stroke-width="1.2"
-              />
-              <path
-                d="M27 45 L36 73 C37.2 76.5, 41.8 75.5, 40.8 71.8 L34 45"
-                fill="url(#finger-shade)"
-                stroke="#c68565"
-                stroke-width="1.15"
-                stroke-linecap="round"
-              />
-              <ellipse
-                cx="38.6"
-                cy="72.4"
-                rx="1.4"
-                ry="2"
-                transform="rotate(-16 38.6 72.4)"
-                fill="#fff1ea"
-              />
-              <path
-                d="M34 47 L45.5 80 C46.8 83.8, 51.8 82.6, 50.6 78.6 L41 46"
-                fill="url(#finger-shade)"
-                stroke="#c68565"
-                stroke-width="1.15"
-                stroke-linecap="round"
-              />
-              <ellipse
-                cx="48.2"
-                cy="79.2"
-                rx="1.5"
-                ry="2.2"
-                transform="rotate(-17 48.2 79.2)"
-                fill="#fff1ea"
-              />
-              <path
-                d="M41.5 46 L55.2 81.5 C56.7 85.4, 61.8 84, 60.4 79.8 L48.5 44"
-                fill="url(#finger-shade)"
-                stroke="#c68565"
-                stroke-width="1.15"
-                stroke-linecap="round"
-              />
-              <ellipse
-                cx="58"
-                cy="80.5"
-                rx="1.6"
-                ry="2.3"
-                transform="rotate(-19 58 80.5)"
-                fill="#fff1ea"
-              />
-              <path
-                d="M49 42 L64.5 75.2 C66.2 78.8, 71 77, 69.3 73.2 L55.5 39"
-                fill="url(#finger-shade)"
-                stroke="#c68565"
-                stroke-width="1.15"
-                stroke-linecap="round"
-              />
-              <ellipse
-                cx="67.1"
-                cy="74"
-                rx="1.5"
-                ry="2.2"
-                transform="rotate(-22 67.1 74)"
-                fill="#fff1ea"
-              />
-              <path
-                d="M56.5 33 L73.5 53.5 C75.8 56.2, 72.2 59.5, 69.5 56.8 L54 40.5"
-                fill="url(#dealer-skin)"
-                stroke="#c68565"
-                stroke-width="1.15"
-                stroke-linecap="round"
-              />
-              <ellipse
-                cx="71.6"
-                cy="54.8"
-                rx="1.4"
-                ry="2"
-                transform="rotate(-38 71.6 54.8)"
-                fill="#fff1ea"
-              />
-              <path
-                d="M32 43 Q35 41.5 38 43 M40 42.5 Q43 41 46 42.5 M48 40 Q51 38.5 54 40"
-                stroke="#d49373"
-                stroke-width="1"
-                fill="none"
-                stroke-linecap="round"
-              />
+              <path d="M15 -7 H47 C50 9 54 22 60 33 L75 48 Q80 53 77 58 Q73 62 69 57 L61 49 L70 72 Q72 78 68 81 Q63 83 60 77 L52 56 L58 77 Q60 84 54 86 Q49 87 47 81 L40 58 L45 76 Q47 82 41 84 Q36 85 34 79 L29 57 L31 72 Q33 79 27 81 Q21 82 19 75 L17 50 C12 39 10 23 15 -7 Z" fill="url(#dealer-skin)" stroke="#c8876c" stroke-width="1.15" stroke-linejoin="round"/>
+              <path d="M19 0 Q29 3 44 1 M20 7 Q31 10 46 8" fill="none" stroke="#fff8f2" stroke-width="2" stroke-linecap="round" opacity=".42"/>
+              <path d="M31 46 Q33 54 34 63 M40 45 Q42 54 43 64 M49 43 Q52 52 54 63 M57 40 Q61 48 64 55" fill="none" stroke="#b97860" stroke-width=".9" stroke-linecap="round" opacity=".48"/>
+              <path d="M22 73 Q25 75 28 73 M36 77 Q39 79 42 77 M50 78 Q53 80 56 78 M63 72 Q66 74 69 72" fill="none" stroke="#fff4ed" stroke-width="1.4" stroke-linecap="round" opacity=".78"/>
+              <path d="M48 37 Q52 39 56 37" fill="none" stroke="#bd8068" stroke-width=".9" stroke-linecap="round" opacity=".48"/>
             </g>
 
             <g id="dealer-right-hand">
               <g transform="translate(320, 0) scale(-1, 1)">
-                <path
-                  d="M14 0 L48 0 C53 16, 59 29, 64 38 L78 55 C80 58, 76 61, 73 59 L61 48 L71 74 C72.5 78, 67.5 80, 65.5 76 L55 53 L62 81 C63.2 85, 58 86.5, 56.3 82 L47 55 L52 80 C53 84, 48 85, 46.5 81 L39 55 L42 74 C43 77.5, 38.5 78.5, 37.2 75 L28 49 C22 36, 17 18, 14 0 Z"
-                  fill="#b47b5c"
-                  transform="translate(-2, 3)"
-                />
-                <path
-                  d="M14 0 L48 0 C53 16, 58 28, 62 37 C64 42, 60 48, 53 50 L36 52 C29 51, 24 44, 21 33 C18 22, 16 11, 14 0 Z"
-                  fill="url(#dealer-skin)"
-                  stroke="#c68565"
-                  stroke-width="1.2"
-                />
-                <path
-                  d="M27 45 L36 73 C37.2 76.5, 41.8 75.5, 40.8 71.8 L34 45"
-                  fill="url(#finger-shade)"
-                  stroke="#c68565"
-                  stroke-width="1.15"
-                  stroke-linecap="round"
-                />
-                <ellipse
-                  cx="38.6"
-                  cy="72.4"
-                  rx="1.4"
-                  ry="2"
-                  transform="rotate(-16 38.6 72.4)"
-                  fill="#fff1ea"
-                />
-                <path
-                  d="M34 47 L45.5 80 C46.8 83.8, 51.8 82.6, 50.6 78.6 L41 46"
-                  fill="url(#finger-shade)"
-                  stroke="#c68565"
-                  stroke-width="1.15"
-                  stroke-linecap="round"
-                />
-                <ellipse
-                  cx="48.2"
-                  cy="79.2"
-                  rx="1.5"
-                  ry="2.2"
-                  transform="rotate(-17 48.2 79.2)"
-                  fill="#fff1ea"
-                />
-                <path
-                  d="M41.5 46 L55.2 81.5 C56.7 85.4, 61.8 84, 60.4 79.8 L48.5 44"
-                  fill="url(#finger-shade)"
-                  stroke="#c68565"
-                  stroke-width="1.15"
-                  stroke-linecap="round"
-                />
-                <ellipse
-                  cx="58"
-                  cy="80.5"
-                  rx="1.6"
-                  ry="2.3"
-                  transform="rotate(-19 58 80.5)"
-                  fill="#fff1ea"
-                />
-                <path
-                  d="M49 42 L64.5 75.2 C66.2 78.8, 71 77, 69.3 73.2 L55.5 39"
-                  fill="url(#finger-shade)"
-                  stroke="#c68565"
-                  stroke-width="1.15"
-                  stroke-linecap="round"
-                />
-                <ellipse
-                  cx="67.1"
-                  cy="74"
-                  rx="1.5"
-                  ry="2.2"
-                  transform="rotate(-22 67.1 74)"
-                  fill="#fff1ea"
-                />
-                <path
-                  d="M56.5 33 L73.5 53.5 C75.8 56.2, 72.2 59.5, 69.5 56.8 L54 40.5"
-                  fill="url(#dealer-skin)"
-                  stroke="#c68565"
-                  stroke-width="1.15"
-                  stroke-linecap="round"
-                />
-                <ellipse
-                  cx="71.6"
-                  cy="54.8"
-                  rx="1.4"
-                  ry="2"
-                  transform="rotate(-38 71.6 54.8)"
-                  fill="#fff1ea"
-                />
-                <path
-                  d="M32 43 Q35 41.5 38 43 M40 42.5 Q43 41 46 42.5 M48 40 Q51 38.5 54 40"
-                  stroke="#d49373"
-                  stroke-width="1"
-                  fill="none"
-                  stroke-linecap="round"
-                />
+                <use href="#dealer-left-hand"/>
               </g>
             </g>
           </svg>
@@ -417,12 +249,14 @@
           </div>
 
           <button
+            id="sound-toggle-btn"
             onclick="SoundEngine.toggleMute()"
             class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-amber-800 border-2 border-amber-400 border-b-4 text-white flex items-center justify-center shadow cursor-pointer"
             title="បើក ឬបិទសំឡេង"
           >
             <span id="sound-icon" class="text-sm sm:text-base">🔊</span>
           </button>
+          <div id="header-view-toggle" class="flex items-center shrink-0"></div>
         </div>
       </header>
 
