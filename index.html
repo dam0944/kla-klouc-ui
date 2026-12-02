@@ -1,610 +1,243 @@
-﻿<!doctype html>
+<!DOCTYPE html>
 <html lang="km">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
-    />
-    <title>ហ្គេមខ្លាឃ្លោក</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700;900&family=Fredoka:wght@600;700&family=Inter:wght@600;700;800;900&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="./css/index.css" />
-  </head>
-  <body class="flex flex-col justify-between">
-    <div
-      id="portrait-warning"
-      class="hidden fixed inset-0 z-[100] bg-stone-950 flex-col items-center justify-center p-6 text-center text-white"
-    >
-      <div
-        class="w-20 h-20 rounded-2xl bg-amber-900 border-2 border-amber-400 flex items-center justify-center mb-4"
-      >
-        <svg
-          viewBox="0 0 64 64"
-          class="w-12 h-12 text-amber-300 animate-phone-tilt"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="3.5"
-        >
-          <rect x="18" y="8" width="28" height="48" rx="5" />
-          <circle cx="32" cy="50" r="2" fill="currentColor" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ខ្លាឃ្លោក - Khmer Kla Klouk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700;900&family=Cinzel:wght@700;900&family=Inter:wght@600;700;800;900&family=Moul&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/index.css" />
+</head>
+<body>
+  <div class="orientation-prompt" id="orientationPrompt" role="dialog" aria-modal="true" aria-labelledby="orientationTitle">
+    <div class="orientation-card">
+      <div class="orientation-icon" aria-hidden="true">↻</div>
+      <h1 id="orientationTitle">សូមបង្វិលទូរស័ព្ទ</h1>
+      <p>Please switch to landscape mode for the best game view.</p>
+      <button id="enableLandscapeBtn" type="button">Play in Landscape</button>
+    </div>
+  </div>
+  <div class="game-viewport" id="gameViewport">
+    <header class="top-hud">
+      <div class="top-left-group">
+        <button class="teal-circle-btn" id="btnMenuToggle" title="Menu & Controls">
+          <svg width="24" height="20" viewBox="0 0 24 20" fill="none">
+            <rect x="2" y="2" width="20" height="3.6" rx="1.8" fill="#fff8d6"/>
+            <rect x="2" y="8.2" width="20" height="3.6" rx="1.8" fill="#fff8d6"/>
+            <rect x="2" y="14.4" width="20" height="3.6" rx="1.8" fill="#fff8d6"/>
+          </svg>
+        </button>
+        <div class="hex-player" id="featPlayer0">
+          <div class="hex-avatar" id="featAvatar0"></div>
+          <div class="hex-chevron-banner">
+            <div class="hex-pid">MTNASVNA349</div>
+            <div class="hex-bal" id="featBal0">196,002៛</div>
+          </div>
+        </div>
+      </div>
+      <div class="alarm-clock-wrap" id="alarmClockWrap" title="Click to cycle round duration (15s / 30s / 50s)">
+        <svg class="alarm-clock-svg" viewBox="0 0 100 104">
+          <defs>
+            <radialGradient id="cyanBellGrad" cx="35%" cy="28%" r="70%">
+              <stop offset="0%" stop-color="#fff4b0"/>
+              <stop offset="42%" stop-color="#ffd13b"/>
+              <stop offset="82%" stop-color="#cc8a06"/>
+              <stop offset="100%" stop-color="#754700"/>
+            </radialGradient>
+            <linearGradient id="chromeLegGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fff7cc"/>
+              <stop offset="45%" stop-color="#e5b222"/>
+              <stop offset="100%" stop-color="#784904"/>
+            </linearGradient>
+            <radialGradient id="clockFaceGrad" cx="45%" cy="38%" r="60%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="72%" stop-color="#fff9e8"/>
+              <stop offset="100%" stop-color="#f2dfb0"/>
+            </radialGradient>
+          </defs>
+          <path d="M26,80 L16,96 Q14,100 19,102 Q23,103 26,99 L36,85 Z" fill="url(#chromeLegGrad)" stroke="#4d2e00" stroke-width="1.5"/>
+          <path d="M74,80 L84,96 Q86,100 81,102 Q77,103 74,99 L64,85 Z" fill="url(#chromeLegGrad)" stroke="#4d2e00" stroke-width="1.5"/>
+          <rect x="47" y="10" width="6" height="12" rx="2" fill="url(#chromeLegGrad)" stroke="#4d2e00" stroke-width="1.2"/>
+          <rect x="40" y="7" width="20" height="5" rx="2.5" fill="url(#chromeLegGrad)" stroke="#4d2e00" stroke-width="1.2"/>
+          <g transform="rotate(-34 25 32)">
+            <rect x="22" y="4" width="6" height="8" rx="1.5" fill="url(#chromeLegGrad)" stroke="#4d2e00" stroke-width="1.2"/>
+            <path d="M6,34 A19,19 0 0,1 44,34 Z" fill="url(#cyanBellGrad)" stroke="#5c3500" stroke-width="2"/>
+          </g>
+          <g transform="rotate(34 75 32)">
+            <rect x="72" y="4" width="6" height="8" rx="1.5" fill="url(#chromeLegGrad)" stroke="#4d2e00" stroke-width="1.2"/>
+            <path d="M56,34 A19,19 0 0,1 94,34 Z" fill="url(#cyanBellGrad)" stroke="#5c3500" stroke-width="2"/>
+          </g>
+          <circle cx="50" cy="56" r="35" fill="url(#cyanBellGrad)" stroke="#5c3500" stroke-width="2.5"/>
+          <circle cx="50" cy="56" r="29" fill="url(#clockFaceGrad)" stroke="#8c5a00" stroke-width="1.5"/>
+          <g id="clockTicksLayer"></g>
+          <text x="50" y="63" text-anchor="middle" fill="#4a2800" font-family="Inter, sans-serif" font-weight="900" font-size="23" id="clockDigitsText">0</text>
+          <path d="M25,38 Q50,24 75,38 L66,68 Q45,56 25,66 Z" fill="rgba(255,255,255,0.28)" pointer-events="none"/>
         </svg>
       </div>
-      <h2 class="text-xl font-black text-amber-400 mb-2">
-        សូមបង្វិលទូរស័ព្ទផ្តេក
-      </h2>
-      <p class="text-sm text-stone-300 max-w-xs mb-5">
-        ហ្គេម ខ្លាឃ្លោគ តម្រូវឱ្យលេងក្នុងទម្រង់អេក្រង់ផ្តេក
-        ដើម្បីមើលឃើញតារាងចាក់ និងអ្នកលេងទាំង ៦ នាក់បានពេញលេញ។
-      </p>
-      <button
-        type="button"
-        onclick="requestLandscapeFullscreen()"
-        class="btn-3d bg-amber-400 text-stone-950 px-5 py-2.5 text-sm border-b-4 border-amber-700"
-      >
-        បង្វិលអេក្រង់ផ្តេក
+
+      <div class="top-right-group">
+        <button class="teal-circle-btn" id="btnChatToggle" title="Table Feed & History">
+          <svg width="24" height="22" viewBox="0 0 24 22" fill="none">
+            <path d="M12,2 C6.2,2 1.8,5.8 1.8,10.5 C1.8,13.1 3.2,15.4 5.4,17 L4.2,20.5 L8.2,18.7 C9.4,19 10.7,19.2 12,19.2 C17.8,19.2 22.2,15.4 22.2,10.7 C22.2,5.8 17.8,2 12,2 Z" fill="#fff8d6"/>
+            <circle cx="7.8" cy="10.6" r="1.5" fill="#0d4a33"/>
+            <circle cx="12" cy="10.6" r="1.5" fill="#0d4a33"/>
+            <circle cx="16.2" cy="10.6" r="1.5" fill="#0d4a33"/>
+          </svg>
+        </button>
+        <div class="hex-player" id="featPlayer1">
+          <div class="hex-avatar" id="featAvatar1"></div>
+          <div class="hex-chevron-banner">
+            <div class="hex-pid">MTNASVPG301</div>
+            <div class="hex-bal" id="featBal1">134,500៛</div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main class="arena-middle">
+      <div class="side-players-col left">
+        <div class="side-hex-player" id="sidePlayer0">
+          <div class="hex-avatar" id="sideAvatar0"></div>
+          <div class="hex-chevron-banner">
+            <div class="hex-pid">MTNAS...</div>
+            <div class="hex-bal" id="sideBal0">30,000៛</div>
+          </div>
+        </div>
+
+        <div class="side-hex-player" id="sidePlayer1">
+          <div class="hex-avatar" id="sideAvatar1"></div>
+          <div class="hex-chevron-banner">
+            <div class="hex-pid">MTNAS...</div>
+            <div class="hex-bal" id="sideBal1">70,700៛</div>
+          </div>
+        </div>
+      </div>
+      <div class="boards-cluster">
+        <div class="combo-board" id="leftComboBoard"></div>
+        <section class="main-board-frame" id="mainBoardFrame"></section>
+        <div class="combo-board" id="rightComboBoard"></div>
+      </div>
+      <div class="side-players-col right">
+        <div class="side-hex-player" id="sidePlayer2">
+          <div class="hex-avatar" id="sideAvatar2"></div>
+          <div class="hex-chevron-banner">
+            <div class="hex-pid">MTNAS...</div>
+            <div class="hex-bal" id="sideBal2">39,750៛</div>
+          </div>
+        </div>
+
+        <div class="side-hex-player" id="sidePlayer3">
+          <div class="hex-avatar" id="sideAvatar3"></div>
+          <div class="hex-chevron-banner">
+            <div class="hex-pid">MTNAS...</div>
+            <div class="hex-bal" id="sideBal3">10,061៛</div>
+          </div>
+        </div>
+      </div>
+      <div class="ribbon-overlay" id="ribbonOverlay">
+        <img class="banner-popup-img" id="bannerPopupImg" src="./assets/banner/b-2.png" alt="Banner" draggable="false" />
+      </div>
+      <div class="bowl-reveal-stage" id="bowlRevealStage">
+        <div class="bowl-assembly">
+          <div class="plate-wrap" id="goldGreekPlate">
+            <img class="gold-greek-plate-img" src="./assets/glossy/g-1.png" alt="Plate" draggable="false" />
+            <div class="iso-dice-cluster">
+              <div class="iso-die top-die" id="isoDieTop"></div>
+              <div class="iso-die left-die" id="isoDieLeft"></div>
+              <div class="iso-die right-die" id="isoDieRight"></div>
+            </div>
+            <img class="inverted-baroque-bowl" id="invertedBowl" src="./assets/glossy/g-2.png" alt="Bowl" draggable="false" />
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer class="bottom-dock-wrap">
+      <svg class="s-curve-backdrop-svg" viewBox="0 0 1280 76" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="tealDockGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#179e8e"/>
+            <stop offset="35%" stop-color="#0e7468"/>
+            <stop offset="100%" stop-color="#063b35"/>
+          </linearGradient>
+        </defs>
+        <path d="M0,12 L295,12 Q345,12 375,34 Q398,52 440,52 L840,52 Q882,52 905,34 Q935,12 985,12 L1280,12 L1280,76 L0,76 Z"
+              fill="url(#tealDockGrad)" stroke="#3de8d8" stroke-width="2"/>
+        <path d="M0,18 L292,18 Q340,18 370,40 Q395,58 440,58 L840,58 Q885,58 910,40 Q940,18 988,18 L1280,18"
+              fill="none" stroke="rgba(165,255,245,0.28)" stroke-width="1.5"/>
+      </svg>
+
+      <div class="bottom-dock-content">
+        <div class="dock-wallet" id="userWalletDock" title="Click to claim +200,000៛ bonus if needed">
+          <div class="dock-user-avatar" id="dockUserAvatar"></div>
+          <div class="dock-wallet-text">
+            <div class="dw-id">ITMKBMGS004</div>
+            <div class="dw-bal"><span id="userBalanceText">475,000</span><span class="khr-sub">KHR ▾</span></div>
+          </div>
+        </div>
+        <div class="khmer-chip-rack" id="khmerChipRack"></div>
+        <div class="dock-right-history" id="dockHistoryTrigger" title="View Roll History">
+          <span class="up-triangle-icon">▲</span>
+          <div class="mini-history-tile" id="miniHist0"></div>
+          <div class="mini-history-tile" id="miniHist1"></div>
+          <div class="mini-history-tile" id="miniHist2"></div>
+        </div>
+      </div>
+    </footer>
+    <div class="drawer-popover left-drawer" id="menuDrawer">
+      <div class="drawer-header">
+        <span>ម៉ឺនុយហ្គេម (Game Menu)</span>
+        <span style="cursor:pointer" id="closeMenuBtn">✕</span>
+      </div>
+      <button class="drawer-action-btn" id="autoPlayToggle" type="button" aria-pressed="false">
+        <span>▶ លេងស្វ័យប្រវត្តិ (Auto Play)</span>
+        <span>OFF</span>
+      </button>
+      <button class="drawer-action-btn" id="menuReplayRevealBtn">
+        <span>🎬 ក្រឡុក &amp; បង្ហាញលទ្ធផល (Reveal Now)</span>
+        <span>▶</span>
+      </button>
+      <button class="drawer-action-btn" id="menuRebetBtn">
+        <span>🔁 ភ្នាល់ម្ដងទៀត (Rebet)</span>
+        <span>↺</span>
+      </button>
+      <button class="drawer-action-btn" id="menuUndoBtn">
+        <span>↩ ថយក្រោយ (Undo Bet)</span>
+        <span>⌫</span>
+      </button>
+      <button class="drawer-action-btn" id="menuClearBtn">
+        <span>🗑 លុបការភ្នាល់ (Clear Bets)</span>
+        <span>✕</span>
+      </button>
+      <button class="drawer-action-btn" id="menuMuteBtn">
+        <span id="menuSoundLabel">🔊 សំឡេង (Sound: ON)</span>
+        <span>♪</span>
       </button>
     </div>
-
-    <div
-      id="fx-layer"
-      class="fixed inset-0 pointer-events-none z-40 overflow-hidden"
-    ></div>
-
-    <div
-      id="game-app-shell"
-      class="w-full h-full flex flex-col justify-between overflow-hidden"
-    >
-      <header
-        class="w-full h-[54px] sm:h-[62px] px-2 sm:px-4 pt-1 flex items-start justify-between shrink-0 relative z-20"
-      >
-        <div class="flex flex-col gap-0.5 z-20">
-          <div class="flex items-center gap-1.5">
-            <span
-              id="round-id-label"
-              class="text-[11px] sm:text-xs font-black text-white drop-shadow-[0_1px_2px_rgba(45,22,4,0.85)] tracking-wide"
-            >
-              #GB74586967
-            </span>
-            <button
-              onclick="openTableModal()"
-              class="bg-amber-900 hover:bg-amber-800 border border-amber-400 rounded-full px-2 py-0.5 text-[9px] sm:text-[10px] font-extrabold text-amber-200 flex items-center gap-1 shadow cursor-pointer"
-              title="ប្តូរតុលេង (អតិបរមា ៦ នាក់)"
-            >
-              <span
-                >តុទី
-                <strong id="current-table-num" class="text-white">1</strong>
-                (<span id="seat-count-badge" class="text-emerald-300">6/6</span
-                >)</span
-              >
-            </button>
-          </div>
-
-          <div
-            onclick="toggleHistoryDrawer()"
-            class="recent-results-box rounded-lg px-2 py-0.5 flex items-center gap-1.5 cursor-pointer hover:brightness-105 w-fit"
-            title="ចុចមើលប្រវត្តិលទ្ធផល"
-          >
-            <div
-              id="recent-results-strip"
-              class="flex items-center gap-1"
-            ></div>
-            <span class="text-[10px] font-black text-amber-900 pl-0.5">▼</span>
-          </div>
+    <div class="drawer-popover right-drawer" id="chatDrawer">
+      <div class="drawer-header">
+        <span>សារតុភ្នាល់ (Table Feed)</span>
+        <span style="cursor:pointer" id="closeChatBtn">✕</span>
+      </div>
+      <div id="chatFeedList" style="display:flex;flex-direction:column;gap:6px;font-size:11px;max-height:170px;overflow-y:auto;">
+        <div style="background:rgba(255,255,255,0.07);padding:6px 8px;border-radius:7px;">
+          <strong style="color:#ffd83d">MTNASVNA349:</strong> ភ្នាល់ បង្គា &amp; ខ្លា!
         </div>
-
-        <div
-          id="top-dealer-stage"
-          class="dealer-hands-plate fixed top-0 left-1/2 -translate-x-1/2 z-30 pointer-events-none flex items-start justify-center"
-        >
-          <svg
-            viewBox="0 0 320 96"
-            class="w-64 sm:w-80 md:w-[340px] h-auto overflow-visible"
-          >
-            <defs>
-              <radialGradient id="dealer-skin" cx="37%" cy="25%" r="82%">
-                <stop offset="0%" stop-color="#fff4eb" />
-                <stop offset="32%" stop-color="#f7d5c2" />
-                <stop offset="64%" stop-color="#e9b397" />
-                <stop offset="88%" stop-color="#cf9074" />
-                <stop offset="100%" stop-color="#b97860" />
-              </radialGradient>
-              <linearGradient
-                id="finger-shade"
-                x1="0%"
-                y1="0%"
-                x2="100%"
-                y2="0%"
-              >
-                <stop offset="0%" stop-color="#c98e73" />
-                <stop offset="24%" stop-color="#edbca2" />
-                <stop offset="58%" stop-color="#f7d4c1" />
-                <stop offset="82%" stop-color="#e5ad91" />
-                <stop offset="100%" stop-color="#bd8068" />
-              </linearGradient>
-              <radialGradient id="bamboo-weave" cx="50%" cy="45%" r="55%">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.58" />
-                <stop offset="70%" stop-color="#fbfdff" stop-opacity="0.42" />
-                <stop offset="100%" stop-color="#e8eef4" stop-opacity="0.32" />
-              </radialGradient>
-            </defs>
-
-            <g id="top-dealer-plate" transform="translate(160, 28)">
-              <circle
-                cx="0"
-                cy="0"
-                r="46"
-                fill="#f8fafc"
-                stroke="#94a3b8"
-                stroke-width="2"
-              />
-              <circle
-                cx="0"
-                cy="0"
-                r="40"
-                fill="none"
-                stroke="#1d4ed8"
-                stroke-width="3.5"
-                stroke-dasharray="6 4 2 4"
-              />
-              <circle
-                cx="0"
-                cy="0"
-                r="35"
-                fill="#fef3c7"
-                stroke="#b45309"
-                stroke-width="2"
-              />
-
-              <image id="bowl-die-1" class="bowl-result-tile" x="-34" y="-30" width="34" height="34" preserveAspectRatio="xMidYMid meet" href="./assets/dice_permutations/000_blank_die.png" aria-hidden="true" />
-              <image id="bowl-die-2" class="bowl-result-tile" x="0" y="-30" width="34" height="34" preserveAspectRatio="xMidYMid meet" href="./assets/dice_permutations/000_blank_die.png" aria-hidden="true" />
-              <image id="bowl-die-3" class="bowl-result-tile" x="-17" y="-1" width="34" height="34" preserveAspectRatio="xMidYMid meet" href="./assets/dice_permutations/000_blank_die.png" aria-hidden="true" />
-
-              <g
-                id="top-bamboo-lid"
-                style="
-                  transition:
-                    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
-                    opacity 0.35s ease;
-                "
-              >
-                <circle
-                  cx="0"
-                  cy="0"
-                  r="31"
-                  fill="url(#bamboo-weave)"
-                  fill-opacity="0.72"
-                  stroke="#ffffff"
-                  stroke-width="2"
-                  stroke-opacity="0.96"
-                />
-                <g stroke="#aab6c2" stroke-width="0.85" opacity="0.3">
-                  <path
-                    d="M-22 -14 H22 M-26 -7 H26 M-28 0 H28 M-26 7 H26 M-22 14 H22"
-                  />
-                  <path
-                    d="M-14 -22 V22 M-7 -26 V26 M0 -28 V28 M7 -26 V26 M14 -22 V22"
-                  />
-                </g>
-                <circle
-                  cx="0"
-                  cy="0"
-                  r="25"
-                  fill="none"
-                  stroke="#ffffff"
-                  stroke-width="1.4"
-                  stroke-opacity="0.72"
-                  stroke-dasharray="5 3"
-                />
-                <ellipse
-                  cx="-10"
-                  cy="-20"
-                  rx="13"
-                  ry="3.2"
-                  fill="#ffffff"
-                  fill-opacity="0.3"
-                />
-              </g>
-            </g>
-
-            <g id="dealer-left-hand">
-              <path d="M15 -7 H47 C50 9 54 22 60 33 L75 48 Q80 53 77 58 Q73 62 69 57 L61 49 L70 72 Q72 78 68 81 Q63 83 60 77 L52 56 L58 77 Q60 84 54 86 Q49 87 47 81 L40 58 L45 76 Q47 82 41 84 Q36 85 34 79 L29 57 L31 72 Q33 79 27 81 Q21 82 19 75 L17 50 C12 39 10 23 15 -7 Z" fill="url(#dealer-skin)" stroke="#c8876c" stroke-width="1.15" stroke-linejoin="round"/>
-              <path d="M19 0 Q29 3 44 1 M20 7 Q31 10 46 8" fill="none" stroke="#fff8f2" stroke-width="2" stroke-linecap="round" opacity=".42"/>
-              <path d="M31 46 Q33 54 34 63 M40 45 Q42 54 43 64 M49 43 Q52 52 54 63 M57 40 Q61 48 64 55" fill="none" stroke="#b97860" stroke-width=".9" stroke-linecap="round" opacity=".48"/>
-              <path d="M22 73 Q25 75 28 73 M36 77 Q39 79 42 77 M50 78 Q53 80 56 78 M63 72 Q66 74 69 72" fill="none" stroke="#fff4ed" stroke-width="1.4" stroke-linecap="round" opacity=".78"/>
-              <path d="M48 37 Q52 39 56 37" fill="none" stroke="#bd8068" stroke-width=".9" stroke-linecap="round" opacity=".48"/>
-            </g>
-
-            <g id="dealer-right-hand">
-              <g transform="translate(320, 0) scale(-1, 1)">
-                <use href="#dealer-left-hand"/>
-              </g>
-            </g>
-          </svg>
-
-          <div
-            id="top-revealed-dice"
-            class="hidden absolute top-[6px] left-1/2 -translate-x-1/2 flex items-center justify-center gap-1 bg-amber-50 px-2 py-1 rounded-full border-2 border-amber-600 shadow-lg"
-          ></div>
-        </div>
-
-        <div class="flex items-center gap-2 sm:gap-3 z-20">
-          <div
-            class="bg-gradient-to-b from-[#875f37] to-[#634222] border-2 border-[#e5c185] rounded-xl px-3 sm:px-4 py-1 flex flex-col items-center shadow-md min-w-[96px] sm:min-w-[128px]"
-          >
-            <span
-              class="text-[8px] sm:text-[10px] font-extrabold text-amber-100 tracking-wider"
-              >ប្រាក់ភ្នាល់សរុប</span
-            >
-            <span
-              id="player-total-bet"
-              class="text-xs sm:text-base font-black text-[#fde047] drop-shadow leading-tight"
-              >0៛</span
-            >
-          </div>
-
-          <button
-            id="sound-toggle-btn"
-            onclick="SoundEngine.toggleMute()"
-            class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-amber-800 border-2 border-amber-400 border-b-4 text-white flex items-center justify-center shadow cursor-pointer"
-            title="បើក ឬបិទសំឡេង"
-          >
-            <span id="sound-icon" class="text-sm sm:text-base">🔊</span>
-          </button>
-          <div id="header-view-toggle" class="flex items-center shrink-0"></div>
-        </div>
-      </header>
-
-      <main
-        class="flex-1 w-full px-1.5 sm:px-3 py-1 flex items-center justify-between gap-1.5 sm:gap-2.5 min-h-0 relative"
-      >
-        <aside
-          id="left-players-rail"
-          class="w-[74px] sm:w-[96px] h-full flex flex-col justify-around items-center py-1 shrink-0 z-10"
-        ></aside>
-
-        <section class="flex-1 h-full flex flex-col justify-between min-w-0">
-          <div
-            id="game-board-frame"
-            class="casino-board-frame flex-1 p-1.5 sm:p-2.5 flex flex-col justify-between min-h-0 relative"
-          >
-            <div class="gold-diamond -top-1.5 -left-1.5"></div>
-            <div class="gold-diamond -top-1.5 -right-1.5"></div>
-            <div class="gold-diamond -bottom-1.5 -left-1.5"></div>
-            <div class="gold-diamond -bottom-1.5 -right-1.5"></div>
-
-            <div
-              class="w-full h-full grid grid-cols-12 gap-1.5 sm:gap-2 min-h-0"
-            >
-              <div
-                id="left-combo-col"
-                class="col-span-2 h-full grid grid-rows-4 gap-1 sm:gap-1.5 min-h-0"
-              ></div>
-
-              <div
-                id="center-animals-grid"
-                class="col-span-8 h-full grid grid-cols-3 grid-rows-2 gap-1.5 sm:gap-2 min-h-0"
-              ></div>
-
-              <div
-                id="right-combo-col"
-                class="col-span-2 h-full grid grid-rows-4 gap-1 sm:gap-1.5 min-h-0"
-              ></div>
-            </div>
-          </div>
-
-          <div
-            class="stats-bar-wide mt-1 bg-amber-50 border-2 border-amber-600 rounded-lg px-2 py-0.5 sm:py-1 flex items-center justify-between shadow-sm shrink-0"
-          >
-            <div
-              id="stats-bar-items"
-              class="flex items-center justify-around flex-1 gap-1 sm:gap-3"
-            ></div>
-            <div
-              class="hidden sm:flex flex-col text-right pl-2 border-l border-amber-300 leading-none"
-            >
-              <span class="text-[9px] font-bold text-stone-600"
-                >ស្ថិតិសត្វចេញញឹកញាប់ និងកម្រ</span
-              >
-              <span class="text-[10px] font-black text-stone-800"
-                >៦០ ជុំចុងក្រោយ</span
-              >
-            </div>
-          </div>
-        </section>
-
-        <aside
-          id="right-players-rail"
-          class="w-[78px] sm:w-[100px] h-full flex flex-col justify-between items-center py-0.5 shrink-0 z-10"
-        ></aside>
-      </main>
-
-      <footer
-        class="bottom-bronze-rail w-full h-[74px] sm:h-[84px] flex items-end justify-between z-20 shrink-0 overflow-visible"
-      >
-        <div
-          id="user-profile-seat"
-          class="dock-left-wing flex items-center gap-2 sm:gap-3 pl-2 sm:pl-3.5 pr-4 sm:pr-6 shrink-0"
-        >
-          <button
-            onclick="openMenuModal()"
-            class="hamburger-bronze-btn w-8 h-9 sm:w-9 sm:h-11 rounded-lg flex flex-col items-center justify-center gap-1 shrink-0"
-            title="ម៉ឺនុយ / ច្បាប់ / តុលេង"
-          >
-            <span class="w-4 h-0.5 bg-amber-100 rounded-full"></span>
-            <span class="w-4 h-0.5 bg-amber-100 rounded-full"></span>
-            <span class="w-4 h-0.5 bg-amber-100 rounded-full"></span>
-          </button>
-
-          <div
-            class="avatar-gold-ring relative -mt-2 w-13 h-13 sm:w-16 sm:h-16 rounded-full bg-amber-100 overflow-hidden shrink-0 flex items-center justify-center z-10"
-          >
-            <img
-              src="./assets/users/pf-5.png"
-              alt="Player profile"
-              class="h-full w-full object-cover object-top"
-            />
-          </div>
-
-          <div
-            class="profile-bezel-card rounded-xl pl-4 sm:pl-5 pr-3 sm:pr-4 py-1.5 -ml-4 sm:-ml-5 flex flex-col justify-center min-w-[125px] sm:min-w-[165px]"
-          >
-            <div class="flex items-center gap-1.5 leading-none mb-1">
-              <span
-                class="inline-flex items-center justify-center w-4 h-4 rounded bg-amber-200 text-amber-950 text-[10px] font-black"
-                >☺</span
-              >
-              <span
-                class="profile-name text-xs sm:text-sm font-bold text-amber-100 tracking-wide truncate"
-                >guest123</span
-              >
-            </div>
-            <div
-              id="user-balance-display"
-              class="profile-balance text-xs sm:text-base font-black text-amber-300 tracking-tight leading-none drop-shadow"
-            >
-              999,994៛
-            </div>
-          </div>
-        </div>
-
-        <div
-          class="dock-center-tray flex-1 flex items-end justify-center px-1 sm:px-2 min-w-0"
-        >
-          <div
-            id="chip-rack"
-            class="chip-scroll-rack w-full"
-            role="radiogroup"
-            aria-label="ជ្រើសរើសតម្លៃកាក់ភ្នាល់"
-          ></div>
-        </div>
-
-        <div
-          class="dock-right-wing flex items-center gap-1.5 sm:gap-2 pl-3 sm:pl-4 pr-2 sm:pr-3 pb-2.5 shrink-0"
-        >
-          <button
-            onclick="GameEngine.doubleBets()"
-            class="dock-btn-3d dock-btn-x2 w-14 h-12 sm:w-16 sm:h-14 flex items-center justify-center"
-            title="បង្កើនប្រាក់ភ្នាល់ទាំងអស់ ២ ដង"
-          >
-            <span
-              class="relative z-10 font-black text-lg sm:text-xl tracking-tight text-[#141736] drop-shadow-[0_1px_0_rgba(255,255,255,0.45)]"
-            >
-              x2
-            </span>
-          </button>
-
-          <button
-            id="autoplay-toggle-btn"
-            onclick="GameEngine.toggleAutoPlay()"
-            aria-pressed="true"
-            aria-label="បើក ឬផ្អាកការក្រឡុកដោយស្វ័យប្រវត្តិ"
-            class="dock-btn-3d dock-btn-repeat auto-play-active w-14 h-12 sm:w-16 sm:h-14 flex items-center justify-center"
-            title="បិទការក្រឡុកស្វ័យប្រវត្តិ"
-          >
-            <svg
-              viewBox="0 0 48 48"
-              class="relative z-10 w-8 h-8 sm:w-10 sm:h-10 drop-shadow-[0_1px_0_rgba(255,255,255,0.4)]"
-            >
-              <circle
-                cx="28"
-                cy="25"
-                r="14"
-                fill="none"
-                stroke="#184d06"
-                stroke-width="5.5"
-              />
-              <circle
-                cx="28"
-                cy="25"
-                r="14"
-                fill="none"
-                stroke="#95e83a"
-                stroke-width="5.5"
-                stroke-dasharray="4.5 6.5"
-              />
-              <circle
-                cx="28"
-                cy="25"
-                r="9.5"
-                fill="none"
-                stroke="#184d06"
-                stroke-width="2.2"
-              />
-              <path
-                d="M23 9 C12 10, 8 20, 10 31"
-                fill="none"
-                stroke="#184d06"
-                stroke-width="3.6"
-                stroke-linecap="round"
-              />
-              <polygon points="5,29 10,37 15,29" fill="#184d06" />
-            </svg>
-          </button>
-
-          <button
-            onclick="GameEngine.clearMyBets()"
-            class="dock-btn-3d dock-btn-clear w-14 h-12 sm:w-16 sm:h-14 flex items-center justify-center"
-            title="លុបការភ្នាល់ក្នុងជុំនេះ"
-          >
-            <svg
-              viewBox="0 0 44 44"
-              class="relative z-10 w-7 h-7 sm:w-8 sm:h-8 drop-shadow-[0_1px_0_rgba(255,255,255,0.35)]"
-            >
-              <path
-                d="M12 12 L32 32 M32 12 L12 32"
-                stroke="#45230a"
-                stroke-width="6.5"
-                stroke-linecap="round"
-              />
-            </svg>
-          </button>
-        </div>
-      </footer>
-    </div>
-
-    <div
-      id="table-modal"
-      class="hidden fixed inset-0 z-50 bg-stone-950 flex items-center justify-center p-4"
-    >
-      <div
-        class="bg-stone-900 border-4 border-amber-400 rounded-2xl w-full max-w-lg p-4 sm:p-5 text-white shadow-2xl"
-      >
-        <div
-          class="flex items-center justify-between border-b border-stone-700 pb-3 mb-4"
-        >
-          <div>
-            <h3 class="text-lg font-black text-amber-400">
-              ជ្រើសរើសតុលេង (អ្នកលេងអតិបរមា ៦ នាក់)
-            </h3>
-            <p class="text-xs text-stone-300">
-              បើតុពេញ សូមប្តូរទៅតុទំនេរ ឬបង្កើតតុឯកជនសម្រាប់លេងជាក្រុម
-            </p>
-          </div>
-          <button
-            onclick="closeTableModal()"
-            class="w-8 h-8 rounded-lg bg-red-600 font-black text-white cursor-pointer"
-          >
-            ✕
-          </button>
-        </div>
-
-        <div
-          id="table-list-grid"
-          class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4"
-        ></div>
-
-        <div
-          class="flex items-center justify-between bg-stone-800 p-3 rounded-xl border border-amber-500"
-        >
-          <div>
-            <div class="text-xs font-bold text-amber-300">
-              បង្កើតតុឯកជនសម្រាប់ក្រុម
-            </div>
-            <div class="text-[11px] text-stone-300">
-              អញ្ជើញមិត្តភក្តិចូលលេងជុំគ្នា ៦ នាក់
-            </div>
-          </div>
-          <button
-            onclick="createPrivateRoom()"
-            class="btn-3d bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-2 text-xs border-b-4 border-emerald-900"
-          >
-            + បង្កើតតុថ្មី
-          </button>
+        <div style="background:rgba(255,255,255,0.07);padding:6px 8px;border-radius:7px;">
+          <strong style="color:#72efdd">MTNASVPG301:</strong> សំណាងល្អទាំងអស់គ្នា!
         </div>
       </div>
     </div>
-
-    <div
-      id="menu-modal"
-      class="hidden fixed inset-0 z-50 bg-stone-950 flex items-center justify-center p-4"
-    >
-      <div
-        class="bg-stone-900 border-4 border-amber-400 rounded-2xl w-full max-w-md p-4 sm:p-5 text-white shadow-2xl"
-      >
-        <div
-          class="flex items-center justify-between border-b border-stone-700 pb-3 mb-3"
-        >
-          <h3 class="text-lg font-black text-amber-400">ច្បាប់លេង និងម៉ឺនុយ</h3>
-          <button
-            onclick="closeMenuModal()"
-            class="w-8 h-8 rounded-lg bg-red-600 font-black text-white cursor-pointer"
-          >
-            ✕
-          </button>
-        </div>
-        <div class="space-y-2.5 text-xs text-stone-200 mb-4">
-          <div class="bg-stone-800 p-2.5 rounded-xl border border-stone-700">
-            <div class="font-black text-amber-300 mb-1">
-              ១. ភ្នាល់លើសត្វមួយប្រភេទ
-            </div>
-            <p>
-              ឈ្នះ <strong>1x</strong> (ឬ
-              <strong>2x / 4x / 6x</strong> តាមប្រអប់ពិសេស)
-              ប្រសិនបើគ្រាប់ឡុកឡាក់ចេញ ១, ២ ឬ ៣ គ្រាប់ដូចគ្នា។
-            </p>
-          </div>
-          <div class="bg-stone-800 p-2.5 rounded-xl border border-stone-700">
-            <div class="font-black text-amber-300 mb-1">
-              ២. ភ្នាល់ចាក់ខ្សែ / ចម្លាស់
-            </div>
-            <p>
-              ចាក់ប្រអប់គូសត្វខាងឆ្វេង ឬខាងស្តាំ ឈ្នះ <strong>5x</strong> ឬ
-              <strong>10x</strong> នៅពេលសត្វទាំងពីរចេញក្នុងជុំតែមួយ។
-            </p>
-          </div>
-        </div>
-        <div class="grid grid-cols-2 gap-2">
-          <button
-            onclick="closeMenuModal(); openTableModal();"
-            class="btn-3d bg-emerald-700 text-white py-2.5 text-xs border-b-4 border-emerald-950"
-          >
-            ⇄ ប្តូរតុលេង
-          </button>
-          <button
-            onclick="GameEngine.topUpDemoBalance()"
-            class="btn-3d bg-amber-500 text-stone-950 py-2.5 text-xs border-b-4 border-amber-800"
-          >
-            + បន្ថែមកាក់សាកល្បង (500K)
-          </button>
-        </div>
+    <div class="drawer-popover history-drawer" id="historyDrawer">
+      <div class="drawer-header">
+        <span>ប្រវត្តិក្រឡុក (Recent Rolls)</span>
+        <span style="cursor:pointer" id="closeHistoryBtn">✕</span>
       </div>
+      <div id="fullHistoryList" style="display:flex;flex-direction:column;gap:6px;max-height:190px;overflow-y:auto;font-size:11px;"></div>
     </div>
 
-    <div
-      id="history-drawer"
-      class="hidden fixed top-16 left-3 z-50 bg-stone-900 border-2 border-amber-400 rounded-xl p-3 w-72 sm:w-80 shadow-2xl text-white"
-    >
-      <div
-        class="flex items-center justify-between border-b border-stone-700 pb-2 mb-2"
-      >
-        <span class="text-xs font-black text-amber-400"
-          >ប្រវត្តិលទ្ធផល ១៥ ជុំចុងក្រោយ</span
-        >
-        <button
-          onclick="toggleHistoryDrawer()"
-          class="text-xs bg-stone-700 px-2 py-0.5 rounded font-bold cursor-pointer"
-        >
-          បិទ ✕
-        </button>
-      </div>
-      <div
-        id="history-list-rows"
-        class="flex flex-col gap-1.5 max-h-64 overflow-y-auto"
-      ></div>
-    </div>
+    <div class="toast-msg" id="toastMsg"></div>
+  </div>
 
-    <div
-      id="toast-banner"
-      class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-amber-400 text-stone-950 font-black text-xs sm:text-sm px-4 py-2 rounded-full border-2 border-stone-900 shadow-xl"
-    >
-      សារ
-    </div>
-    <script src="./js/index.js"></script>
-  </body>
+  <script src="./js/index.js"></script>
+</body>
 </html>
