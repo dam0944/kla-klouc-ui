@@ -1228,7 +1228,6 @@
         --board-h: min(calc((95vw) * 2 / 3), calc(100vh - 154px));
         justify-content: center;
       }
-      .side-players-col,
       .combo-board { display: none; }
       .bottom-dock-wrap { height: 62px; }
       .bottom-dock-content { padding: 0 8px 2px 10px; }
@@ -1257,6 +1256,10 @@
         transform: rotate(90deg);
         transform-origin: top left;
       }
+      .arena-middle {
+        --board-h: clamp(160px, min(calc(66vw), calc(100vw - 154px), calc((100dvh - 260px) * 2 / 3)), 320px);
+      }
+      .combo-board { display: none; }
     }
 
     @media (max-height: 500px) and (min-width: 661px) {
