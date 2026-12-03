@@ -16,18 +16,20 @@
       <h1 id="orientationTitle">សូមបង្វិលទូរស័ព្ទ</h1>
       <p>Please switch to landscape mode for the best game view.</p>
       <button id="enableLandscapeBtn" type="button">Play in Landscape</button>
-    </div>
+    </div>  
   </div>
   <div class="game-viewport" id="gameViewport">
     <header class="top-hud">
       <div class="top-left-group">
-        <button class="teal-circle-btn" id="btnMenuToggle" title="Menu & Controls">
-          <svg width="24" height="20" viewBox="0 0 24 20" fill="none">
-            <rect x="2" y="2" width="20" height="3.6" rx="1.8" fill="#fff8d6"/>
-            <rect x="2" y="8.2" width="20" height="3.6" rx="1.8" fill="#fff8d6"/>
-            <rect x="2" y="14.4" width="20" height="3.6" rx="1.8" fill="#fff8d6"/>
-          </svg>
-        </button>
+        <div class="menu-control">
+          <button class="teal-circle-btn" id="btnMenuToggle" title="Menu & Controls" aria-label="Open Game Menu">
+            <svg width="24" height="20" viewBox="0 0 24 20" fill="none">
+              <rect x="2" y="2" width="20" height="3.6" rx="1.8" fill="#fff8d6"/>
+              <rect x="2" y="8.2" width="20" height="3.6" rx="1.8" fill="#fff8d6"/>
+              <rect x="2" y="14.4" width="20" height="3.6" rx="1.8" fill="#fff8d6"/>
+            </svg>
+          </button>
+        </div>
         <div class="hex-player" id="featPlayer0">
           <div class="hex-avatar" id="featAvatar0"></div>
           <div class="hex-chevron-banner">
@@ -77,14 +79,45 @@
       </div>
 
       <div class="top-right-group">
-        <button class="teal-circle-btn" id="btnChatToggle" title="Table Feed & History">
-          <svg width="24" height="22" viewBox="0 0 24 22" fill="none">
-            <path d="M12,2 C6.2,2 1.8,5.8 1.8,10.5 C1.8,13.1 3.2,15.4 5.4,17 L4.2,20.5 L8.2,18.7 C9.4,19 10.7,19.2 12,19.2 C17.8,19.2 22.2,15.4 22.2,10.7 C22.2,5.8 17.8,2 12,2 Z" fill="#fff8d6"/>
-            <circle cx="7.8" cy="10.6" r="1.5" fill="#0d4a33"/>
-            <circle cx="12" cy="10.6" r="1.5" fill="#0d4a33"/>
-            <circle cx="16.2" cy="10.6" r="1.5" fill="#0d4a33"/>
-          </svg>
-        </button>
+        <div class="history-control">
+          <button class="teal-circle-btn" id="dockHistoryTrigger" type="button" title="View Roll History" aria-label="View Roll History">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4.5 7.5V3.8M4.5 7.5H8.2M4.8 7.4A8.5 8.5 0 1 1 3.7 13" stroke="#fff8d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12 7.2V12L15.2 14" stroke="#fff8d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="drawer-popover history-drawer" id="historyDrawer">
+            <div class="drawer-header">
+              <span>ប្រវត្តិក្រឡុក (Recent Rolls)</span>
+              <span style="cursor:pointer" id="closeHistoryBtn">✕</span>
+            </div>
+            <div id="fullHistoryList" style="display:flex;flex-direction:column;gap:6px;max-height:190px;overflow-y:auto;font-size:11px;"></div>
+          </div>
+        </div>
+        <div class="chat-control">
+          <button class="teal-circle-btn" id="btnChatToggle" type="button" title="Open Table Feed" aria-label="Open Table Feed">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 5.5h14v10H11l-4.5 3v-3H5v-10Z" stroke="#fff8d6" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="9" cy="10.5" r="1" fill="#fff8d6"/>
+              <circle cx="12" cy="10.5" r="1" fill="#fff8d6"/>
+              <circle cx="15" cy="10.5" r="1" fill="#fff8d6"/>
+            </svg>
+          </button>
+          <div class="drawer-popover right-drawer chat-drawer" id="chatDrawer">
+            <div class="drawer-header">
+              <span>សារតុភ្នាល់ (Table Feed)</span>
+              <span style="cursor:pointer" id="closeChatBtn">✕</span>
+            </div>
+            <div id="chatFeedList" style="display:flex;flex-direction:column;gap:6px;font-size:11px;max-height:170px;overflow-y:auto;">
+              <div style="background:rgba(255,255,255,0.07);padding:6px 8px;border-radius:7px;">
+                <strong style="color:#ffd83d">MTNASVNA349:</strong> ភ្នាល់ បង្គា &amp; ខ្លា!
+              </div>
+              <div style="background:rgba(255,255,255,0.07);padding:6px 8px;border-radius:7px;">
+                <strong style="color:#72efdd">MTNASVPG301:</strong> សំណាងល្អទាំងអស់គ្នា!
+              </div>
+            </div>
+          </div>
+        </div>
         <div class="hex-player" id="featPlayer1">
           <div class="hex-avatar" id="featAvatar1"></div>
           <div class="hex-chevron-banner">
@@ -94,6 +127,13 @@
         </div>
       </div>
     </header>
+    <div class="dock-wallet top-left-wallet" id="userWalletDock" title="Click to claim +200,000៛ bonus if needed">
+      <div class="dock-user-avatar" id="dockUserAvatar"></div>
+      <div class="dock-wallet-text">
+        <div class="dw-id">ITMKBMGS004</div>
+        <div class="dw-bal"><span id="userBalanceText">475,000</span><span class="khr-sub">KHR ▾</span></div>
+      </div>
+    </div>
     <main class="arena-middle">
       <div class="side-players-col left">
         <div class="side-hex-player" id="sidePlayer0">
@@ -160,27 +200,14 @@
             <stop offset="100%" stop-color="#063b35"/>
           </linearGradient>
         </defs>
-        <path d="M0,12 L295,12 Q345,12 375,34 Q398,52 440,52 L840,52 Q882,52 905,34 Q935,12 985,12 L1280,12 L1280,76 L0,76 Z"
+        <path d="M0,12 L135,12 Q195,12 230,34 Q258,52 305,52 L975,52 Q1022,52 1050,34 Q1085,12 1145,12 L1280,12 L1280,76 L0,76 Z"
               fill="url(#tealDockGrad)" stroke="#3de8d8" stroke-width="2"/>
-        <path d="M0,18 L292,18 Q340,18 370,40 Q395,58 440,58 L840,58 Q885,58 910,40 Q940,18 988,18 L1280,18"
+        <path d="M0,18 L133,18 Q191,18 225,40 Q254,58 305,58 L975,58 Q1026,58 1055,40 Q1089,18 1147,18 L1280,18"
               fill="none" stroke="rgba(165,255,245,0.28)" stroke-width="1.5"/>
       </svg>
 
       <div class="bottom-dock-content">
-        <div class="dock-wallet" id="userWalletDock" title="Click to claim +200,000៛ bonus if needed">
-          <div class="dock-user-avatar" id="dockUserAvatar"></div>
-          <div class="dock-wallet-text">
-            <div class="dw-id">ITMKBMGS004</div>
-            <div class="dw-bal"><span id="userBalanceText">475,000</span><span class="khr-sub">KHR ▾</span></div>
-          </div>
-        </div>
         <div class="khmer-chip-rack" id="khmerChipRack"></div>
-        <div class="dock-right-history" id="dockHistoryTrigger" title="View Roll History">
-          <span class="up-triangle-icon">▲</span>
-          <div class="mini-history-tile" id="miniHist0"></div>
-          <div class="mini-history-tile" id="miniHist1"></div>
-          <div class="mini-history-tile" id="miniHist2"></div>
-        </div>
       </div>
     </footer>
     <div class="drawer-popover left-drawer" id="menuDrawer">
@@ -213,31 +240,8 @@
         <span>♪</span>
       </button>
     </div>
-    <div class="drawer-popover right-drawer" id="chatDrawer">
-      <div class="drawer-header">
-        <span>សារតុភ្នាល់ (Table Feed)</span>
-        <span style="cursor:pointer" id="closeChatBtn">✕</span>
-      </div>
-      <div id="chatFeedList" style="display:flex;flex-direction:column;gap:6px;font-size:11px;max-height:170px;overflow-y:auto;">
-        <div style="background:rgba(255,255,255,0.07);padding:6px 8px;border-radius:7px;">
-          <strong style="color:#ffd83d">MTNASVNA349:</strong> ភ្នាល់ បង្គា &amp; ខ្លា!
-        </div>
-        <div style="background:rgba(255,255,255,0.07);padding:6px 8px;border-radius:7px;">
-          <strong style="color:#72efdd">MTNASVPG301:</strong> សំណាងល្អទាំងអស់គ្នា!
-        </div>
-      </div>
-    </div>
-    <div class="drawer-popover history-drawer" id="historyDrawer">
-      <div class="drawer-header">
-        <span>ប្រវត្តិក្រឡុក (Recent Rolls)</span>
-        <span style="cursor:pointer" id="closeHistoryBtn">✕</span>
-      </div>
-      <div id="fullHistoryList" style="display:flex;flex-direction:column;gap:6px;max-height:190px;overflow-y:auto;font-size:11px;"></div>
-    </div>
-
     <div class="toast-msg" id="toastMsg"></div>
   </div>
-
   <script src="./js/index.js"></script>
 </body>
-</html>
+</html> 

@@ -183,6 +183,7 @@ const state = {
     { id: 'MTNAS...', balance: 39750, elBal: null, elCard: null, bets: {}, comboBets: {}, totalWon: 0 },
     { id: 'MTNAS...', balance: 10061, elBal: null, elCard: null, bets: {}, comboBets: {}, totalWon: 0 }
   ],
+  playerRoster: [],
   rollHistory: [
     ['shrimp', 'tiger', 'rooster'],
     ['shrimp', 'shrimp', 'crab'],
@@ -195,7 +196,79 @@ const state = {
 };
 
 function getAllTablePlayers() {
+  return [...state.featuredPlayers, ...state.sidePlayers].filter(player => player.active !== false);
+}
+
+function getAllPlayerSlots() {
   return [...state.featuredPlayers, ...state.sidePlayers];
+}
+
+async function loadPlayerRoster() {
+  try {
+    const response = await fetch('./data/players.json', { cache: 'no-store' });
+    if (!response.ok) throw new Error(`Roster request failed: ${response.status}`);
+    const roster = await response.json();
+    if (!Array.isArray(roster) || roster.length < 6) {
+      throw new Error('Player roster must contain at least six players.');
+    }
+
+    state.playerRoster = roster.map(profile => ({
+      id: String(profile.id),
+      balance: Math.max(0, Number(profile.balance) || 0),
+      avatarIndex: Math.min(6, Math.max(1, Number(profile.avatarIndex) || 1))
+    }));
+  } catch (error) {
+    console.warn('Using the built-in player roster:', error);
+  }
+}
+
+function shuffledCopy(items) {
+  const shuffled = [...items];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
+
+function activatePlayersForRound() {
+  const slots = getAllPlayerSlots();
+  slots.forEach(slot => {
+    if (slot.profile) slot.profile.balance = slot.balance;
+    slot.active = false;
+    if (slot.elCard) slot.elCard.style.display = 'none';
+  });
+
+  if (!state.playerRoster.length) {
+    slots.forEach(slot => {
+      slot.active = true;
+      if (slot.elCard) slot.elCard.style.display = '';
+    });
+    return;
+  }
+
+  const playerCount = Math.random() < 0.5 ? 4 : 6;
+  const activeSeatIndexes = playerCount === 6
+    ? [0, 1, 2, 3, 4, 5]
+    : [0, 1, 2 + Math.floor(Math.random() * 2), 4 + Math.floor(Math.random() * 2)];
+  const selectedPlayers = shuffledCopy(state.playerRoster).slice(0, playerCount);
+
+  activeSeatIndexes.forEach((seatIndex, playerIndex) => {
+    const slot = slots[seatIndex];
+    const profile = selectedPlayers[playerIndex];
+    slot.profile = profile;
+    slot.id = profile.id;
+    slot.balance = profile.balance;
+    slot.avatarIndex = profile.avatarIndex;
+    slot.active = true;
+    if (slot.elCard) {
+      slot.elCard.style.display = '';
+      const idEl = slot.elCard.querySelector('.hex-pid');
+      if (idEl) idEl.textContent = profile.id;
+      const avatarEl = slot.elCard.querySelector('.hex-avatar');
+      if (avatarEl) avatarEl.innerHTML = createAvatarImgHTML(profile.avatarIndex - 1);
+    }
+  });
 }
 
 function clearBotTimers() {
@@ -539,19 +612,26 @@ function initBoardAndUI() {
     if (el) el.innerHTML = html;
   };
 
-  setHtml('featAvatar0', createAvatarImgHTML(1));
-  setHtml('featAvatar1', createAvatarImgHTML(2));
+  setHtml('featAvatar0', createAvatarImgHTML((state.featuredPlayers[0].avatarIndex || 2) - 1));
+  setHtml('featAvatar1', createAvatarImgHTML((state.featuredPlayers[1].avatarIndex || 3) - 1));
   setHtml('dockUserAvatar', createAvatarImgHTML(0));
 
   state.featuredPlayers[0].elBal = document.getElementById('featBal0');
   state.featuredPlayers[0].elCard = document.getElementById('featPlayer0');
   state.featuredPlayers[1].elBal = document.getElementById('featBal1');
   state.featuredPlayers[1].elCard = document.getElementById('featPlayer1');
+  state.featuredPlayers.forEach(player => {
+    const idEl = player.elCard?.querySelector('.hex-pid');
+    if (idEl) idEl.textContent = player.id;
+  });
 
   state.sidePlayers.forEach((sp, i) => {
-    setHtml(`sideAvatar${i}`, createAvatarImgHTML(i + 3));
+    const avatarSeed = sp.avatarIndex ? sp.avatarIndex - 1 : i + 3;
+    setHtml(`sideAvatar${i}`, createAvatarImgHTML(avatarSeed));
     sp.elBal = document.getElementById(`sideBal${i}`);
     sp.elCard = document.getElementById(`sidePlayer${i}`);
+    const idEl = sp.elCard?.querySelector('.hex-pid');
+    if (idEl) idEl.textContent = sp.id;
   });
 
   getAllTablePlayers().forEach(p => attachChampionLayers(p.elCard));
@@ -1122,6 +1202,9 @@ function startBettingRound() {
   });
   state.betStack = [];
 
+  activatePlayersForRound();
+  updateBalancesUI();
+
   showRibbon('start', 1650);
 
   scheduleAllPlayersAutoBets();
@@ -1315,7 +1398,11 @@ function runRevealSequence() {
   }, 1600);
 }
 
-window.addEventListener('DOMContentLoaded', () => {
+window.addEventListener('DOMContentLoaded', async () => {
+  const menuControl = document.querySelector('.menu-control');
+  const menuDrawer = document.getElementById('menuDrawer');
+  if (menuControl && menuDrawer) menuControl.append(menuDrawer);
+
       const prompt = document.getElementById('orientationPrompt');
       const landscapeButton = document.getElementById('enableLandscapeBtn');
       const isSmallScreen = window.matchMedia('(max-width: 900px)').matches;
@@ -1334,6 +1421,7 @@ window.addEventListener('DOMContentLoaded', () => {
         }
         prompt.classList.remove('visible');
       });
+  await loadPlayerRoster();
   loadDiceManifest();
   initBoardAndUI();
   startBettingRound();
