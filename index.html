@@ -16,14 +16,14 @@
       <h1 id="orientationTitle">សូមបង្វិលទូរស័ព្ទ</h1>
       <p>Please switch to landscape mode for the best game view.</p>
       <button id="enableLandscapeBtn" type="button">Play in Landscape</button>
-    </div>  
+    </div>
   </div>
   <div class="game-viewport" id="gameViewport">
     <header class="top-hud">
       <div class="top-left-group">
         <div class="menu-control">
-          <button class="teal-circle-btn" id="btnMenuToggle" title="Menu & Controls" aria-label="Open Game Menu">
-            <svg width="24" height="20" viewBox="0 0 24 20" fill="none">
+          <button class="teal-circle-btn" id="btnMenuToggle" type="button" title="Menu & Controls" aria-label="Open Game Menu">
+            <svg width="24" height="20" viewBox="0 0 24 20" fill="none" aria-hidden="true">
               <rect x="2" y="2" width="20" height="3.6" rx="1.8" fill="#fff8d6"/>
               <rect x="2" y="8.2" width="20" height="3.6" rx="1.8" fill="#fff8d6"/>
               <rect x="2" y="14.4" width="20" height="3.6" rx="1.8" fill="#fff8d6"/>
@@ -39,43 +39,10 @@
         </div>
       </div>
       <div class="alarm-clock-wrap" id="alarmClockWrap" title="Click to cycle round duration (15s / 30s / 50s)">
-        <svg class="alarm-clock-svg" viewBox="0 0 100 104">
-          <defs>
-            <radialGradient id="cyanBellGrad" cx="35%" cy="28%" r="70%">
-              <stop offset="0%" stop-color="#fff4b0"/>
-              <stop offset="42%" stop-color="#ffd13b"/>
-              <stop offset="82%" stop-color="#cc8a06"/>
-              <stop offset="100%" stop-color="#754700"/>
-            </radialGradient>
-            <linearGradient id="chromeLegGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#fff7cc"/>
-              <stop offset="45%" stop-color="#e5b222"/>
-              <stop offset="100%" stop-color="#784904"/>
-            </linearGradient>
-            <radialGradient id="clockFaceGrad" cx="45%" cy="38%" r="60%">
-              <stop offset="0%" stop-color="#ffffff"/>
-              <stop offset="72%" stop-color="#fff9e8"/>
-              <stop offset="100%" stop-color="#f2dfb0"/>
-            </radialGradient>
-          </defs>
-          <path d="M26,80 L16,96 Q14,100 19,102 Q23,103 26,99 L36,85 Z" fill="url(#chromeLegGrad)" stroke="#4d2e00" stroke-width="1.5"/>
-          <path d="M74,80 L84,96 Q86,100 81,102 Q77,103 74,99 L64,85 Z" fill="url(#chromeLegGrad)" stroke="#4d2e00" stroke-width="1.5"/>
-          <rect x="47" y="10" width="6" height="12" rx="2" fill="url(#chromeLegGrad)" stroke="#4d2e00" stroke-width="1.2"/>
-          <rect x="40" y="7" width="20" height="5" rx="2.5" fill="url(#chromeLegGrad)" stroke="#4d2e00" stroke-width="1.2"/>
-          <g transform="rotate(-34 25 32)">
-            <rect x="22" y="4" width="6" height="8" rx="1.5" fill="url(#chromeLegGrad)" stroke="#4d2e00" stroke-width="1.2"/>
-            <path d="M6,34 A19,19 0 0,1 44,34 Z" fill="url(#cyanBellGrad)" stroke="#5c3500" stroke-width="2"/>
-          </g>
-          <g transform="rotate(34 75 32)">
-            <rect x="72" y="4" width="6" height="8" rx="1.5" fill="url(#chromeLegGrad)" stroke="#4d2e00" stroke-width="1.2"/>
-            <path d="M56,34 A19,19 0 0,1 94,34 Z" fill="url(#cyanBellGrad)" stroke="#5c3500" stroke-width="2"/>
-          </g>
-          <circle cx="50" cy="56" r="35" fill="url(#cyanBellGrad)" stroke="#5c3500" stroke-width="2.5"/>
-          <circle cx="50" cy="56" r="29" fill="url(#clockFaceGrad)" stroke="#8c5a00" stroke-width="1.5"/>
-          <g id="clockTicksLayer"></g>
-          <text x="50" y="63" text-anchor="middle" fill="#4a2800" font-family="Inter, sans-serif" font-weight="900" font-size="23" id="clockDigitsText">0</text>
-          <path d="M25,38 Q50,24 75,38 L66,68 Q45,56 25,66 Z" fill="rgba(255,255,255,0.28)" pointer-events="none"/>
-        </svg>
+        <div class="alarm-clock-face">
+          <img class="alarm-clock-svg" src="./assets/clock/clock.png" alt="Countdown clock" draggable="false" />
+          <span id="clockDigitsText" aria-live="polite">15</span>
+        </div>
       </div>
 
       <div class="top-right-group">
@@ -192,20 +159,6 @@
       </div>
     </main>
     <footer class="bottom-dock-wrap">
-      <svg class="s-curve-backdrop-svg" viewBox="0 0 1280 76" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="tealDockGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#179e8e"/>
-            <stop offset="35%" stop-color="#0e7468"/>
-            <stop offset="100%" stop-color="#063b35"/>
-          </linearGradient>
-        </defs>
-        <path d="M0,12 L135,12 Q195,12 230,34 Q258,52 305,52 L975,52 Q1022,52 1050,34 Q1085,12 1145,12 L1280,12 L1280,76 L0,76 Z"
-              fill="url(#tealDockGrad)" stroke="#3de8d8" stroke-width="2"/>
-        <path d="M0,18 L133,18 Q191,18 225,40 Q254,58 305,58 L975,58 Q1026,58 1055,40 Q1089,18 1147,18 L1280,18"
-              fill="none" stroke="rgba(165,255,245,0.28)" stroke-width="1.5"/>
-      </svg>
-
       <div class="bottom-dock-content">
         <div class="khmer-chip-rack" id="khmerChipRack"></div>
       </div>
@@ -219,23 +172,23 @@
         <span>▶ លេងស្វ័យប្រវត្តិ (Auto Play)</span>
         <span>OFF</span>
       </button>
-      <button class="drawer-action-btn" id="menuReplayRevealBtn">
+      <button class="drawer-action-btn" id="menuReplayRevealBtn" type="button">
         <span>🎬 ក្រឡុក &amp; បង្ហាញលទ្ធផល (Reveal Now)</span>
         <span>▶</span>
       </button>
-      <button class="drawer-action-btn" id="menuRebetBtn">
+      <button class="drawer-action-btn" id="menuRebetBtn" type="button">
         <span>🔁 ភ្នាល់ម្ដងទៀត (Rebet)</span>
         <span>↺</span>
       </button>
-      <button class="drawer-action-btn" id="menuUndoBtn">
+      <button class="drawer-action-btn" id="menuUndoBtn" type="button">
         <span>↩ ថយក្រោយ (Undo Bet)</span>
         <span>⌫</span>
       </button>
-      <button class="drawer-action-btn" id="menuClearBtn">
+      <button class="drawer-action-btn" id="menuClearBtn" type="button">
         <span>🗑 លុបការភ្នាល់ (Clear Bets)</span>
         <span>✕</span>
       </button>
-      <button class="drawer-action-btn" id="menuMuteBtn">
+      <button class="drawer-action-btn" id="menuMuteBtn" type="button">
         <span id="menuSoundLabel">🔊 សំឡេង (Sound: ON)</span>
         <span>♪</span>
       </button>
@@ -244,4 +197,4 @@
   </div>
   <script src="./js/index.js"></script>
 </body>
-</html> 
+</html>

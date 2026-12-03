@@ -15,11 +15,11 @@ function createAnimalImgHTML(sym, cropped = false) {
 }
 
 const KHMER_CHIPS = [
-  { value: 500,   label: '៥រយ',   rim: '#4385f4', edgeDark: '#1e4ca3', rimDark: '#153675', fontSize: 13.5 },
   { value: 1000,  label: '១ពាន់',  rim: '#f0b31a', edgeDark: '#b57d05', rimDark: '#7d5302', fontSize: 12.5 },
   { value: 2000,  label: '២ពាន់',  rim: '#82c320', edgeDark: '#52850a', rimDark: '#365904', fontSize: 12.5 },
   { value: 5000,  label: '៥ពាន់',  rim: '#d92626', edgeDark: '#8f1313', rimDark: '#5e0909', fontSize: 12.5 },
-  { value: 10000, label: '១ម៉ឺន',  rim: '#e84688', edgeDark: '#a62157', rimDark: '#6b1036', fontSize: 12.5 }
+  { value: 10000, label: '១ម៉ឺន',  rim: '#e84688', edgeDark: '#a62157', rimDark: '#6b1036', fontSize: 12.5 },
+  { value: 20000, label: '២ម៉ឺន',  rim: '#8654dc', edgeDark: '#5b32a5', rimDark: '#3a206f', fontSize: 12.5 }
 ];
 
 const LEFT_COMBOS = [
@@ -37,7 +37,25 @@ class SoundFX {
   constructor() {
     this.ctx = null;
     this.muted = false;
+    this.hasUserInteracted = false;
+    this.musicStartPending = false;
     this.noiseBuffer = null;
+    this.music = new Audio('./assets/sound/Candy_Crush_Saga_OST_Mixed_Levels.mp3');
+    this.music.loop = true;
+    this.music.volume = 0.22;
+    this.music.preload = 'auto';
+    this.clickAudio = new Audio('./assets/sound/click_sound_only.mp3');
+    this.clickAudio.volume = 0.55;
+    this.clickAudio.preload = 'auto';
+    this.moveCoinAudio = new Audio('./assets/sound/sound-move-coin.mp3');
+    this.moveCoinAudio.volume = 0.7;
+    this.moveCoinAudio.preload = 'auto';
+    this.countdownBellAudio = new Audio('./assets/sound/bell_ding.mp3');
+    this.countdownBellAudio.volume = 0.8;
+    this.countdownBellAudio.preload = 'auto';
+    this.winnerAudio = new Audio('./assets/sound/Candy_Crush_Saga_OST_Celebration.mp3');
+    this.winnerAudio.volume = 0.8;
+    this.winnerAudio.preload = 'auto';
   }
   init() {
     if (!this.ctx) {
@@ -145,11 +163,67 @@ class SoundFX {
       this.tone(f, 'triangle', 0.24, 0.16, idx * 0.08);
     });
   }
+  playMusic() {
+    if (this.muted || !this.music.paused || this.musicStartPending) return;
+    this.musicStartPending = true;
+    this.music.play().then(() => {
+      this.musicStartPending = false;
+    }).catch(() => {
+      this.musicStartPending = false;
+    });
+  }
+  unlockAudio() {
+    this.hasUserInteracted = true;
+    if (this.muted) return;
+    this.playMusic();
+    if (!this.winnerAudio.paused) return;
+
+    const winnerVolume = this.winnerAudio.volume;
+    this.winnerAudio.volume = 0;
+    this.winnerAudio.currentTime = 0;
+    this.winnerAudio.play().then(() => {
+      this.winnerAudio.pause();
+      this.winnerAudio.currentTime = 0;
+      this.winnerAudio.volume = winnerVolume;
+    }).catch(() => {
+      this.winnerAudio.volume = winnerVolume;
+    });
+  }
+  winner() {
+    if (this.muted) return;
+    this.winnerAudio.currentTime = 0;
+    this.winnerAudio.play().catch(() => {});
+  }
+  click() {
+    if (this.muted) return;
+    this.clickAudio.currentTime = 0;
+    this.clickAudio.play().catch(() => {});
+  }
+  moveCoin() {
+    if (this.muted) return;
+    const playback = this.moveCoinAudio.cloneNode();
+    playback.volume = this.moveCoinAudio.volume;
+    playback.muted = this.muted;
+    playback.play().catch(() => {});
+  }
+  countdownBell() {
+    if (this.muted) return;
+    const playback = this.countdownBellAudio.cloneNode();
+    playback.volume = this.countdownBellAudio.volume;
+    playback.muted = this.muted;
+    playback.play().catch(() => {});
+  }
+  setMuted(muted) {
+    this.muted = muted;
+    this.music.muted = muted;
+    this.winnerAudio.muted = muted;
+    this.clickAudio.muted = muted;
+    if (!muted) this.unlockAudio();
+  }
   tick() {
     if (this.muted) return;
     this.init();
     if (!this.ctx) return;
-    // Rapid twin-bell hammer ring (left bell / right bell metallic chime)
     for (let i = 0; i < 6; i++) {
       const delay = i * 0.055;
       const bellFreq = i % 2 === 0 ? 1864.66 : 2093.0;
@@ -161,7 +235,7 @@ class SoundFX {
 const sfx = new SoundFX();
 
 const state = {
-  phase: 'BETTING', // 'BETTING' | 'CLOSED' | 'SHAKING' | 'REVEAL'
+  phase: 'BETTING',
   autoPlay: false,
   botsAutoPlay: true,
   roundDuration: 15,
@@ -298,6 +372,18 @@ function formatNum(n) {
 
 function formatKHR(n) {
   return formatNum(n) + '៛';
+}
+
+function formatKhmerChipAmount(amount) {
+  const toKhmerDigits = value => String(Math.floor(value)).replace(/\d/g, digit => '០១២៣៤៥៦៧៨៩'[Number(digit)]);
+  const thousands = Math.floor(amount / 1000);
+  if (thousands >= 10) {
+    const tenThousands = Math.floor(thousands / 10);
+    const remainingThousands = thousands % 10;
+    return `${toKhmerDigits(tenThousands)}ម៉ឺន${remainingThousands ? `${toKhmerDigits(remainingThousands)}ពាន់` : ''}`;
+  }
+  if (thousands > 0) return `${toKhmerDigits(thousands)}ពាន់`;
+  return toKhmerDigits(amount);
 }
 
 function createAvatarImgHTML(seed) {
@@ -461,21 +547,22 @@ function flyChip(fromEl, toEl, chipVal = 5000, options = {}) {
   const r1 = fromEl.getBoundingClientRect();
   const r2 = toEl.getBoundingClientRect();
   if (!r1.width || !r2.width) return;
+  sfx.moveCoin();
 
   const {
-    count = 3,
+    count = 1,
     stagger = 45,
-    duration = 620,
-    scatter = 12,
+    duration = 560,
+    scatter = 8,
     onCollect = null
   } = options;
 
-  const chipDef = KHMER_CHIPS.find(c => c.value === chipVal) || KHMER_CHIPS[3];
+  const chipDef = KHMER_CHIPS.find(c => c.value === chipVal) || KHMER_CHIPS[2];
   const x0 = r1.left + r1.width / 2;
   const y0 = r1.top + r1.height / 2;
   const x1 = r2.left + r2.width / 2;
   const y1 = r2.top + r2.height / 2;
-  const arcLift = Math.max(46, Math.abs(x1 - x0) * 0.22 + Math.abs(y1 - y0) * 0.14);
+  const arcLift = Math.max(40, Math.abs(x1 - x0) * 0.18 + Math.abs(y1 - y0) * 0.12);
 
   for (let i = 0; i < count; i++) {
     const launchDelay = i * stagger;
@@ -484,12 +571,12 @@ function flyChip(fromEl, toEl, chipVal = 5000, options = {}) {
       div.className = 'flying-chip';
       div.innerHTML = createKhmerChipSVG(chipDef);
 
-      const jx = (Math.random() - 0.5) * scatter * 2;
-      const jy = (Math.random() - 0.5) * scatter * 2;
+      const jx = count > 1 ? (Math.random() - 0.5) * scatter * 2 : 0;
+      const jy = count > 1 ? (Math.random() - 0.5) * scatter * 2 : 0;
       const dxEnd = (x1 - x0) + jx;
       const dyEnd = (y1 - y0) + jy;
-      const ctrlX = dxEnd * 0.5 + (dxEnd >= 0 ? 18 : -18);
-      const ctrlY = Math.min(0, dyEnd) - arcLift + (Math.random() - 0.5) * 18;
+      const ctrlX = dxEnd * 0.5 + (dxEnd >= 0 ? 16 : -16);
+      const ctrlY = Math.min(0, dyEnd) - arcLift + (count > 1 ? (Math.random() - 0.5) * 14 : 0);
 
       div.style.left = `${x0 - 17}px`;
       div.style.top = `${y0 - 18}px`;
@@ -503,7 +590,7 @@ function flyChip(fromEl, toEl, chipVal = 5000, options = {}) {
           const omt = 1 - t;
           const px = 2 * omt * t * ctrlX + t * t * dxEnd;
           const py = 2 * omt * t * ctrlY + t * t * dyEnd;
-          const scale = t < 0.5 ? (0.86 + t * 0.48) : (1.1 - (t - 0.5) * 0.72);
+          const scale = t < 0.5 ? (0.88 + t * 0.42) : (1.06 - (t - 0.5) * 0.62);
           const opacity = t < 0.86 ? 1 : Math.max(0, 1 - (t - 0.86) / 0.14);
           frames.push({
             transform: `translate(${px.toFixed(1)}px, ${py.toFixed(1)}px) scale(${scale.toFixed(2)})`,
@@ -636,7 +723,6 @@ function initBoardAndUI() {
 
   getAllTablePlayers().forEach(p => attachChampionLayers(p.elCard));
 
-  // Build Center 3x2 Main Board
   const mainBoardOffsets = [
     [1.0, -0.3],  [-0.1, -0.3], [-1.3, -0.2],
     [1.0, -2.2],  [-0.1, -2.2], [-1.3, -2.2]
@@ -665,7 +751,6 @@ function initBoardAndUI() {
     mainBoard.appendChild(tile);
   });
 
-  // Build Left & Right 2x3 Combination Boards
   const comboBoardOffsets = [
     [[0.2, -2.3], [-0.4, -2.3]],
     [[0.2, -2.7], [-0.3, -2.7]],
@@ -690,6 +775,7 @@ function initBoardAndUI() {
           <div class="dim-veil"></div>
           <div class="win-glow-frame"></div>
           <div class="tile-chips-layer" id="comboChips_${prefix}_${idx}_${colIdx}"></div>
+          ${colIdx === 0 ? `<div class="dark-bet-pill combo-bet-pill" id="comboPill_${prefix}_${idx}"></div>` : ''}
         `;
         cell.addEventListener('click', () => placeComboBet(comboKey, pair));
         container.appendChild(cell);
@@ -700,7 +786,6 @@ function initBoardAndUI() {
   buildComboPanel('leftComboBoard', LEFT_COMBOS, 'L');
   buildComboPanel('rightComboBoard', RIGHT_COMBOS, 'R');
 
-  // Build Bottom 5 Khmer Chips
   const chipRack = document.getElementById('khmerChipRack');
   KHMER_CHIPS.forEach(chip => {
     const btn = document.createElement('button');
@@ -718,7 +803,6 @@ function initBoardAndUI() {
     chipRack.appendChild(btn);
   });
 
-  // Clock mode toggle
   document.getElementById('alarmClockWrap')?.addEventListener('click', () => {
     const modes = [15, 30, 50];
     const nextIdx = (modes.indexOf(state.roundDuration) + 1) % modes.length;
@@ -730,7 +814,6 @@ function initBoardAndUI() {
     showToast(`កំណត់ម៉ោងក្រឡុក: ${state.roundDuration}s`);
   });
 
-  // Wallet top-up
   document.getElementById('userWalletDock')?.addEventListener('click', () => {
     state.userBalance += 200000;
     updateBalancesUI();
@@ -739,7 +822,6 @@ function initBoardAndUI() {
     showToast('+200,000៛ KHR Added');
   });
 
-  // Drawers
   const closeAllDrawers = () => {
     document.getElementById('menuDrawer')?.classList.remove('open');
     document.getElementById('chatDrawer')?.classList.remove('open');
@@ -774,7 +856,6 @@ function initBoardAndUI() {
   document.getElementById('closeChatBtn')?.addEventListener('click', closeAllDrawers);
   document.getElementById('closeHistoryBtn')?.addEventListener('click', closeAllDrawers);
 
-  // User Auto-Play Toggle inside Menu Drawer
   document.getElementById('autoPlayToggle')?.addEventListener('click', () => {
     sfx.init();
     state.autoPlay = !state.autoPlay;
@@ -802,7 +883,7 @@ function initBoardAndUI() {
     handleClear();
   });
   document.getElementById('menuMuteBtn')?.addEventListener('click', () => {
-    sfx.muted = !sfx.muted;
+    sfx.setMuted(!sfx.muted);
     const lbl = document.getElementById('menuSoundLabel');
     if (lbl) lbl.textContent = sfx.muted ? '🔇 សំឡេង (Sound: OFF)' : '🔊 សំឡេង (Sound: ON)';
     showToast(sfx.muted ? 'Muted' : 'Sound On');
@@ -819,15 +900,25 @@ function initBoardAndUI() {
   renderHistoryUI();
 }
 
-function renderPlacedChipOnLayer(layerEl, amount) {
+function renderPlacedChipOnLayer(layerEl, amount, aggregateTotal = null) {
   if (!layerEl) return;
-  const chipDef = KHMER_CHIPS.find(c => c.value === amount) || KHMER_CHIPS[3];
-  const existingCount = layerEl.children.length;
+  const displayAmount = aggregateTotal ?? amount;
+  const exactChip = KHMER_CHIPS.find(c => c.value === displayAmount);
+  const baseChip = exactChip || KHMER_CHIPS.find(c => c.value === amount) || KHMER_CHIPS[2];
+  const chipDef = aggregateTotal !== null
+    ? {
+        ...baseChip,
+        label: formatKhmerChipAmount(displayAmount),
+        fontSize: displayAmount >= 1000000 ? 8 : displayAmount >= 100000 ? 9 : 12.5
+      }
+    : baseChip;
+  if (aggregateTotal !== null) layerEl.innerHTML = '';
+  const existingCount = aggregateTotal !== null ? 0 : layerEl.children.length;
   const offsetX = 50 + ((existingCount % 3) - 1) * 14 + (Math.random() * 6 - 3);
   const offsetY = 54 + (Math.floor(existingCount / 3) - 0.5) * 14 + (Math.random() * 6 - 3);
 
   const disc = document.createElement('div');
-  disc.className = 'placed-chip-disc';
+  disc.className = `placed-chip-disc${aggregateTotal !== null ? ' aggregate' : ''}`;
   disc.style.left = `${Math.max(18, Math.min(82, offsetX))}%`;
   disc.style.top = `${Math.max(22, Math.min(78, offsetY))}%`;
   disc.innerHTML = createKhmerChipSVG(chipDef);
@@ -847,6 +938,14 @@ function updateSymbolPill(symId) {
   }
 }
 
+function updateComboPill(comboKey) {
+  const pill = document.getElementById(`comboPill_${comboKey}`);
+  if (!pill) return;
+  const amount = state.myComboBets[comboKey]?.amount || 0;
+  pill.textContent = amount > 0 ? formatKHR(amount) : '';
+  pill.classList.toggle('visible', amount > 0);
+}
+
 function placeSymbolBet(symId, customAmt = null, silent = false) {
   if (state.phase !== 'BETTING') {
     if (!silent) showToast('ការភ្នាល់បានបិទ');
@@ -864,8 +963,8 @@ function placeSymbolBet(symId, customAmt = null, silent = false) {
   if (!silent) sfx.chip();
   const selectedBtn = document.querySelector('.kh-chip-btn.selected') || document.getElementById('dockUserAvatar');
   const tileEl = document.getElementById(`mainTile_${symId}`);
-  flyChip(selectedBtn, tileEl, amt, { count: 3, stagger: 40, duration: 540 });
-  renderPlacedChipOnLayer(document.getElementById(`symChips_${symId}`), amt);
+  flyChip(selectedBtn, tileEl, amt, { count: 1, stagger: 0, duration: 540 });
+  renderPlacedChipOnLayer(document.getElementById(`symChips_${symId}`), amt, state.mySymbolBets[symId]);
   updateSymbolPill(symId);
   updateBalancesUI();
   return true;
@@ -893,9 +992,10 @@ function placeComboBet(comboKey, pair, customAmt = null, silent = false) {
   const [prefix, idxStr] = comboKey.split('_');
   const idx = parseInt(idxStr, 10);
   const cell0 = document.getElementById(`comboCell_${prefix}_${idx}_0`);
-  flyChip(selectedBtn, cell0, amt, { count: 3, stagger: 40, duration: 540 });
-  renderPlacedChipOnLayer(document.getElementById(`comboChips_${prefix}_${idx}_0`), amt);
-  renderPlacedChipOnLayer(document.getElementById(`comboChips_${prefix}_${idx}_1`), amt);
+  flyChip(selectedBtn, cell0, amt, { count: 1, stagger: 0, duration: 540 });
+  renderPlacedChipOnLayer(document.getElementById(`comboChips_${prefix}_${idx}_0`), amt, state.myComboBets[comboKey].amount);
+  renderPlacedChipOnLayer(document.getElementById(`comboChips_${prefix}_${idx}_1`), amt, state.myComboBets[comboKey].amount);
+  updateComboPill(comboKey);
   updateBalancesUI();
   return true;
 }
@@ -988,7 +1088,7 @@ function scheduleAllPlayersAutoBets() {
           player.bets[sym.id] = (player.bets[sym.id] || 0) + chosenChip;
 
           const targetTile = document.getElementById(`mainTile_${sym.id}`);
-          flyChip(botAvatar, targetTile, chosenChip, { count: 3, stagger: 45, duration: 580 });
+          flyChip(botAvatar, targetTile, chosenChip, { count: 1, stagger: 0, duration: 580 });
           renderPlacedChipOnLayer(document.getElementById(`symChips_${sym.id}`), chosenChip);
         } else {
           const isLeft = Math.random() < 0.5;
@@ -1004,7 +1104,7 @@ function scheduleAllPlayersAutoBets() {
           };
 
           const cell0 = document.getElementById(`comboCell_${prefix}_${idx}_0`);
-          flyChip(botAvatar, cell0, chosenChip, { count: 3, stagger: 45, duration: 580 });
+          flyChip(botAvatar, cell0, chosenChip, { count: 1, stagger: 0, duration: 580 });
           renderPlacedChipOnLayer(document.getElementById(`comboChips_${prefix}_${idx}_0`), chosenChip);
           renderPlacedChipOnLayer(document.getElementById(`comboChips_${prefix}_${idx}_1`), chosenChip);
         }
@@ -1024,7 +1124,9 @@ function handleUndo() {
   if (last.type === 'symbol') {
     state.mySymbolBets[last.symId] -= last.amount;
     const layer = document.getElementById(`symChips_${last.symId}`);
-    if (layer && layer.lastChild) layer.removeChild(layer.lastChild);
+    const remaining = state.mySymbolBets[last.symId];
+    if (remaining > 0) renderPlacedChipOnLayer(layer, remaining, remaining);
+    else if (layer) layer.innerHTML = '';
     updateSymbolPill(last.symId);
   } else {
     const entry = state.myComboBets[last.comboKey];
@@ -1032,12 +1134,19 @@ function handleUndo() {
       entry.amount -= last.amount;
       if (entry.amount <= 0) delete state.myComboBets[last.comboKey];
     }
+    updateComboPill(last.comboKey);
     const [prefix, idxStr] = last.comboKey.split('_');
     const idx = parseInt(idxStr, 10);
     const l0 = document.getElementById(`comboChips_${prefix}_${idx}_0`);
     const l1 = document.getElementById(`comboChips_${prefix}_${idx}_1`);
-    if (l0 && l0.lastChild) l0.removeChild(l0.lastChild);
-    if (l1 && l1.lastChild) l1.removeChild(l1.lastChild);
+    const remaining = state.myComboBets[last.comboKey]?.amount || 0;
+    if (remaining > 0) {
+      renderPlacedChipOnLayer(l0, remaining, remaining);
+      renderPlacedChipOnLayer(l1, remaining, remaining);
+    } else {
+      if (l0) l0.innerHTML = '';
+      if (l1) l1.innerHTML = '';
+    }
   }
   sfx.chip();
   updateBalancesUI();
@@ -1058,6 +1167,7 @@ function handleClear() {
     ['L', 'R'].forEach(prefix => {
       document.getElementById(`comboChips_${prefix}_${idx}_0`).innerHTML = '';
       document.getElementById(`comboChips_${prefix}_${idx}_1`).innerHTML = '';
+      updateComboPill(`${prefix}_${idx}`);
     });
   });
   state.betStack = [];
@@ -1167,7 +1277,6 @@ function showRibbon(type, ms = 1650) {
   sfx.banner();
   scheduleSeq(() => overlay.classList.remove('show'), ms);
 }
-
 function startBettingRound() {
   clearSequenceTimeouts();
   if (state.loopTimer) clearInterval(state.loopTimer);
@@ -1177,9 +1286,11 @@ function startBettingRound() {
   updateClockUI();
 
   document.getElementById('bowlRevealStage')?.classList.remove('active');
+  const plateEl = document.getElementById('goldGreekPlate');
+  plateEl?.classList.remove('pre-open-wobble', 'shaking');
   const bowlEl = document.getElementById('invertedBowl');
   bowlEl?.classList.remove('shaking', 'lifting-up', 'tilted-open');
-  document.querySelectorAll('.iso-die').forEach(d => d.classList.remove('revealed'));
+  document.querySelectorAll('.iso-die').forEach(d => d.classList.remove('revealed', 'rolling-settle'));
 
   document.querySelectorAll('.main-tile, .combo-cell').forEach(el => {
     el.classList.remove('board-revealing', 'is-winner');
@@ -1198,6 +1309,7 @@ function startBettingRound() {
       const c1 = document.getElementById(`comboChips_${prefix}_${idx}_1`);
       if (c0) c0.innerHTML = '';
       if (c1) c1.innerHTML = '';
+      updateComboPill(`${prefix}_${idx}`);
     });
   });
   state.betStack = [];
@@ -1220,8 +1332,8 @@ function startBettingRound() {
     if (state.timeLeft > 0) {
       state.timeLeft -= 1;
       updateClockUI();
-      if (state.timeLeft > 0 && state.timeLeft <= 5) {
-        sfx.tick();
+      if (state.timeLeft === 5 || state.timeLeft === 1) {
+        sfx.countdownBell();
       }
       if (state.timeLeft === 0) {
         clearInterval(state.loopTimer);
@@ -1249,8 +1361,198 @@ function runRevealSequence() {
   scheduleSeq(() => {
     state.phase = 'SHAKING';
     const stage = document.getElementById('bowlRevealStage');
+    const plate = document.getElementById('goldGreekPlate');
     const bowl = document.getElementById('invertedBowl');
+    plate?.classList.remove('pre-open-wobble');
     bowl?.classList.remove('lifting-up', 'tilted-open');
+    bowl?.classList.add('shaking');
+    document.querySelectorAll('.iso-die').forEach(d => d.classList.remove('revealed', 'rolling-settle'));
+    stage?.classList.add('active');
+
+    const rolled = [
+      SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)],
+      SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)],
+      SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)]
+    ];
+
+    document.getElementById('isoDieTop').innerHTML = `<img class="iso-die-img" src="${getIsometricDieSrc(rolled[0].id)}" alt="${rolled[0].en}" draggable="false" />`;
+    document.getElementById('isoDieLeft').innerHTML = `<img class="iso-die-img" src="${getIsometricDieSrc(rolled[1].id)}" alt="${rolled[1].en}" draggable="false" />`;
+    document.getElementById('isoDieRight').innerHTML = `<img class="iso-die-img" src="${getIsometricDieSrc(rolled[2].id)}" alt="${rolled[2].en}" draggable="false" />`;
+
+    let shakeStep = 0;
+    sfx.shake(1);
+    state.shakeSoundInterval = setInterval(() => {
+      shakeStep += 1;
+      const intensity = shakeStep > 8 ? 0.55 : 1;
+      sfx.shake(intensity);
+    }, 115);
+
+    scheduleSeq(() => {
+      if (state.shakeSoundInterval) {
+        clearInterval(state.shakeSoundInterval);
+        state.shakeSoundInterval = null;
+      }
+
+      // 1. ផ្អៀងផ្អងចានទាំងមូលបន្តិចមុនពេលបើក
+      bowl?.classList.remove('shaking');
+      plate?.classList.remove('pre-open-wobble');
+      void plate?.offsetWidth;
+      plate?.classList.add('pre-open-wobble');
+
+      // 2. បើកគម្របចាន + គ្រាប់ខ្លាឃ្លោករមៀលច្បាស់
+      scheduleSeq(() => {
+        plate?.classList.remove('pre-open-wobble');
+        bowl?.classList.add('lifting-up');
+        document.querySelectorAll('.iso-die').forEach(d => {
+          d.classList.remove('rolling-settle');
+          void d.offsetWidth;
+          d.classList.add('rolling-settle');
+        });
+        sfx.reveal();
+
+        scheduleSeq(() => {
+          bowl?.classList.remove('lifting-up');
+          bowl?.classList.add('tilted-open');
+          document.querySelectorAll('.iso-die').forEach(d => d.classList.add('revealed'));
+
+          state.rollHistory.unshift(rolled.map(r => r.id));
+          if (state.rollHistory.length > 15) state.rollHistory.pop();
+          renderHistoryUI();
+
+          scheduleSeq(() => {
+            state.phase = 'REVEAL';
+            document.querySelectorAll('.main-tile, .combo-cell').forEach(el => {
+              el.classList.add('board-revealing');
+            });
+
+            const rolledIds = new Set(rolled.map(r => r.id));
+            const counts = {};
+            rolled.forEach(r => {
+              counts[r.id] = (counts[r.id] || 0) + 1;
+              document.getElementById(`mainTile_${r.id}`)?.classList.add('is-winner');
+            });
+
+            document.querySelectorAll('.combo-cell').forEach(cell => {
+              const [a, b] = (cell.dataset.pair || '').split(',');
+              if (rolledIds.has(a) && rolledIds.has(b)) {
+                cell.classList.add('is-winner');
+              }
+            });
+
+            const userAvatar = document.getElementById('dockUserAvatar');
+            let totalWin = 0;
+            Object.entries(counts).forEach(([symId, matchCount]) => {
+              const bet = state.mySymbolBets[symId] || 0;
+              if (bet > 0) {
+                const winAmt = bet + (bet * matchCount);
+                totalWin += winAmt;
+                flyChip(document.getElementById(`mainTile_${symId}`), userAvatar, 5000, {
+                  count: 8,
+                  stagger: 50,
+                  duration: 720,
+                  scatter: 10,
+                  onCollect: () => pulseAvatarCollect(userAvatar)
+                });
+              }
+            });
+
+            Object.entries(state.myComboBets).forEach(([comboKey, entry]) => {
+              const [a, b] = entry.pair;
+              if (rolledIds.has(a) && rolledIds.has(b)) {
+                const winAmt = entry.amount * 6;
+                totalWin += winAmt;
+                const [prefix, idxStr] = comboKey.split('_');
+                flyChip(document.getElementById(`comboCell_${prefix}_${idxStr}_0`), userAvatar, 10000, {
+                  count: 8,
+                  stagger: 50,
+                  duration: 720,
+                  scatter: 10,
+                  onCollect: () => pulseAvatarCollect(userAvatar)
+                });
+              }
+            });
+
+            if (totalWin > 0) {
+              state.userBalance += totalWin;
+              spawnFloatPopup(userAvatar, totalWin);
+            }
+
+            let roundHasWinner = totalWin > 0;
+            getAllTablePlayers().forEach(player => {
+              let botWin = 0;
+              const botAvatar = player.elCard?.querySelector('.hex-avatar') || player.elCard;
+              Object.entries(player.bets || {}).forEach(([symId, amount]) => {
+                const matches = counts[symId] || 0;
+                if (matches > 0) {
+                  botWin += amount * (matches + 1);
+                  flyChip(document.getElementById(`mainTile_${symId}`), botAvatar, 5000, {
+                    count: 8,
+                    stagger: 50,
+                    duration: 720,
+                    scatter: 10,
+                    onCollect: () => pulseAvatarCollect(botAvatar)
+                  });
+                }
+              });
+              Object.entries(player.comboBets || {}).forEach(([comboKey, entry]) => {
+                const [a, b] = entry.pair;
+                if (rolledIds.has(a) && rolledIds.has(b)) {
+                  botWin += entry.amount * 6;
+                  const [prefix, idxStr] = comboKey.split('_');
+                  flyChip(document.getElementById(`comboCell_${prefix}_${idxStr}_0`), botAvatar, 5000, {
+                    count: 8,
+                    stagger: 50,
+                    duration: 720,
+                    scatter: 10,
+                    onCollect: () => pulseAvatarCollect(botAvatar)
+                  });
+                }
+              });
+              if (botWin > 0) {
+                roundHasWinner = true;
+                player.balance += botWin;
+                player.totalWon = (player.totalWon || 0) + botWin;
+                spawnFloatPopup(botAvatar, botWin);
+              }
+            });
+
+            if (roundHasWinner) sfx.winner();
+            updateBalancesUI();
+            updateTopWinnerChampion();
+
+            scheduleSeq(() => {
+              startBettingRound();
+            }, 4200);
+          }, 600);
+        }, 420);
+      }, 650);
+    }, 1450);
+  }, 1600);
+}
+
+function runRevealSequence() {
+  clearSequenceTimeouts();
+  if (state.loopTimer) clearInterval(state.loopTimer);
+
+  state.phase = 'CLOSED';
+  state.timeLeft = 0;
+  updateClockUI();
+
+  if (Object.values(state.mySymbolBets).some(v => v > 0) || Object.keys(state.myComboBets).length > 0) {
+    state.lastSymbolBets = { ...state.mySymbolBets };
+    state.lastComboBets = JSON.parse(JSON.stringify(state.myComboBets));
+  }
+
+  showRibbon('closed', 1600);
+
+  scheduleSeq(() => {
+    state.phase = 'SHAKING';
+    const stage = document.getElementById('bowlRevealStage');
+    const plate = document.getElementById('goldGreekPlate');
+    const bowl = document.getElementById('invertedBowl');
+    bowl?.classList.remove('pre-open-wobble', 'lifting-up', 'tilted-open');
+    plate?.classList.remove('pre-open-wobble', 'shaking');
+    plate?.classList.add('shaking');
     bowl?.classList.add('shaking');
     stage?.classList.add('active');
 
@@ -1277,123 +1579,145 @@ function runRevealSequence() {
         clearInterval(state.shakeSoundInterval);
         state.shakeSoundInterval = null;
       }
-      bowl?.classList.remove('shaking', 'tilted-open');
-      bowl?.classList.add('lifting-up');
-      sfx.reveal();
+
+      // ផ្អៀងផ្អងចានបន្តិចមុនពេលបើក
+      bowl?.classList.remove('shaking', 'lifting-up', 'tilted-open', 'pre-open-wobble');
+      plate?.classList.remove('shaking', 'pre-open-wobble');
+      void bowl?.offsetWidth;
+      void plate?.offsetWidth;
+      bowl?.classList.add('pre-open-wobble');
+      plate?.classList.add('pre-open-wobble');
 
       scheduleSeq(() => {
-        bowl?.classList.remove('lifting-up');
-        bowl?.classList.add('tilted-open');
-        document.querySelectorAll('.iso-die').forEach(d => d.classList.add('revealed'));
-
-        state.rollHistory.unshift(rolled.map(r => r.id));
-        if (state.rollHistory.length > 15) state.rollHistory.pop();
-        renderHistoryUI();
+        bowl?.classList.remove('pre-open-wobble');
+        plate?.classList.remove('pre-open-wobble');
+        bowl?.classList.add('lifting-up');
+        document.querySelectorAll('.iso-die').forEach(d => {
+          d.classList.remove('rolling-settle');
+          void d.offsetWidth;
+          d.classList.add('rolling-settle');
+        });
+        sfx.reveal();
 
         scheduleSeq(() => {
-          state.phase = 'REVEAL';
-          document.querySelectorAll('.main-tile, .combo-cell').forEach(el => {
-            el.classList.add('board-revealing');
+          bowl?.classList.remove('lifting-up');
+          bowl?.classList.add('tilted-open');
+
+          document.querySelectorAll('.iso-die').forEach(d => {
+            d.classList.add('revealed');
           });
 
-          const rolledIds = new Set(rolled.map(r => r.id));
-          const counts = {};
-          rolled.forEach(r => {
-            counts[r.id] = (counts[r.id] || 0) + 1;
-            document.getElementById(`mainTile_${r.id}`)?.classList.add('is-winner');
-          });
-
-          document.querySelectorAll('.combo-cell').forEach(cell => {
-            const [a, b] = (cell.dataset.pair || '').split(',');
-            if (rolledIds.has(a) && rolledIds.has(b)) {
-              cell.classList.add('is-winner');
-            }
-          });
-
-          const userAvatar = document.getElementById('dockUserAvatar');
-          let totalWin = 0;
-          Object.entries(counts).forEach(([symId, matchCount]) => {
-            const bet = state.mySymbolBets[symId] || 0;
-            if (bet > 0) {
-              const winAmt = bet + (bet * matchCount);
-              totalWin += winAmt;
-              flyChip(document.getElementById(`mainTile_${symId}`), userAvatar, 5000, {
-                count: 8,
-                stagger: 50,
-                duration: 720,
-                scatter: 10,
-                onCollect: () => pulseAvatarCollect(userAvatar)
-              });
-            }
-          });
-
-          Object.entries(state.myComboBets).forEach(([comboKey, entry]) => {
-            const [a, b] = entry.pair;
-            if (rolledIds.has(a) && rolledIds.has(b)) {
-              const winAmt = entry.amount * 6;
-              totalWin += winAmt;
-              const [prefix, idxStr] = comboKey.split('_');
-              flyChip(document.getElementById(`comboCell_${prefix}_${idxStr}_0`), userAvatar, 10000, {
-                count: 8,
-                stagger: 50,
-                duration: 720,
-                scatter: 10,
-                onCollect: () => pulseAvatarCollect(userAvatar)
-              });
-            }
-          });
-
-          if (totalWin > 0) {
-            state.userBalance += totalWin;
-            spawnFloatPopup(userAvatar, totalWin);
-            sfx.win();
-          }
-
-          getAllTablePlayers().forEach(player => {
-            let botWin = 0;
-            const botAvatar = player.elCard?.querySelector('.hex-avatar') || player.elCard;
-            Object.entries(player.bets || {}).forEach(([symId, amount]) => {
-              const matches = counts[symId] || 0;
-              if (matches > 0) {
-                botWin += amount * (matches + 1);
-                flyChip(document.getElementById(`mainTile_${symId}`), botAvatar, 5000, {
-                  count: 8,
-                  stagger: 50,
-                  duration: 720,
-                  scatter: 10,
-                  onCollect: () => pulseAvatarCollect(botAvatar)
-                });
-              }
-            });
-            Object.entries(player.comboBets || {}).forEach(([comboKey, entry]) => {
-              const [a, b] = entry.pair;
-              if (rolledIds.has(a) && rolledIds.has(b)) {
-                botWin += entry.amount * 6;
-                const [prefix, idxStr] = comboKey.split('_');
-                flyChip(document.getElementById(`comboCell_${prefix}_${idxStr}_0`), botAvatar, 5000, {
-                  count: 8,
-                  stagger: 50,
-                  duration: 720,
-                  scatter: 10,
-                  onCollect: () => pulseAvatarCollect(botAvatar)
-                });
-              }
-            });
-            if (botWin > 0) {
-              player.balance += botWin;
-              player.totalWon = (player.totalWon || 0) + botWin;
-              spawnFloatPopup(botAvatar, botWin);
-            }
-          });
-
-          updateBalancesUI();
-          updateTopWinnerChampion();
+          state.rollHistory.unshift(rolled.map(r => r.id));
+          if (state.rollHistory.length > 15) state.rollHistory.pop();
+          renderHistoryUI();
 
           scheduleSeq(() => {
-            startBettingRound();
-          }, 4200);
-        }, 600);
-      }, 420);
+            state.phase = 'REVEAL';
+            document.querySelectorAll('.main-tile, .combo-cell').forEach(el => {
+              el.classList.add('board-revealing');
+            });
+
+            const rolledIds = new Set(rolled.map(r => r.id));
+            const counts = {};
+            rolled.forEach(r => {
+              counts[r.id] = (counts[r.id] || 0) + 1;
+              document.getElementById(`mainTile_${r.id}`)?.classList.add('is-winner');
+            });
+
+            document.querySelectorAll('.combo-cell').forEach(cell => {
+              const [a, b] = (cell.dataset.pair || '').split(',');
+              if (rolledIds.has(a) && rolledIds.has(b)) {
+                cell.classList.add('is-winner');
+              }
+            });
+
+            const userAvatar = document.getElementById('dockUserAvatar');
+            let totalWin = 0;
+            Object.entries(counts).forEach(([symId, matchCount]) => {
+              const bet = state.mySymbolBets[symId] || 0;
+              if (bet > 0) {
+                const winAmt = bet + (bet * matchCount);
+                totalWin += winAmt;
+                flyChip(document.getElementById(`mainTile_${symId}`), userAvatar, 5000, {
+                  count: 8,
+                  stagger: 50,
+                  duration: 720,
+                  scatter: 10,
+                  onCollect: () => pulseAvatarCollect(userAvatar)
+                });
+              }
+            });
+
+            Object.entries(state.myComboBets).forEach(([comboKey, entry]) => {
+              const [a, b] = entry.pair;
+              if (rolledIds.has(a) && rolledIds.has(b)) {
+                const winAmt = entry.amount * 6;
+                totalWin += winAmt;
+                const [prefix, idxStr] = comboKey.split('_');
+                flyChip(document.getElementById(`comboCell_${prefix}_${idxStr}_0`), userAvatar, 10000, {
+                  count: 8,
+                  stagger: 50,
+                  duration: 720,
+                  scatter: 10,
+                  onCollect: () => pulseAvatarCollect(userAvatar)
+                });
+              }
+            });
+
+            if (totalWin > 0) {
+              state.userBalance += totalWin;
+              spawnFloatPopup(userAvatar, totalWin);
+            }
+
+            let roundHasWinner = totalWin > 0;
+            getAllTablePlayers().forEach(player => {
+              let botWin = 0;
+              const botAvatar = player.elCard?.querySelector('.hex-avatar') || player.elCard;
+              Object.entries(player.bets || {}).forEach(([symId, amount]) => {
+                const matches = counts[symId] || 0;
+                if (matches > 0) {
+                  botWin += amount * (matches + 1);
+                  flyChip(document.getElementById(`mainTile_${symId}`), botAvatar, 5000, {
+                    count: 8,
+                    stagger: 50,
+                    duration: 720,
+                    scatter: 10,
+                    onCollect: () => pulseAvatarCollect(botAvatar)
+                  });
+                }
+              });
+              Object.entries(player.comboBets || {}).forEach(([comboKey, entry]) => {
+                const [a, b] = entry.pair;
+                if (rolledIds.has(a) && rolledIds.has(b)) {
+                  botWin += entry.amount * 6;
+                  const [prefix, idxStr] = comboKey.split('_');
+                  flyChip(document.getElementById(`comboCell_${prefix}_${idxStr}_0`), botAvatar, 5000, {
+                    count: 8,
+                    stagger: 50,
+                    duration: 720,
+                    scatter: 10,
+                    onCollect: () => pulseAvatarCollect(botAvatar)
+                  });
+                }
+              });
+              if (botWin > 0) {
+                roundHasWinner = true;
+                player.balance += botWin;
+                player.totalWon = (player.totalWon || 0) + botWin;
+                spawnFloatPopup(botAvatar, botWin);
+              }
+            });
+
+            if (roundHasWinner) sfx.winner();
+            updateBalancesUI();
+            updateTopWinnerChampion();
+
+            scheduleSeq(() => {
+              startBettingRound();
+            }, 4200);
+          }, 600);
+        }, 500);
+      }, 580);
     }, 1450);
   }, 1600);
 }
@@ -1403,24 +1727,43 @@ window.addEventListener('DOMContentLoaded', async () => {
   const menuDrawer = document.getElementById('menuDrawer');
   if (menuControl && menuDrawer) menuControl.append(menuDrawer);
 
-      const prompt = document.getElementById('orientationPrompt');
-      const landscapeButton = document.getElementById('enableLandscapeBtn');
-      const isSmallScreen = window.matchMedia('(max-width: 900px)').matches;
-      if (isSmallScreen && window.matchMedia('(orientation: portrait)').matches && !sessionStorage.getItem('landscapePromptSeen')) {
-        prompt.classList.add('visible');
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (button && !button.disabled && !button.matches('.kh-chip-btn')) sfx.click();
+  }, true);
+
+  const unlockAudioOnce = () => sfx.unlockAudio();
+  const resumeBackgroundMusic = () => sfx.playMusic();
+  document.addEventListener('pointerdown', unlockAudioOnce, { once: true });
+  document.addEventListener('keydown', unlockAudioOnce, { once: true });
+  document.addEventListener('pointerdown', resumeBackgroundMusic, { passive: true });
+  document.addEventListener('keydown', resumeBackgroundMusic);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && sfx.hasUserInteracted) {
+      sfx.playMusic();
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    if (sfx.hasUserInteracted) sfx.playMusic();
+  });
+
+  const prompt = document.getElementById('orientationPrompt');
+  const landscapeButton = document.getElementById('enableLandscapeBtn');
+  const isSmallScreen = window.matchMedia('(max-width: 900px)').matches;
+  if (isSmallScreen && window.matchMedia('(orientation: portrait)').matches && !sessionStorage.getItem('landscapePromptSeen')) {
+    prompt.classList.add('visible');
+  }
+  landscapeButton.addEventListener('click', async () => {
+    sessionStorage.setItem('landscapePromptSeen', 'true');
+    try {
+      if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+        await document.documentElement.requestFullscreen();
       }
-      landscapeButton.addEventListener('click', async () => {
-        sessionStorage.setItem('landscapePromptSeen', 'true');
-        try {
-          if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
-            await document.documentElement.requestFullscreen();
-          }
-          if (screen.orientation?.lock) await screen.orientation.lock('landscape');
-        } catch (_) {
-          // Orientation locking can be unavailable in browser tabs; CSS rotates the canvas.
-        }
-        prompt.classList.remove('visible');
-      });
+      if (screen.orientation?.lock) await screen.orientation.lock('landscape');
+    } catch (_) {}
+    prompt.classList.remove('visible');
+  });
+
   await loadPlayerRoster();
   loadDiceManifest();
   initBoardAndUI();
