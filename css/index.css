@@ -1607,8 +1607,12 @@ html, body {
   /* Use rotated viewport width (100dvh) for chip rack and rotated height (100vw) for drawers */
   .khmer-chip-rack {
     width: min(calc(var(--phone-board-h) * 1.5), calc(100dvh - 120px));
-    gap: 10px;
+    gap: clamp(4px, 1vw, 8px);
     transform: translate(-50%, -2px);
+  }
+  .kh-chip-btn {
+    width: clamp(58px, 8.2dvh, 68px);
+    height: clamp(62px, 8.8dvh, 72px);
   }
   .bottom-dock-wrap {
     width: 100%;
