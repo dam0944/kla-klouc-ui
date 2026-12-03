@@ -832,7 +832,11 @@ function initBoardAndUI() {
     e.stopPropagation();
     const isOpen = document.getElementById('menuDrawer').classList.contains('open');
     closeAllDrawers();
-    if (!isOpen) document.getElementById('menuDrawer').classList.add('open');
+    if (!isOpen) {
+      const menuDrawer = document.getElementById('menuDrawer');
+      menuDrawer.scrollTop = 0;
+      menuDrawer.classList.add('open');
+    }
   });
 
   document.getElementById('btnChatToggle')?.addEventListener('click', (e) => {
@@ -1734,6 +1738,8 @@ window.addEventListener('DOMContentLoaded', async () => {
 
   const unlockAudioOnce = () => sfx.unlockAudio();
   const resumeBackgroundMusic = () => sfx.playMusic();
+  // Start music as soon as the game is ready; mobile browsers may defer it until interaction.
+  sfx.playMusic();
   document.addEventListener('pointerdown', unlockAudioOnce, { once: true });
   document.addEventListener('keydown', unlockAudioOnce, { once: true });
   document.addEventListener('pointerdown', resumeBackgroundMusic, { passive: true });

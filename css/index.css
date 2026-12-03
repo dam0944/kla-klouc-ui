@@ -1341,7 +1341,7 @@ html, body {
 }
 
 .banner-popup-img {
-  width: min(520px, 84vw);
+  width: min(520px, 84vw, calc(var(--board-h, 280px) * 2.1));
   height: auto;
   object-fit: contain;
   display: block;
@@ -1641,7 +1641,7 @@ html, body {
     position: fixed;
     width: 100dvh;
     height: 100vw;
-    --phone-board-h: clamp(120px, min(calc(72vw), calc(100vw - 112px), calc((100dvh - 100px) / 2.35)), 340px);
+    --phone-board-h: clamp(112px, min(calc(43vw), calc(100vw - 90px), calc((100dvh - 90px) / 2.8)), 200px);
     max-width: none;
     left: 100vw;
     top: 0;
@@ -1692,18 +1692,18 @@ html, body {
   }
   .hex-player .hex-avatar,
   .side-hex-player .hex-avatar {
-    width: 36px;
-    height: 36px;
+    width: clamp(28px, 9vw, 36px);
+    height: clamp(28px, 9vw, 36px);
     border-width: 1.5px;
   }
   .hex-player .hex-chevron-banner {
-    min-width: 104px;
+    min-width: clamp(78px, 26vw, 104px);
     margin-top: -8px;
     padding: 7px 10px 3px;
     border-width: 1.5px;
   }
-  .hex-player .hex-pid { font-size: 7px; }
-  .hex-player .hex-bal { font-size: 11px; -webkit-text-stroke: 1.1px #3b2400; }
+  .hex-player .hex-pid { font-size: clamp(6px, 1.8vw, 7px); }
+  .hex-player .hex-bal { font-size: clamp(9px, 2.8vw, 11px); -webkit-text-stroke: 1.1px #3b2400; }
   .side-players-col {
     align-self: stretch;
     justify-content: space-evenly;
@@ -1711,13 +1711,13 @@ html, body {
     padding-block: 4px;
   }
   .side-hex-player .hex-chevron-banner {
-    min-width: 100px;
+    min-width: clamp(76px, 25vw, 100px);
     margin-top: -8px;
     padding: 7px 10px 3px;
     border-width: 1.5px;
   }
-  .side-hex-player .hex-pid { font-size: 7px; }
-  .side-hex-player .hex-bal { font-size: 10px; -webkit-text-stroke: 1.1px #3b2400; }
+  .side-hex-player .hex-pid { font-size: clamp(6px, 1.8vw, 7px); }
+  .side-hex-player .hex-bal { font-size: clamp(8px, 2.6vw, 10px); -webkit-text-stroke: 1.1px #3b2400; }
   .is-top-winner .hex-chevron-banner {
     margin-top: 2px;
     padding: 7px 9px 2px;
@@ -1727,13 +1727,13 @@ html, body {
     padding: 6px 8px 2px;
   }
   .khmer-chip-rack {
-    width: min(calc(var(--phone-board-h) * 1.5), calc(100dvh - 120px));
+    width: min(calc(var(--phone-board-h) * 1.8), calc(100dvh - 120px));
     gap: clamp(4px, 1vw, 8px);
     transform: translate(-50%, -2px);
   }
   .kh-chip-btn {
-    width: clamp(58px, 8.2dvh, 68px);
-    height: clamp(62px, 8.8dvh, 72px);
+    width: clamp(30px, 10vw, 48px);
+    height: clamp(34px, 11vw, 54px);
   }
   .bottom-dock-wrap {
     width: 100%;
@@ -1781,11 +1781,12 @@ html, body {
   .side-hex-player .hex-pid { font-size: 6.5px; }
   .side-hex-player .hex-bal { font-size: 10px; -webkit-text-stroke: 1.3px #05443a; }
   .bottom-dock-wrap { height: clamp(84px, 16vh, 120px); }
-  .kh-chip-btn { width: 46px; height: 49px; }
+  .kh-chip-btn { width: clamp(50px, 14vh, 68px); height: clamp(54px, 15vh, 72px); }
   .arena-middle {
     --board-h: clamp(160px, min(calc(100vh - 134px), calc((100vw - 260px) * 6 / 17)), 320px);
   }
 }
+
 
 .hex-player .hex-chevron-banner,
 .side-hex-player .hex-chevron-banner {
@@ -1798,4 +1799,455 @@ html, body {
 @media (min-width: 921px) and (orientation: landscape) {
   .alarm-clock-face { width: clamp(110px, 7.3vw, 140px); }
   #clockDigitsText { font-size: clamp(22px, 1.8vw, 32px); }
+}
+
+/* Keep the table inside the visible browser area, including mobile browser chrome. */
+html,
+body {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  height: 100dvh;
+}
+
+.game-viewport {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+}
+
+@media (max-width: 920px) and (min-width: 661px) and (orientation: landscape) {
+  .arena-middle {
+    --board-h: clamp(120px, min(calc(100dvh - 190px), calc((100vw - 370px) * 6 / 17)), 280px);
+    gap: clamp(4px, 1vw, 10px);
+    padding-inline: 4px;
+  }
+  .side-players-col {
+    gap: clamp(8px, 2vh, 16px);
+  }
+}
+
+/* Smartphone landscape table proportions, including portrait phones rotated into landscape. */
+@media (max-height: 500px) and (max-width: 920px) and (orientation: landscape) {
+  .teal-circle-btn { width: clamp(30px, 9vh, 40px); height: clamp(30px, 9vh, 40px); }
+  .hex-player .hex-avatar,
+  .side-hex-player .hex-avatar { width: clamp(26px, 8vh, 34px); height: clamp(26px, 8vh, 34px); }
+  .hex-player .hex-chevron-banner,
+  .side-hex-player .hex-chevron-banner { min-width: clamp(76px, 23vh, 94px); padding: 5px 8px 2px; }
+  .hex-player .hex-pid,
+  .side-hex-player .hex-pid { font-size: clamp(6px, 1.8vh, 7px); }
+  .hex-player .hex-bal,
+  .side-hex-player .hex-bal { font-size: clamp(8px, 2.5vh, 10px); }
+  .hex-player.is-top-winner .hex-avatar { width: clamp(26px, 8vh, 34px); height: clamp(26px, 8vh, 34px); }
+  .hex-player.is-top-winner .hex-chevron-banner {
+    min-width: clamp(76px, 23vh, 94px);
+    margin-top: -8px;
+    padding: 5px 8px 2px;
+    border-radius: 999px;
+  }
+  .hex-player.is-top-winner .hex-pid,
+  .hex-player.is-top-winner .hex-bal { display: block; }
+  .hex-player.is-top-winner .hex-pid::before,
+  .hex-player.is-top-winner .hex-bal::before { display: none; }
+  .arena-middle {
+    --board-h: clamp(88px, min(calc(100dvh - 178px), calc((100vw - 470px) * 6 / 17)), 180px);
+    gap: 4px;
+    padding-inline: 4px;
+  }
+  .side-players-col { gap: clamp(8px, 2vh, 14px); }
+  .khmer-chip-rack {
+    width: min(calc(var(--board-h) * 1.8), calc(100vw - 120px));
+    gap: 5px;
+  }
+  .kh-chip-btn {
+    width: clamp(30px, 5.2vh, 46px);
+    height: clamp(34px, 5.8vh, 50px);
+  }
+}
+
+@media (max-width: 660px) and (orientation: landscape) {
+  .arena-middle {
+    --board-h: clamp(88px, min(calc(100dvh - 148px), calc((100vw - 330px) * 6 / 17)), 180px);
+    padding-inline: max(6px, env(safe-area-inset-left)) max(6px, env(safe-area-inset-right));
+  }
+  .bottom-dock-wrap {
+    height: clamp(72px, 20dvh, 96px);
+  }
+  .khmer-chip-rack {
+    width: min(calc(var(--board-h) * 1.5), calc(100vw - 84px));
+  }
+}
+
+@media (orientation: portrait) and (max-width: 900px) {
+  .game-viewport {
+    width: 100dvh;
+    height: 100vw;
+    height: 100%;
+    height: 100vw;
+    left: 100vw;
+  }
+}
+
+/* Scale the full phone table to the usable game viewport, not just its width. */
+@media (max-height: 500px) and (max-width: 920px) and (orientation: landscape) {
+  .top-hud {
+    height: clamp(46px, 16dvh, 64px);
+    padding-top: clamp(2px, 1dvh, 5px);
+  }
+  .bottom-dock-wrap {
+    height: clamp(50px, 18dvh, 70px);
+  }
+  .arena-middle {
+    --board-h: clamp(72px, min(calc(100dvh - 126px), calc((100vw - 470px) * 6 / 17)), 180px);
+  }
+  .top-left-wallet {
+    top: clamp(3px, 1dvh, 6px);
+    left: clamp(40px, 6vw, 62px);
+    padding: 2px clamp(4px, 1vw, 8px);
+    gap: 4px;
+  }
+  .top-left-wallet .dock-user-avatar { width: clamp(22px, 7vh, 30px); height: clamp(22px, 7vh, 30px); }
+  .top-left-wallet .dw-id { font-size: clamp(6px, 1.8vh, 8px); }
+  .top-left-wallet .dw-bal { font-size: clamp(8px, 2.5vh, 11px); }
+  .top-left-wallet .dw-bal span.khr-sub { font-size: clamp(6px, 1.7vh, 8px); }
+  .alarm-clock-face { width: clamp(36px, 13vh, 52px); }
+  #clockDigitsText { font-size: clamp(11px, 3.5vh, 16px); }
+  .khmer-chip-rack {
+    width: min(calc(var(--board-h) * 2.2), calc(100vw - 80px));
+    gap: clamp(3px, 1.5vh, 7px);
+  }
+  .kh-chip-btn {
+    width: clamp(36px, 12vh, 52px);
+    height: clamp(40px, 14vh, 58px);
+  }
+  .placed-chip-disc {
+    width: clamp(20px, calc(var(--board-h) * 0.3), 36px);
+    height: clamp(22px, calc(var(--board-h) * 0.34), 40px);
+  }
+  .placed-chip-disc.aggregate {
+    width: clamp(25px, calc(var(--board-h) * 0.36), 42px);
+    height: clamp(27px, calc(var(--board-h) * 0.4), 46px);
+  }
+  .toast-msg {
+    top: clamp(44px, 16dvh, 62px);
+    max-width: 80vw;
+    padding: 4px 10px;
+    font-size: clamp(9px, 2.5vh, 11px);
+  }
+}
+
+@media (orientation: portrait) and (max-width: 900px) {
+  .top-hud { height: clamp(48px, 17vw, 68px); }
+  .bottom-dock-wrap { height: clamp(56px, 20vw, 80px); }
+  .top-left-wallet {
+    left: clamp(38px, 12vw, 48px);
+    padding: 2px clamp(4px, 1.5vw, 6px);
+  }
+  .alarm-clock-face { width: clamp(42px, 16vw, 64px); }
+  .hex-player.is-top-winner .hex-avatar {
+    width: clamp(28px, 9vw, 36px);
+    height: clamp(28px, 9vw, 36px);
+  }
+  .hex-player.is-top-winner .hex-chevron-banner {
+    min-width: clamp(78px, 26vw, 104px);
+    margin-top: -8px;
+    padding: 7px 10px 3px;
+    border-radius: 999px;
+  }
+  .hex-player.is-top-winner .hex-pid,
+  .hex-player.is-top-winner .hex-bal { display: block; }
+  .hex-player.is-top-winner .hex-pid::before,
+  .hex-player.is-top-winner .hex-bal::before { display: none; }
+  .khmer-chip-rack {
+    width: min(calc(var(--phone-board-h) * 2.5), calc(100dvh - 70px));
+    gap: clamp(3px, 1.2vw, 7px);
+  }
+  .kh-chip-btn {
+    width: clamp(40px, 14vw, 56px);
+    height: clamp(44px, 15vw, 62px);
+  }
+  .placed-chip-disc {
+    width: clamp(20px, calc(var(--phone-board-h) * 0.3), 36px);
+    height: clamp(22px, calc(var(--phone-board-h) * 0.34), 40px);
+  }
+  .placed-chip-disc.aggregate {
+    width: clamp(25px, calc(var(--phone-board-h) * 0.36), 42px);
+    height: clamp(27px, calc(var(--phone-board-h) * 0.4), 46px);
+  }
+}
+
+@media (max-width: 920px), (max-height: 650px) and (orientation: landscape) {
+  .menu-control .drawer-popover.left-drawer {
+    top: calc(100% + 6px);
+    width: min(230px, calc(100vw - 20px));
+    max-height: min(300px, calc(100dvh - 48px));
+    padding: 7px;
+    gap: 3px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+  }
+  .menu-control .drawer-popover.left-drawer .drawer-header {
+    position: relative;
+    top: auto;
+    order: -1;
+    flex: 0 0 auto;
+    min-height: 22px;
+    padding-bottom: 3px;
+    font-size: clamp(10px, 2.2vw, 11px);
+    line-height: 1.2;
+  }
+  .menu-control .drawer-popover.left-drawer .drawer-action-btn {
+    flex: 0 0 auto;
+    min-height: 25px;
+    padding: 4px 6px;
+    font-size: clamp(9px, 1.9vw, 10px);
+    line-height: 1.2;
+  }
+}
+
+/* Betting coins track the board cell size at every viewport size. */
+.placed-chip-disc {
+  width: clamp(18px, calc(var(--board-h, 280px) * 0.25), 150px);
+  height: clamp(20px, calc(var(--board-h, 280px) * 0.28), 160px);
+}
+
+.placed-chip-disc.aggregate {
+  width: clamp(23px, calc(var(--board-h, 280px) * 0.3), 165px);
+  height: clamp(25px, calc(var(--board-h, 280px) * 0.33), 175px);
+}
+
+/* A portrait phone is rotated into the same complete table layout as landscape phones. */
+@media (orientation: portrait) and (max-width: 900px) {
+  .combo-board { display: grid; }
+  .khmer-chip-rack {
+    width: min(calc(var(--phone-board-h) * 2.2), calc(100dvh - 80px));
+  }
+  .kh-chip-btn {
+    width: clamp(36px, 12vw, 52px);
+    height: clamp(40px, 14vw, 58px);
+  }
+  #featPlayer0 .hex-avatar,
+  #featPlayer1 .hex-avatar,
+  .side-hex-player .hex-avatar,
+  #featPlayer0.is-top-winner .hex-avatar,
+  #featPlayer1.is-top-winner .hex-avatar {
+    width: clamp(26px, 8vw, 34px);
+    height: clamp(26px, 8vw, 34px);
+  }
+  #featPlayer0 .hex-chevron-banner,
+  #featPlayer1 .hex-chevron-banner,
+  .side-hex-player .hex-chevron-banner,
+  #featPlayer0.is-top-winner .hex-chevron-banner,
+  #featPlayer1.is-top-winner .hex-chevron-banner {
+    min-width: clamp(76px, 23vw, 94px);
+    margin-top: -8px;
+    padding: 5px 8px 2px;
+    border-radius: 999px;
+  }
+  #featPlayer0.is-top-winner .hex-pid,
+  #featPlayer0.is-top-winner .hex-bal,
+  #featPlayer1.is-top-winner .hex-pid,
+  #featPlayer1.is-top-winner .hex-bal { display: block; }
+  #featPlayer0.is-top-winner .hex-pid::before,
+  #featPlayer0.is-top-winner .hex-bal::before,
+  #featPlayer1.is-top-winner .hex-pid::before,
+  #featPlayer1.is-top-winner .hex-bal::before { display: none; }
+  #featPlayer0.is-top-winner .champion-frame-img,
+  #featPlayer1.is-top-winner .champion-frame-img { width: 118%; height: 118%; }
+  .placed-chip-disc {
+    width: clamp(18px, calc(var(--phone-board-h) * 0.23), 36px);
+    height: clamp(20px, calc(var(--phone-board-h) * 0.26), 40px);
+  }
+  .placed-chip-disc.aggregate {
+    width: clamp(22px, calc(var(--phone-board-h) * 0.28), 42px);
+    height: clamp(24px, calc(var(--phone-board-h) * 0.31), 46px);
+  }
+}
+
+@media (max-width: 920px) and (orientation: landscape) {
+  .arena-middle {
+    --board-h: clamp(112px, min(calc(100dvh - 112px), calc(41.2vw - 144px)), 200px);
+  }
+  .top-left-group #featPlayer0 .hex-avatar,
+  .top-right-group #featPlayer1 .hex-avatar,
+  .side-hex-player .hex-avatar,
+  .top-left-group #featPlayer0.is-top-winner .hex-avatar,
+  .top-right-group #featPlayer1.is-top-winner .hex-avatar {
+    width: clamp(26px, 8vh, 34px);
+    height: clamp(26px, 8vh, 34px);
+  }
+  .top-left-group #featPlayer0 .hex-chevron-banner,
+  .top-right-group #featPlayer1 .hex-chevron-banner,
+  .side-hex-player .hex-chevron-banner,
+  .top-left-group #featPlayer0.is-top-winner .hex-chevron-banner,
+  .top-right-group #featPlayer1.is-top-winner .hex-chevron-banner {
+    min-width: clamp(76px, 23vh, 94px);
+    margin-top: -8px;
+    padding: 5px 8px 2px;
+    border-radius: 999px;
+  }
+  .top-left-group #featPlayer0.is-top-winner .hex-pid,
+  .top-left-group #featPlayer0.is-top-winner .hex-bal,
+  .top-right-group #featPlayer1.is-top-winner .hex-pid,
+  .top-right-group #featPlayer1.is-top-winner .hex-bal { display: block; }
+  .top-left-group #featPlayer0.is-top-winner .hex-pid::before,
+  .top-left-group #featPlayer0.is-top-winner .hex-bal::before,
+  .top-right-group #featPlayer1.is-top-winner .hex-pid::before,
+  .top-right-group #featPlayer1.is-top-winner .hex-bal::before { display: none; }
+  .top-left-group #featPlayer0.is-top-winner .champion-frame-img,
+  .top-right-group #featPlayer1.is-top-winner .champion-frame-img { width: 118%; height: 118%; }
+  #featPlayer0 .hex-avatar,
+  #featPlayer1 .hex-avatar,
+  .side-hex-player .hex-avatar,
+  #featPlayer0.is-top-winner .hex-avatar,
+  #featPlayer1.is-top-winner .hex-avatar {
+    width: clamp(26px, 8vh, 34px);
+    height: clamp(26px, 8vh, 34px);
+  }
+  #featPlayer0 .hex-chevron-banner,
+  #featPlayer1 .hex-chevron-banner,
+  .side-hex-player .hex-chevron-banner,
+  #featPlayer0.is-top-winner .hex-chevron-banner,
+  #featPlayer1.is-top-winner .hex-chevron-banner {
+    min-width: clamp(76px, 23vh, 94px);
+    margin-top: -8px;
+    padding: 5px 8px 2px;
+    border-radius: 999px;
+  }
+  #featPlayer0.is-top-winner .hex-pid,
+  #featPlayer0.is-top-winner .hex-bal,
+  #featPlayer1.is-top-winner .hex-pid,
+  #featPlayer1.is-top-winner .hex-bal { display: block; }
+  #featPlayer0.is-top-winner .hex-pid::before,
+  #featPlayer0.is-top-winner .hex-bal::before,
+  #featPlayer1.is-top-winner .hex-pid::before,
+  #featPlayer1.is-top-winner .hex-bal::before { display: none; }
+  #featPlayer0.is-top-winner .champion-frame-img,
+  #featPlayer1.is-top-winner .champion-frame-img { width: 118%; height: 118%; }
+  .khmer-chip-rack {
+    width: min(calc(var(--board-h) * 2.5), calc(100vw - 70px));
+  }
+  .kh-chip-btn {
+    width: clamp(42px, 14vh, 58px);
+    height: clamp(46px, 15vh, 62px);
+  }
+  .placed-chip-disc {
+    width: clamp(18px, calc(var(--board-h) * 0.23), 42px);
+    height: clamp(20px, calc(var(--board-h) * 0.26), 46px);
+  }
+  .placed-chip-disc.aggregate {
+    width: clamp(22px, calc(var(--board-h) * 0.28), 48px);
+    height: clamp(24px, calc(var(--board-h) * 0.31), 52px);
+  }
+}
+
+/* Recent large phones report a landscape CSS width just above 920px. */
+@media (min-width: 921px) and (max-width: 1024px) and (max-height: 600px) and (orientation: landscape) {
+  .top-hud {
+    height: clamp(46px, 16dvh, 64px);
+    padding-top: clamp(2px, 1dvh, 5px);
+  }
+  .bottom-dock-wrap { height: clamp(50px, 18dvh, 70px); }
+  .arena-middle {
+    --board-h: clamp(120px, min(18.5vw, calc(100dvh - 140px)), 190px);
+    gap: 6px;
+    padding-inline: 6px;
+  }
+  .teal-circle-btn { width: clamp(34px, 9vh, 40px); height: clamp(34px, 9vh, 40px); }
+  .top-left-wallet {
+    top: clamp(3px, 1dvh, 6px);
+    left: 62px;
+    gap: 4px;
+    padding: 2px 6px;
+  }
+  .top-left-wallet .dock-user-avatar { width: 34px; height: 34px; }
+  .top-left-wallet .dw-id { font-size: 10px; }
+  .top-left-wallet .dw-bal { font-size: 13px; }
+  .top-left-wallet .dw-bal span.khr-sub { font-size: 8px; }
+  .top-left-group #featPlayer0 .hex-avatar,
+  .top-right-group #featPlayer1 .hex-avatar,
+  .side-hex-player .hex-avatar { width: clamp(26px, 8vh, 34px); height: clamp(26px, 8vh, 34px); }
+  .top-left-group #featPlayer0 .hex-chevron-banner,
+  .top-right-group #featPlayer1 .hex-chevron-banner,
+  .side-hex-player .hex-chevron-banner,
+  .top-left-group #featPlayer0.is-top-winner .hex-chevron-banner,
+  .top-right-group #featPlayer1.is-top-winner .hex-chevron-banner {
+    min-width: clamp(76px, 23vh, 94px);
+    margin-top: -8px;
+    padding: 5px 8px 2px;
+    border-radius: 999px;
+  }
+  .top-left-group #featPlayer0.is-top-winner .hex-pid,
+  .top-left-group #featPlayer0.is-top-winner .hex-bal,
+  .top-right-group #featPlayer1.is-top-winner .hex-pid,
+  .top-right-group #featPlayer1.is-top-winner .hex-bal { display: block; }
+  .top-left-group #featPlayer0.is-top-winner .hex-pid::before,
+  .top-left-group #featPlayer0.is-top-winner .hex-bal::before,
+  .top-right-group #featPlayer1.is-top-winner .hex-pid::before,
+  .top-right-group #featPlayer1.is-top-winner .hex-bal::before { display: none; }
+  .top-left-group #featPlayer0.is-top-winner .champion-frame-img,
+  .top-right-group #featPlayer1.is-top-winner .champion-frame-img { width: 118%; height: 118%; }
+  .alarm-clock-face { width: 52px; }
+  #clockDigitsText { font-size: 16px; }
+  .khmer-chip-rack {
+    width: min(calc(var(--board-h) * 2.5), calc(100vw - 70px));
+    gap: 5px;
+  }
+  .kh-chip-btn { width: clamp(42px, 14vh, 58px); height: clamp(46px, 15vh, 62px); }
+}
+
+/* Fill the complete visible area on short landscape phones (including iPhone Safari). */
+@media (max-height: 500px) and (orientation: landscape) {
+  html,
+  body {
+    height: 100vh;
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 50%, rgba(18, 9, 2, 0.32) 100%),
+      url('../assets/background/wooden.png') center / cover no-repeat;
+  }
+  .game-viewport {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    min-height: 100vh;
+    background-position: center;
+    background-size: cover;
+  }
+}
+
+/* Featured profiles use the same dimensions as the table-side profiles. */
+@media (min-width: 921px) {
+  #featPlayer0 .hex-avatar,
+  #featPlayer1 .hex-avatar,
+  .side-hex-player .hex-avatar {
+    width: clamp(28px, min(4vw, 8vh), 60px);
+    height: clamp(28px, min(4vw, 8vh), 60px);
+  }
+  #featPlayer0 .hex-chevron-banner,
+  #featPlayer1 .hex-chevron-banner,
+  .side-hex-player .hex-chevron-banner {
+    min-width: clamp(76px, min(10.5vw, 24vh), 166px);
+    margin-top: clamp(-10px, max(-0.8vw, -1.7vh), -7px);
+    padding: clamp(5px, min(0.75vw, 1.7vh), 11px) clamp(8px, min(1.2vw, 2.5vh), 19px) clamp(2px, min(0.35vw, 0.8vh), 6px);
+  }
+  #featPlayer0.is-top-winner .hex-avatar,
+  #featPlayer1.is-top-winner .hex-avatar { width: clamp(28px, min(4vw, 8vh), 60px); height: clamp(28px, min(4vw, 8vh), 60px); }
+  #featPlayer0.is-top-winner .hex-chevron-banner,
+  #featPlayer1.is-top-winner .hex-chevron-banner {
+    min-width: clamp(76px, min(10.5vw, 24vh), 166px);
+    margin-top: clamp(-10px, max(-0.8vw, -1.7vh), -7px);
+    padding: clamp(5px, min(0.75vw, 1.7vh), 11px) clamp(8px, min(1.2vw, 2.5vh), 19px) clamp(2px, min(0.35vw, 0.8vh), 6px);
+  }
+  .side-hex-player.is-top-winner .hex-avatar { width: clamp(28px, min(4vw, 8vh), 60px); height: clamp(28px, min(4vw, 8vh), 60px); }
+  .side-hex-player.is-top-winner .hex-chevron-banner {
+    min-width: clamp(76px, min(10.5vw, 24vh), 166px);
+    margin-top: clamp(-10px, max(-0.8vw, -1.7vh), -7px);
+    padding: clamp(5px, min(0.75vw, 1.7vh), 11px) clamp(8px, min(1.2vw, 2.5vh), 19px) clamp(2px, min(0.35vw, 0.8vh), 6px);
+  }
+  .top-hud .hex-player.is-top-winner .champion-frame-img { width: 118%; height: 118%; }
 }
