@@ -2246,6 +2246,41 @@ body {
   .side-hex-player .hex-bal { font-size: clamp(10px, 2.9vh, 12px); }
 }
 
+@media (max-width: 1024px) and (orientation: landscape) {
+  .khmer-chip-rack {
+    width: min(calc(var(--board-h) * 2.8), calc(100vw - 60px));
+    gap: clamp(4px, 1.5vh, 8px);
+  }
+  .kh-chip-btn {
+    width: clamp(48px, 16vh, 66px);
+    height: clamp(52px, 18vh, 70px);
+  }
+}
+
+@media (orientation: portrait) and (max-width: 900px) {
+  .khmer-chip-rack {
+    width: min(calc(var(--phone-board-h) * 2.7), calc(100dvh - 30px));
+    gap: clamp(4px, 1.6vw, 9px);
+  }
+  .kh-chip-btn {
+    width: clamp(72px, 22vw, 92px);
+    height: clamp(76px, 23vw, 96px);
+  }
+  .bottom-dock-wrap { height: clamp(78px, 24vw, 96px); }
+}
+
+@media (max-width: 1024px) and (orientation: landscape) {
+  .khmer-chip-rack {
+    width: min(calc(var(--board-h) * 2.7), calc(100vw - 30px));
+    gap: clamp(4px, 1.8vh, 9px);
+  }
+  .kh-chip-btn {
+    width: clamp(70px, 22vh, 92px);
+    height: clamp(74px, 23vh, 96px);
+  }
+  .bottom-dock-wrap { height: clamp(68px, 22dvh, 90px); }
+}
+
 @media (min-width: 1025px) {
   .placed-chip-disc {
     width: clamp(28px, calc(var(--board-h, 280px) * 0.18), 108px);
