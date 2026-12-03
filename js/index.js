@@ -1,10 +1,10 @@
 const SYMBOLS = [
-  { id: 'tiger',   kh: 'ខ្លា',   en: 'Tiger',   img: './assets/animals/p-1.png', crop: 'translate(1.8%, 0%) scale(1.27)' },
-  { id: 'gourd',   kh: 'ឃ្លោក', en: 'Gourd',   img: './assets/animals/p-2.png', crop: 'translate(0.6%, -0.8%) scale(1.27)' },
-  { id: 'rooster', kh: 'មាន់',  en: 'Rooster', img: './assets/animals/p-3.png', crop: 'translate(0%, -0.4%) scale(1.26)' },
-  { id: 'fish',    kh: 'ត្រី',   en: 'Fish',    img: './assets/animals/p-6.png', crop: 'translate(-0.2%, -1.2%) scale(1.29)' },
-  { id: 'crab',    kh: 'ក្ដាម',  en: 'Crab',    img: './assets/animals/p-5.png', crop: 'translate(-0.5%, 0.2%) scale(1.27)' },
-  { id: 'shrimp',  kh: 'បង្គា',  en: 'Shrimp',  img: './assets/animals/p-4.png', crop: 'translate(-0.2%, -0.4%) scale(1.48)' }
+  { id: 'tiger',   kh: 'ខ្លា',   en: 'Tiger',   img: './assets/animals/p-1.webp', crop: 'translate(1.8%, 0%) scale(1.27)' },
+  { id: 'gourd',   kh: 'ឃ្លោក', en: 'Gourd',   img: './assets/animals/p-2.webp', crop: 'translate(0.6%, -0.8%) scale(1.27)' },
+  { id: 'rooster', kh: 'មាន់',  en: 'Rooster', img: './assets/animals/p-3.webp', crop: 'translate(0%, -0.4%) scale(1.26)' },
+  { id: 'fish',    kh: 'ត្រី',   en: 'Fish',    img: './assets/animals/p-6.webp', crop: 'translate(-0.2%, -1.2%) scale(1.29)' },
+  { id: 'crab',    kh: 'ក្ដាម',  en: 'Crab',    img: './assets/animals/p-5.webp', crop: 'translate(-0.5%, 0.2%) scale(1.27)' },
+  { id: 'shrimp',  kh: 'បង្គា',  en: 'Shrimp',  img: './assets/animals/p-4.webp', crop: 'translate(-0.2%, -0.4%) scale(1.48)' }
 ];
 
 function createAnimalImgHTML(sym, cropped = false) {
@@ -15,11 +15,11 @@ function createAnimalImgHTML(sym, cropped = false) {
 }
 
 const KHMER_CHIPS = [
-  { value: 1000,  label: '១ពាន់',  svg: './assets/coins/coin4.svg', fontSize: 12.5 },
-  { value: 2000,  label: '២ពាន់',  svg: './assets/coins/coin2.svg', fontSize: 12.5 },
-  { value: 5000,  label: '៥ពាន់',  svg: './assets/coins/coin5.svg', fontSize: 12.5 },
-  { value: 10000, label: '១ម៉ឺន',  svg: './assets/coins/coin1.svg', fontSize: 12.5 },
-  { value: 20000, label: '២ម៉ឺន',  svg: './assets/coins/coin3.svg', fontSize: 12.5 }
+  { value: 1000,  label: '\u17E1\u1796\u17B6\u1793\u17CB',  svg: './assets/coins/coin4.svg', fontSize: 12.5 },
+  { value: 2000,  label: '\u17E2\u1796\u17B6\u1793\u17CB',  svg: './assets/coins/coin2.svg', fontSize: 12.5 },
+  { value: 5000,  label: '\u17E5\u1796\u17B6\u1793\u17CB',  svg: './assets/coins/coin5.svg', fontSize: 12.5 },
+  { value: 10000, label: '\u17E1\u1798\u17C9\u17BA\u1793',  svg: './assets/coins/coin1.svg', fontSize: 12.5 },
+  { value: 20000, label: '\u17E2\u1798\u17C9\u17BA\u1793',  svg: './assets/coins/coin3.svg', fontSize: 12.5 }
 ];
 
 const LEFT_COMBOS = [
@@ -375,20 +375,23 @@ function formatKHR(n) {
 }
 
 function formatKhmerChipAmount(amount) {
-  const toKhmerDigits = value => String(Math.floor(value)).replace(/\d/g, digit => '០១២៣៤៥៦៧៨៩'[Number(digit)]);
+  const khmerDigits = '\u17E0\u17E1\u17E2\u17E3\u17E4\u17E5\u17E6\u17E7\u17E8\u17E9';
+  const khmerThousand = '\u1796\u17B6\u1793\u17CB';
+  const khmerTenThousand = '\u1798\u17C9\u17BA\u1793';
+  const toKhmerDigits = value => String(Math.floor(value))
+    .replace(/\d/g, digit => khmerDigits[Number(digit)]);
   const thousands = Math.floor(amount / 1000);
   if (thousands >= 10) {
     const tenThousands = Math.floor(thousands / 10);
     const remainingThousands = thousands % 10;
-    return `${toKhmerDigits(tenThousands)}ម៉ឺន${remainingThousands ? `${toKhmerDigits(remainingThousands)}ពាន់` : ''}`;
+    return `${toKhmerDigits(tenThousands)}${khmerTenThousand}${remainingThousands ? `${toKhmerDigits(remainingThousands)}${khmerThousand}` : ''}`;
   }
-  if (thousands > 0) return `${toKhmerDigits(thousands)}ពាន់`;
+  if (thousands > 0) return `${toKhmerDigits(thousands)}${khmerThousand}`;
   return toKhmerDigits(amount);
 }
-
 function createAvatarImgHTML(seed) {
   const idx = (seed % 6) + 1;
-  return `<img src="./assets/users/pf-${idx}.png" alt="Player Avatar" draggable="false" />`;
+  return `<img src="./assets/users/pf-${idx}.webp" alt="Player Avatar" draggable="false" />`;
 }
 
 const DICE_SYM_ORDER = ['rooster', 'gourd', 'crab', 'tiger', 'fish', 'prawn'];
@@ -405,7 +408,7 @@ function buildManifestFallback() {
         const num = String(id++).padStart(3, '0');
         assets.push({
           id: id - 1,
-          file: `dice_permutations/${num}_top-${top}_left-${left}_right-${right}.png`,
+          file: `dice_permutations/${num}_top-${top}_left-${left}_right-${right}.webp`,
           top,
           left,
           right
@@ -611,7 +614,7 @@ function attachChampionLayers(cardEl) {
 
   const frameImg = document.createElement('img');
   frameImg.className = 'champion-frame-img';
-  frameImg.src = './assets/users/champion-frame.png';
+  frameImg.src = './assets/users/champion-frame.webp';
   frameImg.alt = '';
   frameImg.draggable = false;
   frameImg.setAttribute('aria-hidden', 'true');
@@ -912,6 +915,16 @@ function updateComboPill(comboKey) {
   const amount = state.myComboBets[comboKey]?.amount || 0;
   pill.textContent = amount > 0 ? formatKHR(amount) : '';
   pill.classList.toggle('visible', amount > 0);
+}
+
+function clearBoardBetDisplays() {
+  document.querySelectorAll('.tile-chips-layer').forEach(layer => {
+    layer.replaceChildren();
+  });
+  document.querySelectorAll('.dark-bet-pill').forEach(pill => {
+    pill.textContent = '';
+    pill.classList.remove('visible');
+  });
 }
 
 function placeSymbolBet(symId, customAmt = null, silent = false) {
@@ -1226,8 +1239,8 @@ function renderHistoryUI() {
 }
 
 const BANNER_ASSETS = {
-  start:  { src: './assets/banner/b-2.png', alt: 'ចាប់ផ្ដើម' },
-  closed: { src: './assets/banner/b-1.png', alt: 'ការភ្នាល់ត្រូវបានបិទ' }
+  start:  { src: './assets/banner/b-2.webp', alt: 'ចាប់ផ្ដើម' },
+  closed: { src: './assets/banner/b-1.webp', alt: 'ការភ្នាល់ត្រូវបានបិទ' }
 };
 
 function showRibbon(type, ms = 1650) {
@@ -1255,9 +1268,9 @@ function startBettingRound() {
 
   document.getElementById('bowlRevealStage')?.classList.remove('active');
   const plateEl = document.getElementById('goldGreekPlate');
-  plateEl?.classList.remove('pre-open-wobble', 'shaking');
+  plateEl?.classList.remove('pre-open-wobble', 'shaking', 'moving-right');
   const bowlEl = document.getElementById('invertedBowl');
-  bowlEl?.classList.remove('shaking', 'lifting-up', 'tilted-open');
+  bowlEl?.classList.remove('shaking', 'lifting-up', 'tilted-open', 'closing', 'moving-right');
   document.querySelectorAll('.iso-die').forEach(d => d.classList.remove('revealed', 'rolling-settle'));
 
   document.querySelectorAll('.main-tile, .combo-cell').forEach(el => {
@@ -1518,7 +1531,8 @@ function runRevealSequence() {
     const stage = document.getElementById('bowlRevealStage');
     const plate = document.getElementById('goldGreekPlate');
     const bowl = document.getElementById('invertedBowl');
-    bowl?.classList.remove('pre-open-wobble', 'lifting-up', 'tilted-open');
+    bowl?.classList.remove('pre-open-wobble', 'lifting-up', 'tilted-open', 'closing');
+    plate?.classList.remove('moving-right');
     plate?.classList.remove('pre-open-wobble', 'shaking');
     plate?.classList.add('shaking');
     bowl?.classList.add('shaking');
@@ -1571,6 +1585,16 @@ function runRevealSequence() {
           bowl?.classList.remove('lifting-up');
           bowl?.classList.add('tilted-open');
 
+          // Leave the dice visible for two seconds, then close the bowl and
+          // slide it off to the right before the next betting round.
+          scheduleSeq(() => {
+            bowl?.classList.remove('tilted-open');
+            bowl?.classList.add('closing');
+            scheduleSeq(() => {
+              plate?.classList.add('moving-right');
+            }, 460);
+          }, 2000);
+
           document.querySelectorAll('.iso-die').forEach(d => {
             d.classList.add('revealed');
           });
@@ -1599,14 +1623,33 @@ function runRevealSequence() {
               }
             });
 
+            // Run three winner blinks after the bowl has left, then pay players.
+            scheduleSeq(() => {
             const userAvatar = document.getElementById('dockUserAvatar');
+            let payoutFlightCount = 0;
+            let payoutDispatchComplete = false;
+            const launchPayoutChip = (fromEl, toEl, amount, options) => {
+              const fromRect = fromEl?.getBoundingClientRect();
+              const toRect = toEl?.getBoundingClientRect();
+              if (!fromRect?.width || !toRect?.width) return;
+
+              payoutFlightCount += 1;
+              flyChip(fromEl, toEl, amount, {
+                ...options,
+                onCollect: () => {
+                  options.onCollect?.();
+                  payoutFlightCount -= 1;
+                  if (payoutDispatchComplete && payoutFlightCount === 0) clearBoardBetDisplays();
+                }
+              });
+            };
             let totalWin = 0;
             Object.entries(counts).forEach(([symId, matchCount]) => {
               const bet = state.mySymbolBets[symId] || 0;
               if (bet > 0) {
                 const winAmt = bet + (bet * matchCount);
                 totalWin += winAmt;
-                flyChip(document.getElementById(`mainTile_${symId}`), userAvatar, 5000, {
+                launchPayoutChip(document.getElementById(`mainTile_${symId}`), userAvatar, 5000, {
                   count: 8,
                   stagger: 50,
                   duration: 720,
@@ -1622,7 +1665,7 @@ function runRevealSequence() {
                 const winAmt = entry.amount * 6;
                 totalWin += winAmt;
                 const [prefix, idxStr] = comboKey.split('_');
-                flyChip(document.getElementById(`comboCell_${prefix}_${idxStr}_0`), userAvatar, 10000, {
+                launchPayoutChip(document.getElementById(`comboCell_${prefix}_${idxStr}_0`), userAvatar, 10000, {
                   count: 8,
                   stagger: 50,
                   duration: 720,
@@ -1645,7 +1688,7 @@ function runRevealSequence() {
                 const matches = counts[symId] || 0;
                 if (matches > 0) {
                   botWin += amount * (matches + 1);
-                  flyChip(document.getElementById(`mainTile_${symId}`), botAvatar, 5000, {
+                  launchPayoutChip(document.getElementById(`mainTile_${symId}`), botAvatar, 5000, {
                     count: 8,
                     stagger: 50,
                     duration: 720,
@@ -1659,7 +1702,7 @@ function runRevealSequence() {
                 if (rolledIds.has(a) && rolledIds.has(b)) {
                   botWin += entry.amount * 6;
                   const [prefix, idxStr] = comboKey.split('_');
-                  flyChip(document.getElementById(`comboCell_${prefix}_${idxStr}_0`), botAvatar, 5000, {
+                  launchPayoutChip(document.getElementById(`comboCell_${prefix}_${idxStr}_0`), botAvatar, 5000, {
                     count: 8,
                     stagger: 50,
                     duration: 720,
@@ -1680,10 +1723,15 @@ function runRevealSequence() {
             updateBalancesUI();
             updateTopWinnerChampion();
 
+            // Remove bet chips as soon as every payout coin has arrived.
+            payoutDispatchComplete = true;
+            if (payoutFlightCount === 0) clearBoardBetDisplays();
+
             scheduleSeq(() => {
               startBettingRound();
             }, 4200);
-          }, 600);
+            }, 2250);
+          }, 3040);
         }, 500);
       }, 580);
     }, 1450);

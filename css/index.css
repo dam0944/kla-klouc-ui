@@ -99,7 +99,7 @@ html, body {
   justify-content: space-between;
   background:
     radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 50%, rgba(18, 9, 2, 0.32) 100%),
-    url('../assets/background/wooden.png') center / cover no-repeat;
+    url('../assets/background/wooden.webp') center / cover no-repeat;
   overflow: hidden;
 }
 
@@ -576,7 +576,7 @@ html, body {
 .combo-board {
   height: var(--board-h);
   width: calc(var(--board-h) * 2 / 3);
-  background: #ffffff url('../assets/boards/b-1.png') center / 100% 100% no-repeat;
+  background: #ffffff url('../assets/boards/b-1.webp') center / 100% 100% no-repeat;
   border-radius: 6px;
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
   display: grid;
@@ -608,7 +608,7 @@ html, body {
   flex-shrink: 0;
   height: var(--board-h);
   width: calc(var(--board-h) * 1.5);
-  background: #ffffff url('../assets/boards/b-2.png') center / 100% 100% no-repeat;
+  background: #ffffff url('../assets/boards/b-2.webp') center / 100% 100% no-repeat;
   border-radius: 6px;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
   display: grid;
@@ -801,15 +801,17 @@ html, body {
 }
 
 .is-winner .win-glow-frame {
-  opacity: 1;
-  animation: mintPulse 0.6s ease-in-out infinite alternate;
+  opacity: 0;
+  animation: mintPulse 0.6s ease-in-out 3;
 }
 
 @keyframes mintPulse {
-  from {
+  0%, 100% {
+    opacity: 0;
     box-shadow: inset 0 0 14px rgba(72, 255, 155, 0.75), 0 0 16px rgba(72, 255, 155, 0.8);
   }
-  to {
+  50% {
+    opacity: 1;
     box-shadow: inset 0 0 26px rgba(130, 255, 188, 1), 0 0 30px rgba(107, 255, 179, 1);
   }
 }
@@ -826,12 +828,12 @@ html, body {
 }
 
 .is-winner .star-sparkle {
-  animation: twinkleStar 0.9s ease-in-out infinite;
+  animation: twinkleStar 0.6s ease-in-out 3;
 }
 .star-sparkle.s1 { top: -5px; left: 10%; animation-delay: 0s; }
-.star-sparkle.s2 { top: 14%; right: -5px; animation-delay: 0.25s; }
-.star-sparkle.s3 { bottom: 8%; left: -4px; animation-delay: 0.5s; }
-.star-sparkle.s4 { bottom: -5px; right: 16%; animation-delay: 0.75s; }
+.star-sparkle.s2 { top: 14%; right: -5px; animation-delay: 0.15s; }
+.star-sparkle.s3 { bottom: 8%; left: -4px; animation-delay: 0.3s; }
+.star-sparkle.s4 { bottom: -5px; right: 16%; animation-delay: 0.45s; }
 
 @keyframes twinkleStar {
   0%, 100% { opacity: 0.25; transform: scale(0.75) rotate(0deg); }
@@ -879,6 +881,12 @@ html, body {
 
 .plate-wrap.pre-open-wobble {
   animation: wholePlateWobble 0.68s cubic-bezier(0.37, 0.04, 0.22, 0.99) both;
+}
+
+.plate-wrap.moving-right {
+  transform: translate3d(150%, 0, 0);
+  opacity: 0;
+  transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.58s ease;
 }
 
 .plate-wrap.shaking {
@@ -1044,6 +1052,13 @@ html, body {
   transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.inverted-baroque-bowl.closing {
+  animation: none;
+  transform: translate3d(-50%, -62%, 0) rotate(0deg);
+  transition: transform 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
 /* 5. SCULPTED S-CURVED TEAL BOTTOM DOCK */
 .bottom-dock-wrap {
   position: relative;
@@ -1052,7 +1067,7 @@ html, body {
   width: 100%;
   display: flex;
   align-items: flex-end;
-  background: url('../assets/background/footer-game.png') center bottom / 100% 100% no-repeat;
+  background: url('../assets/background/footer-game.webp') center bottom / 100% 100% no-repeat;
   filter: drop-shadow(0 -5px 12px rgba(0, 0, 0, 0.24));
   pointer-events: none;
 }
@@ -1302,7 +1317,7 @@ html, body {
 .mini-history-tile {
   width: clamp(40px, 3.8vw, 56px);
   height: clamp(40px, 3.8vw, 56px);
-  background: #ffffff url('../assets/boards/b-2.png') 0% 0% / 300% 200% no-repeat;
+  background: #ffffff url('../assets/boards/b-2.webp') 0% 0% / 300% 200% no-repeat;
   border: 1.5px solid #0c73c4;
   border-radius: 7px;
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
@@ -2207,7 +2222,7 @@ body {
     min-height: 100vh;
     background:
       radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 50%, rgba(18, 9, 2, 0.32) 100%),
-      url('../assets/background/wooden.png') center / cover no-repeat;
+      url('../assets/background/wooden.webp') center / cover no-repeat;
   }
   .game-viewport {
     position: fixed;
@@ -2259,26 +2274,62 @@ body {
 
 @media (orientation: portrait) and (max-width: 900px) {
   .khmer-chip-rack {
-    width: min(calc(var(--phone-board-h) * 2.7), calc(100dvh - 30px));
+    width: min(calc(var(--phone-board-h) * 2.4), calc(100dvh - 30px));
     gap: clamp(4px, 1.6vw, 9px);
   }
   .kh-chip-btn {
-    width: clamp(72px, 22vw, 92px);
-    height: clamp(76px, 23vw, 96px);
+    width: clamp(54px, 18vw, 76px);
+    height: clamp(58px, 19vw, 80px);
   }
   .bottom-dock-wrap { height: clamp(78px, 24vw, 96px); }
 }
 
 @media (max-width: 1024px) and (orientation: landscape) {
   .khmer-chip-rack {
-    width: min(calc(var(--board-h) * 2.7), calc(100vw - 30px));
+    width: min(calc(var(--board-h) * 2.4), calc(100vw - 30px));
     gap: clamp(4px, 1.8vh, 9px);
   }
   .kh-chip-btn {
-    width: clamp(70px, 22vh, 92px);
-    height: clamp(74px, 23vh, 96px);
+    width: clamp(54px, 18vh, 76px);
+    height: clamp(58px, 19vh, 80px);
   }
   .bottom-dock-wrap { height: clamp(68px, 22dvh, 90px); }
+}
+
+/* Selected coin: a crisp gold outline instead of a broad glow. */
+.kh-chip-btn::before {
+  inset: 3% 5% 9%;
+  z-index: 4;
+  border: 2px solid transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.kh-chip-btn.selected {
+  transform: translateY(-5px) scale(1.06);
+  filter: drop-shadow(0 0 5px rgba(255, 221, 95, 0.62)) drop-shadow(0 5px 8px rgba(0, 0, 0, 0.65)) brightness(1.06);
+}
+
+.kh-chip-btn.selected::before {
+  opacity: 1;
+  border-width: 3px;
+  border-color: #fff9d5;
+  box-shadow:
+    0 0 0 2px #d99917,
+    0 0 0 4px rgba(255, 223, 93, 0.76),
+    0 0 12px rgba(255, 223, 93, 0.82),
+    inset 0 0 5px rgba(255, 255, 255, 0.48);
+  animation: selectedCoinOutline 1.8s ease-in-out infinite;
+}
+
+.kh-chip-btn.selected::after {
+  animation: none;
+  opacity: 0;
+}
+
+@keyframes selectedCoinOutline {
+  0%, 100% { opacity: 0.88; filter: brightness(1); }
+  50% { opacity: 1; filter: brightness(1.16); }
 }
 
 @media (min-width: 1025px) {
