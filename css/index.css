@@ -2220,6 +2220,43 @@ body {
   }
 }
 
+@media (min-width: 700px) and (max-width: 920px) and (min-height: 350px) and (max-height: 500px) and (orientation: landscape) {
+  .top-left-group #featPlayer0 .hex-avatar,
+  .top-right-group #featPlayer1 .hex-avatar,
+  .side-hex-player .hex-avatar,
+  .top-left-group #featPlayer0.is-top-winner .hex-avatar,
+  .top-right-group #featPlayer1.is-top-winner .hex-avatar {
+    width: clamp(34px, 9vh, 40px);
+    height: clamp(34px, 9vh, 40px);
+  }
+  .top-left-group #featPlayer0 .hex-chevron-banner,
+  .top-right-group #featPlayer1 .hex-chevron-banner,
+  .side-hex-player .hex-chevron-banner,
+  .top-left-group #featPlayer0.is-top-winner .hex-chevron-banner,
+  .top-right-group #featPlayer1.is-top-winner .hex-chevron-banner {
+    min-width: clamp(90px, 26vh, 108px);
+    margin-top: -9px;
+    padding: 6px 10px 3px;
+  }
+  .top-left-group #featPlayer0 .hex-pid,
+  .top-right-group #featPlayer1 .hex-pid,
+  .side-hex-player .hex-pid { font-size: clamp(7px, 2vh, 8px); }
+  .top-left-group #featPlayer0 .hex-bal,
+  .top-right-group #featPlayer1 .hex-bal,
+  .side-hex-player .hex-bal { font-size: clamp(10px, 2.9vh, 12px); }
+}
+
+@media (min-width: 1025px) {
+  .placed-chip-disc {
+    width: clamp(28px, calc(var(--board-h, 280px) * 0.18), 108px);
+    height: clamp(30px, calc(var(--board-h, 280px) * 0.2), 120px);
+  }
+  .placed-chip-disc.aggregate {
+    width: clamp(34px, calc(var(--board-h, 280px) * 0.21), 126px);
+    height: clamp(36px, calc(var(--board-h, 280px) * 0.23), 138px);
+  }
+}
+
 /* Featured profiles use the same dimensions as the table-side profiles. */
 @media (min-width: 921px) {
   #featPlayer0 .hex-avatar,

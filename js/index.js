@@ -15,11 +15,11 @@ function createAnimalImgHTML(sym, cropped = false) {
 }
 
 const KHMER_CHIPS = [
-  { value: 1000,  label: '១ពាន់',  rim: '#f0b31a', edgeDark: '#b57d05', rimDark: '#7d5302', fontSize: 12.5 },
-  { value: 2000,  label: '២ពាន់',  rim: '#82c320', edgeDark: '#52850a', rimDark: '#365904', fontSize: 12.5 },
-  { value: 5000,  label: '៥ពាន់',  rim: '#d92626', edgeDark: '#8f1313', rimDark: '#5e0909', fontSize: 12.5 },
-  { value: 10000, label: '១ម៉ឺន',  rim: '#e84688', edgeDark: '#a62157', rimDark: '#6b1036', fontSize: 12.5 },
-  { value: 20000, label: '២ម៉ឺន',  rim: '#8654dc', edgeDark: '#5b32a5', rimDark: '#3a206f', fontSize: 12.5 }
+  { value: 1000,  label: '១ពាន់',  svg: './assets/coins/coin4.svg', fontSize: 12.5 },
+  { value: 2000,  label: '២ពាន់',  svg: './assets/coins/coin2.svg', fontSize: 12.5 },
+  { value: 5000,  label: '៥ពាន់',  svg: './assets/coins/coin5.svg', fontSize: 12.5 },
+  { value: 10000, label: '១ម៉ឺន',  svg: './assets/coins/coin1.svg', fontSize: 12.5 },
+  { value: 20000, label: '២ម៉ឺន',  svg: './assets/coins/coin3.svg', fontSize: 12.5 }
 ];
 
 const LEFT_COMBOS = [
@@ -437,49 +437,13 @@ function getIsometricDieSrc(topSymId) {
   return `./assets/${picked.file}`;
 }
 
-let chipSvgUid = 0;
-
 function createKhmerChipSVG(chip) {
-  const uid = ++chipSvgUid;
-  let topStripes = '';
-  let baseStripes = '';
-  let stars = '';
-  for (let i = 0; i < 6; i++) {
-    const starAngle = i * 60;
-    const stripeAngle = i * 60 + 30;
-    topStripes += `<polygon points="43.5,3 56.5,3 54.8,18 45.2,18" fill="#ffffff" transform="rotate(${stripeAngle} 50 50)"/>`;
-    baseStripes += `<polygon points="43.5,3 56.5,3 54.8,18 45.2,18" fill="#e5ecf4" transform="translate(0 6) rotate(${stripeAngle} 50 50)"/>`;
-    stars += `<polygon points="50,6.9 51.09,9.7 54.09,9.87 51.76,11.77 52.53,14.68 50,13.05 47.47,14.68 48.24,11.77 45.91,9.87 48.91,9.7" fill="#ffffff" transform="rotate(${starAngle} 50 50)"/>`;
-  }
-  return `
-    <svg viewBox="0 0 100 108" width="100%" height="100%">
-      <defs>
-        <clipPath id="cBase_${uid}">
-          <circle cx="50" cy="56" r="45"/>
-        </clipPath>
-        <clipPath id="cTop_${uid}">
-          <circle cx="50" cy="50" r="45"/>
-        </clipPath>
-      </defs>
-      <circle cx="50" cy="56.5" r="46.4" fill="#ffffff"/>
-      <circle cx="50" cy="56" r="45" fill="${chip.edgeDark}"/>
-      <g clip-path="url(#cBase_${uid})">
-        ${baseStripes}
-      </g>
-      <circle cx="50" cy="50" r="46.4" fill="#ffffff"/>
-      <circle cx="50" cy="50" r="45" fill="${chip.rim}"/>
-      <g clip-path="url(#cTop_${uid})">
-        ${topStripes}
-        <ellipse cx="50" cy="24" rx="34" ry="17" fill="rgba(255,255,255,0.16)"/>
-      </g>
-      ${stars}
-      <circle cx="50" cy="50" r="33.2" fill="none" stroke="#ffffff" stroke-width="1.6"/>
-      <circle cx="50" cy="50" r="32.4" fill="${chip.rimDark}"/>
-      <circle cx="50" cy="50" r="26.8" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="3.2 2.4"/>
-      <circle cx="50" cy="50" r="24.8" fill="#ffffff"/>
-      <path d="M26,46 A24,24 0 0,1 74,46 A25,21 0 0,0 26,46 Z" fill="rgba(0,0,0,0.08)"/>
-      <text x="50" y="55.5" text-anchor="middle" fill="#111111" font-family="'Moul', 'Battambang', sans-serif" font-weight="700" font-size="${chip.fontSize}">${chip.label}</text>
-    </svg>`;
+  const svgPath = chip.svg || './assets/coins/coin5.svg';
+  const labelSize = (chip.fontSize || 12.5) * 3.16;
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 316 292" width="100%" height="100%" role="img" aria-label="${chip.label}">
+    <image href="${svgPath}" xlink:href="${svgPath}" x="0" y="0" width="316" height="292" preserveAspectRatio="xMidYMid meet"/>
+    <text x="158" y="128" text-anchor="middle" dominant-baseline="central" alignment-baseline="central" fill="#111111" font-family="'Moul', 'Battambang', sans-serif" font-weight="700" font-size="${labelSize}">${chip.label}</text>
+  </svg>`;
 }
 
 function buildAlarmClockTicks() {
