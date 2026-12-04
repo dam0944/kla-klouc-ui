@@ -767,7 +767,7 @@ html, body {
   text-overflow: ellipsis;
 }
 
-/* Result Dimming & Gold Winning Glow (No gray/opacity on winning result tiles) */
+/* Result dimming and gold winning glow */
 .dim-veil {
   position: absolute;
   inset: 0;
