@@ -9,9 +9,9 @@ const SYMBOLS = [
 
 function createAnimalImgHTML(sym, cropped = false) {
   if (cropped) {
-    return `<img class="symbol-img" src="${sym.img}" alt="${sym.en}" style="transform:${sym.crop};" draggable="false" />`;
+    return `<img class="symbol-img" src="${sym.img}" alt="${sym.en}" style="transform:${sym.crop};" decoding="async" draggable="false" />`;
   }
-  return `<img class="animal-thumb" src="${sym.img}" alt="${sym.en}" draggable="false" />`;
+  return `<img class="animal-thumb" src="${sym.img}" alt="${sym.en}" decoding="async" draggable="false" />`;
 }
 
 const KHMER_CHIPS = [
@@ -43,19 +43,20 @@ class SoundFX {
     this.music = new Audio('./assets/sound/Candy_Crush_Saga_OST_Mixed_Levels.mp3');
     this.music.loop = true;
     this.music.volume = 0.22;
-    this.music.preload = 'auto';
+    // Music is large; don't let it compete with the table artwork on startup.
+    this.music.preload = 'none';
     this.clickAudio = new Audio('./assets/sound/click_sound_only.mp3');
     this.clickAudio.volume = 0.55;
-    this.clickAudio.preload = 'auto';
+    this.clickAudio.preload = 'none';
     this.moveCoinAudio = new Audio('./assets/sound/sound-move-coin.mp3');
     this.moveCoinAudio.volume = 0.7;
-    this.moveCoinAudio.preload = 'auto';
+    this.moveCoinAudio.preload = 'none';
     this.countdownBellAudio = new Audio('./assets/sound/bell_ding.mp3');
     this.countdownBellAudio.volume = 0.8;
-    this.countdownBellAudio.preload = 'auto';
+    this.countdownBellAudio.preload = 'none';
     this.winnerAudio = new Audio('./assets/sound/Candy_Crush_Saga_OST_Celebration.mp3');
     this.winnerAudio.volume = 0.8;
-    this.winnerAudio.preload = 'auto';
+    this.winnerAudio.preload = 'none';
   }
   init() {
     if (!this.ctx) {
@@ -496,8 +497,12 @@ function spawnFloatPopup(targetEl, amount) {
   const el = document.createElement('div');
   el.className = 'float-popup';
   el.textContent = '+' + formatKHR(amount);
-  el.style.left = Math.min(window.innerWidth - 78, Math.max(76, rect.left + rect.width / 2)) + 'px';
-  el.style.top = Math.max(8, rect.top - 4) + 'px';
+  // The player cards sit around the edge of the rotated phone table. Anchor
+  // the popup to the card's visual center and center the text on that point;
+  // using rect.top placed it above the card and the text's left edge drifted
+  // into the neighboring cards on narrow screens.
+  el.style.left = Math.min(window.innerWidth - 8, Math.max(8, rect.left + rect.width / 2)) + 'px';
+  el.style.top = Math.max(8, rect.top + rect.height / 2 - 18) + 'px';
   document.body.appendChild(el);
   setTimeout(() => el.remove(), 2180);
 }
