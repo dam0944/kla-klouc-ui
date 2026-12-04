@@ -767,7 +767,7 @@ html, body {
   text-overflow: ellipsis;
 }
 
-/* Result Dimming & Mint-Green Winning Glow + White Star Sparkles */
+/* Result Dimming & Mint-Green Winning Glow (No gray/opacity on winning result tiles) */
 .dim-veil {
   position: absolute;
   inset: 0;
@@ -782,7 +782,9 @@ html, body {
   opacity: 1;
 }
 
-.board-revealing .is-winner .dim-veil {
+.board-revealing.is-winner .dim-veil,
+.board-revealing .is-winner .dim-veil,
+.is-winner .dim-veil {
   opacity: 0;
 }
 
@@ -801,13 +803,13 @@ html, body {
 }
 
 .is-winner .win-glow-frame {
-  opacity: 0;
-  animation: mintPulse 0.6s ease-in-out 3;
+  opacity: 1;
+  animation: mintPulse 0.6s ease-in-out 3 forwards;
 }
 
 @keyframes mintPulse {
   0%, 100% {
-    opacity: 0;
+    opacity: 0.35;
     box-shadow: inset 0 0 14px rgba(72, 255, 155, 0.75), 0 0 16px rgba(72, 255, 155, 0.8);
   }
   50% {
@@ -1194,8 +1196,8 @@ html, body {
   align-items: center;
   justify-content: center;
   padding: 0;
-  transition: transform 0.16s ease, filter 0.16s ease;
-  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.62)) brightness(1.04);
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.22)) brightness(1.03);
 }
 .kh-chip-btn img,
 .kh-chip-btn svg {
@@ -1207,7 +1209,7 @@ html, body {
   display: block;
 }
 
-/* Golden/cyan aura behind selected coin */
+/* Soft luminous halo behind selected coin */
 .kh-chip-btn::before {
   content: '';
   position: absolute;
@@ -1218,15 +1220,14 @@ html, body {
   opacity: 0;
   background: radial-gradient(
     circle,
-    rgba(255, 238, 120, 0.86) 0%,
-    rgba(255, 208, 48, 0.44) 45%,
-    rgba(61, 232, 216, 0.2) 62%,
+    rgba(255, 248, 165, 0.85) 0%,
+    rgba(255, 224, 90, 0.45) 48%,
     transparent 74%
   );
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: opacity 0.22s ease, transform 0.22s ease;
 }
 
-/* Glossy diagonal light sweep across every coin */
+/* Glossy diagonal light sweep across coins */
 .kh-chip-btn::after {
   content: '';
   position: absolute;
@@ -1236,11 +1237,11 @@ html, body {
   z-index: 3;
   background: linear-gradient(
     115deg,
-    transparent 28%,
-    rgba(255, 255, 255, 0.42) 45%,
-    rgba(255, 248, 190, 0.72) 50%,
-    rgba(255, 255, 255, 0.42) 55%,
-    transparent 72%
+    transparent 26%,
+    rgba(255, 255, 255, 0.55) 44%,
+    rgba(255, 252, 215, 0.9) 50%,
+    rgba(255, 255, 255, 0.55) 56%,
+    transparent 74%
   );
   background-size: 260% 260%;
   background-position: 140% 0%;
@@ -1255,23 +1256,11 @@ html, body {
 
 .kh-chip-btn:hover {
   transform: translateY(-4px) scale(1.04);
-  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.68)) brightness(1.08);
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.26)) brightness(1.08);
 }
 
-.kh-chip-btn.selected {
-  transform: translateY(-10px) scale(1.14);
-  filter:
-    drop-shadow(0 0 12px rgba(255, 224, 90, 0.92))
-    drop-shadow(0 8px 14px rgba(0, 0, 0, 0.75))
-    brightness(1.1);
-  animation: selectedChipFloat 1.6s ease-in-out infinite;
-}
-.kh-chip-btn.selected::before {
-  opacity: 1;
-  animation: selectedAuraPulse 1.4s ease-in-out infinite;
-}
-.kh-chip-btn.selected::after {
-  animation: chipShimmer 1.8s ease-in-out infinite;
+.kh-chip-btn:active {
+  transform: translateY(-2px) scale(0.95);
 }
 
 @keyframes chipShimmer {
@@ -1281,13 +1270,8 @@ html, body {
 }
 
 @keyframes selectedChipFloat {
-  0%, 100% { translate: 0 0; }
-  50%      { translate: 0 -4px; }
-}
-
-@keyframes selectedAuraPulse {
-  0%, 100% { transform: scale(0.96); opacity: 0.78; }
-  50%      { transform: scale(1.1); opacity: 1; }
+  0%, 100% { transform: translateY(-6px) scale(1.07); }
+  50%      { transform: translateY(-15px) scale(1.12); }
 }
 
 /* Right Wing Upward Arrow + 3 Recent Roll Tiles inside Bottom Dock */
@@ -2296,40 +2280,82 @@ body {
   .bottom-dock-wrap { height: clamp(68px, 22dvh, 90px); }
 }
 
-/* Selected coin: a crisp gold outline instead of a broad glow. */
+/* Selected coin: soft bright glow (no heavy black shadow), smooth up-and-down float, and glossy shine. */
 .kh-chip-btn::before {
-  inset: 3% 5% 9%;
+  /* Coin SVG artwork is a 300:256 ellipse inside a slightly taller button. */
+  inset: auto;
+  left: 50%;
+  top: 45%;
+  width: 96%;
+  height: auto;
+  aspect-ratio: 300 / 256;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
   z-index: 4;
-  border: 2px solid transparent;
+  border: 2.5px solid transparent;
   background: transparent;
   box-shadow: none;
 }
 
 .kh-chip-btn.selected {
-  transform: translateY(-5px) scale(1.06);
-  filter: drop-shadow(0 0 5px rgba(255, 221, 95, 0.62)) drop-shadow(0 5px 8px rgba(0, 0, 0, 0.65)) brightness(1.06);
+  filter:
+    drop-shadow(0 0 10px rgba(255, 248, 175, 0.95))
+    drop-shadow(0 0 20px rgba(255, 215, 64, 0.72))
+    brightness(1.12);
+  animation: selectedChipFloat 1.5s ease-in-out infinite;
+  z-index: 6;
+}
+
+.kh-chip-btn.coin-pop {
+  animation: coinSelectPop 0.36s cubic-bezier(0.34, 1.56, 0.64, 1), selectedChipFloat 1.5s ease-in-out 0.36s infinite;
 }
 
 .kh-chip-btn.selected::before {
   opacity: 1;
-  border-width: 3px;
-  border-color: #fff9d5;
+  border-color: #fffbe6;
+  background: conic-gradient(
+    from var(--coin-border-angle),
+    transparent 0deg 45deg,
+    rgba(255, 245, 165, 0.35) 68deg,
+    #ffffff 88deg,
+    #fff4b8 100deg,
+    rgba(255, 245, 165, 0.35) 118deg,
+    transparent 140deg 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
   box-shadow:
-    0 0 0 2px #d99917,
-    0 0 0 4px rgba(255, 223, 93, 0.76),
-    0 0 12px rgba(255, 223, 93, 0.82),
-    inset 0 0 5px rgba(255, 255, 255, 0.48);
-  animation: selectedCoinOutline 1.8s ease-in-out infinite;
+    0 0 8px 1px rgba(255, 244, 158, 0.85),
+    0 0 16px 3px rgba(255, 214, 70, 0.6);
+  animation: selectedCoinOutline 1.6s ease-in-out infinite, coinBorderShine 2.2s linear infinite;
 }
 
 .kh-chip-btn.selected::after {
-  animation: none;
-  opacity: 0;
+  animation: chipShimmer 1.65s ease-in-out infinite;
+  opacity: 1;
+}
+
+@keyframes coinSelectPop {
+  0%   { transform: translateY(0) scale(0.92); }
+  55%  { transform: translateY(-16px) scale(1.16); }
+  100% { transform: translateY(-6px) scale(1.07); }
 }
 
 @keyframes selectedCoinOutline {
-  0%, 100% { opacity: 0.88; filter: brightness(1); }
-  50% { opacity: 1; filter: brightness(1.16); }
+  0%, 100% { opacity: 0.85; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.03); }
+}
+
+@property --coin-border-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes coinBorderShine {
+  to { --coin-border-angle: 360deg; }
 }
 
 @media (min-width: 1025px) {

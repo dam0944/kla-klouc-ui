@@ -759,11 +759,18 @@ function initBoardAndUI() {
     btn.className = 'kh-chip-btn' + (chip.value === state.selectedChip ? ' selected' : '');
     btn.dataset.val = chip.value;
     btn.title = `${chip.label} (${formatKHR(chip.value)})`;
+    btn.setAttribute('aria-pressed', String(chip.value === state.selectedChip));
     btn.innerHTML = createKhmerChipSVG(chip);
     btn.addEventListener('click', () => {
       sfx.init();
-      document.querySelectorAll('.kh-chip-btn').forEach(b => b.classList.remove('selected'));
+      document.querySelectorAll('.kh-chip-btn').forEach(b => {
+        b.classList.remove('selected', 'coin-pop');
+        b.setAttribute('aria-pressed', 'false');
+      });
       btn.classList.add('selected');
+      btn.setAttribute('aria-pressed', 'true');
+      void btn.offsetWidth;
+      btn.classList.add('coin-pop');
       state.selectedChip = chip.value;
       sfx.chip();
     });
@@ -1344,193 +1351,6 @@ function runRevealSequence() {
     const stage = document.getElementById('bowlRevealStage');
     const plate = document.getElementById('goldGreekPlate');
     const bowl = document.getElementById('invertedBowl');
-    plate?.classList.remove('pre-open-wobble');
-    bowl?.classList.remove('lifting-up', 'tilted-open');
-    bowl?.classList.add('shaking');
-    document.querySelectorAll('.iso-die').forEach(d => d.classList.remove('revealed', 'rolling-settle'));
-    stage?.classList.add('active');
-
-    const rolled = [
-      SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)],
-      SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)],
-      SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)]
-    ];
-
-    document.getElementById('isoDieTop').innerHTML = `<img class="iso-die-img" src="${getIsometricDieSrc(rolled[0].id)}" alt="${rolled[0].en}" draggable="false" />`;
-    document.getElementById('isoDieLeft').innerHTML = `<img class="iso-die-img" src="${getIsometricDieSrc(rolled[1].id)}" alt="${rolled[1].en}" draggable="false" />`;
-    document.getElementById('isoDieRight').innerHTML = `<img class="iso-die-img" src="${getIsometricDieSrc(rolled[2].id)}" alt="${rolled[2].en}" draggable="false" />`;
-
-    let shakeStep = 0;
-    sfx.shake(1);
-    state.shakeSoundInterval = setInterval(() => {
-      shakeStep += 1;
-      const intensity = shakeStep > 8 ? 0.55 : 1;
-      sfx.shake(intensity);
-    }, 115);
-
-    scheduleSeq(() => {
-      if (state.shakeSoundInterval) {
-        clearInterval(state.shakeSoundInterval);
-        state.shakeSoundInterval = null;
-      }
-
-      // 1. ផ្អៀងផ្អងចានទាំងមូលបន្តិចមុនពេលបើក
-      bowl?.classList.remove('shaking');
-      plate?.classList.remove('pre-open-wobble');
-      void plate?.offsetWidth;
-      plate?.classList.add('pre-open-wobble');
-
-      // 2. បើកគម្របចាន + គ្រាប់ខ្លាឃ្លោករមៀលច្បាស់
-      scheduleSeq(() => {
-        plate?.classList.remove('pre-open-wobble');
-        bowl?.classList.add('lifting-up');
-        document.querySelectorAll('.iso-die').forEach(d => {
-          d.classList.remove('rolling-settle');
-          void d.offsetWidth;
-          d.classList.add('rolling-settle');
-        });
-        sfx.reveal();
-
-        scheduleSeq(() => {
-          bowl?.classList.remove('lifting-up');
-          bowl?.classList.add('tilted-open');
-          document.querySelectorAll('.iso-die').forEach(d => d.classList.add('revealed'));
-
-          state.rollHistory.unshift(rolled.map(r => r.id));
-          if (state.rollHistory.length > 15) state.rollHistory.pop();
-          renderHistoryUI();
-
-          scheduleSeq(() => {
-            state.phase = 'REVEAL';
-            document.querySelectorAll('.main-tile, .combo-cell').forEach(el => {
-              el.classList.add('board-revealing');
-            });
-
-            const rolledIds = new Set(rolled.map(r => r.id));
-            const counts = {};
-            rolled.forEach(r => {
-              counts[r.id] = (counts[r.id] || 0) + 1;
-              document.getElementById(`mainTile_${r.id}`)?.classList.add('is-winner');
-            });
-
-            document.querySelectorAll('.combo-cell').forEach(cell => {
-              const [a, b] = (cell.dataset.pair || '').split(',');
-              if (rolledIds.has(a) && rolledIds.has(b)) {
-                cell.classList.add('is-winner');
-              }
-            });
-
-            const userAvatar = document.getElementById('dockUserAvatar');
-            let totalWin = 0;
-            Object.entries(counts).forEach(([symId, matchCount]) => {
-              const bet = state.mySymbolBets[symId] || 0;
-              if (bet > 0) {
-                const winAmt = bet + (bet * matchCount);
-                totalWin += winAmt;
-                flyChip(document.getElementById(`mainTile_${symId}`), userAvatar, 5000, {
-                  count: 8,
-                  stagger: 50,
-                  duration: 720,
-                  scatter: 10,
-                  onCollect: () => pulseAvatarCollect(userAvatar)
-                });
-              }
-            });
-
-            Object.entries(state.myComboBets).forEach(([comboKey, entry]) => {
-              const [a, b] = entry.pair;
-              if (rolledIds.has(a) && rolledIds.has(b)) {
-                const winAmt = entry.amount * 6;
-                totalWin += winAmt;
-                const [prefix, idxStr] = comboKey.split('_');
-                flyChip(document.getElementById(`comboCell_${prefix}_${idxStr}_0`), userAvatar, 10000, {
-                  count: 8,
-                  stagger: 50,
-                  duration: 720,
-                  scatter: 10,
-                  onCollect: () => pulseAvatarCollect(userAvatar)
-                });
-              }
-            });
-
-            if (totalWin > 0) {
-              state.userBalance += totalWin;
-              spawnFloatPopup(userAvatar, totalWin);
-            }
-
-            let roundHasWinner = totalWin > 0;
-            getAllTablePlayers().forEach(player => {
-              let botWin = 0;
-              const botAvatar = player.elCard?.querySelector('.hex-avatar') || player.elCard;
-              Object.entries(player.bets || {}).forEach(([symId, amount]) => {
-                const matches = counts[symId] || 0;
-                if (matches > 0) {
-                  botWin += amount * (matches + 1);
-                  flyChip(document.getElementById(`mainTile_${symId}`), botAvatar, 5000, {
-                    count: 8,
-                    stagger: 50,
-                    duration: 720,
-                    scatter: 10,
-                    onCollect: () => pulseAvatarCollect(botAvatar)
-                  });
-                }
-              });
-              Object.entries(player.comboBets || {}).forEach(([comboKey, entry]) => {
-                const [a, b] = entry.pair;
-                if (rolledIds.has(a) && rolledIds.has(b)) {
-                  botWin += entry.amount * 6;
-                  const [prefix, idxStr] = comboKey.split('_');
-                  flyChip(document.getElementById(`comboCell_${prefix}_${idxStr}_0`), botAvatar, 5000, {
-                    count: 8,
-                    stagger: 50,
-                    duration: 720,
-                    scatter: 10,
-                    onCollect: () => pulseAvatarCollect(botAvatar)
-                  });
-                }
-              });
-              if (botWin > 0) {
-                roundHasWinner = true;
-                player.balance += botWin;
-                player.totalWon = (player.totalWon || 0) + botWin;
-                spawnFloatPopup(botAvatar, botWin);
-              }
-            });
-
-            if (roundHasWinner) sfx.winner();
-            updateBalancesUI();
-            updateTopWinnerChampion();
-
-            scheduleSeq(() => {
-              startBettingRound();
-            }, 4200);
-          }, 600);
-        }, 420);
-      }, 650);
-    }, 1450);
-  }, 1600);
-}
-
-function runRevealSequence() {
-  clearSequenceTimeouts();
-  if (state.loopTimer) clearInterval(state.loopTimer);
-
-  state.phase = 'CLOSED';
-  state.timeLeft = 0;
-  updateClockUI();
-
-  if (Object.values(state.mySymbolBets).some(v => v > 0) || Object.keys(state.myComboBets).length > 0) {
-    state.lastSymbolBets = { ...state.mySymbolBets };
-    state.lastComboBets = JSON.parse(JSON.stringify(state.myComboBets));
-  }
-
-  showRibbon('closed', 1600);
-
-  scheduleSeq(() => {
-    state.phase = 'SHAKING';
-    const stage = document.getElementById('bowlRevealStage');
-    const plate = document.getElementById('goldGreekPlate');
-    const bowl = document.getElementById('invertedBowl');
     bowl?.classList.remove('pre-open-wobble', 'lifting-up', 'tilted-open', 'closing');
     plate?.classList.remove('moving-right');
     plate?.classList.remove('pre-open-wobble', 'shaking');
@@ -1628,6 +1448,15 @@ function runRevealSequence() {
             const userAvatar = document.getElementById('dockUserAvatar');
             let payoutFlightCount = 0;
             let payoutDispatchComplete = false;
+            let nextRoundStarted = false;
+            const finishPayoutAndStartNextRound = (delayMs = 250) => {
+              if (nextRoundStarted) return;
+              nextRoundStarted = true;
+              clearBoardBetDisplays();
+              scheduleSeq(() => {
+                startBettingRound();
+              }, delayMs);
+            };
             const launchPayoutChip = (fromEl, toEl, amount, options) => {
               const fromRect = fromEl?.getBoundingClientRect();
               const toRect = toEl?.getBoundingClientRect();
@@ -1639,7 +1468,9 @@ function runRevealSequence() {
                 onCollect: () => {
                   options.onCollect?.();
                   payoutFlightCount -= 1;
-                  if (payoutDispatchComplete && payoutFlightCount === 0) clearBoardBetDisplays();
+                  if (payoutDispatchComplete && payoutFlightCount === 0) {
+                    finishPayoutAndStartNextRound(250);
+                  }
                 }
               });
             };
@@ -1723,13 +1554,15 @@ function runRevealSequence() {
             updateBalancesUI();
             updateTopWinnerChampion();
 
-            // Remove bet chips as soon as every payout coin has arrived.
+            // Start the next betting round as soon as payout coins finish returning to players.
             payoutDispatchComplete = true;
-            if (payoutFlightCount === 0) clearBoardBetDisplays();
-
-            scheduleSeq(() => {
-              startBettingRound();
-            }, 4200);
+            if (payoutFlightCount === 0) {
+              finishPayoutAndStartNextRound(600);
+            } else {
+              scheduleSeq(() => {
+                finishPayoutAndStartNextRound(0);
+              }, 1800);
+            }
             }, 2250);
           }, 3040);
         }, 500);
